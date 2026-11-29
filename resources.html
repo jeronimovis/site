@@ -121,18 +121,22 @@ section[id]{scroll-margin-top:4.5rem}
 .js .hl:not(.in){background-size:0 42%}
 .hero .row{margin-top:1.9rem}
 /* fanned stack of covers */
-.fan{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:1/1;display:block}
-.fan img{position:absolute;left:50%;top:50%;width:46%;height:auto;aspect-ratio:3/4.2;object-fit:cover;object-position:top;border-radius:2px 5px 5px 2px;box-shadow:0 1px 2px #0002,0 22px 44px -18px #0008;transform:translate(-50%,-50%) rotate(var(--r)) translateX(var(--x));transition:transform .6s var(--ease)}
-.fan img:nth-child(1){--r:-12deg;--x:-34%;z-index:1}
-.fan img:nth-child(2){--r:-1deg;--x:0%;z-index:3}
-.fan img:nth-child(3){--r:11deg;--x:34%;z-index:2}
-.fan:hover img:nth-child(1){--r:-17deg;--x:-52%}
-.fan:hover img:nth-child(3){--r:16deg;--x:52%}
-.fan:hover img:nth-child(2){--r:0deg;--x:0%;transform:translate(-50%,-54%)}
-.fan .stamp{position:absolute;right:2%;bottom:4%;z-index:4;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--accent);color:var(--on-accent);font:700 .62rem/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 10px 24px -12px #0009}
+.fan{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:1/1;display:block}
+.fan img{position:absolute;left:50%;top:50%;width:48%;height:auto;aspect-ratio:3/4.2;object-fit:cover;object-position:top;border-radius:2px 5px 5px 2px;box-shadow:0 1px 2px #0002,0 22px 44px -18px #0008;transform:translate(-50%,-50%) rotate(var(--r)) translateX(var(--x));transition:transform .6s var(--ease)}
+.fan img:nth-child(1){--r:-16deg;--x:-58%;z-index:1}
+.fan img:nth-child(2){--r:-8deg;--x:-30%;z-index:2}
+.fan img:nth-child(3){--r:0deg;--x:0%;z-index:5}
+.fan img:nth-child(4){--r:8deg;--x:30%;z-index:3}
+.fan img:nth-child(5){--r:16deg;--x:58%;z-index:1}
+.fan:hover img:nth-child(1){--r:-20deg;--x:-82%}
+.fan:hover img:nth-child(2){--r:-10deg;--x:-42%}
+.fan:hover img:nth-child(4){--r:10deg;--x:42%}
+.fan:hover img:nth-child(5){--r:20deg;--x:82%}
+.fan:hover img:nth-child(3){transform:translate(-50%,-54%)}
+.fan .stamp{position:absolute;right:2%;bottom:4%;z-index:6;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--accent);color:var(--on-accent);font:700 .62rem/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 10px 24px -12px #0009}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;text-align:center;justify-items:center}
-  .fan{order:-1;width:280px}
+  .fan{order:-1;width:min(100%,340px)}
   .hero .rule{margin-inline:auto}
   .hero .row{justify-content:center}
 }
@@ -255,10 +259,10 @@ footer a{color:var(--ink);text-underline-offset:3px}
   <section class="hero">
     <div>
       <p class="kicker" data-reveal>The shelf · Resources by Jerónimo Visñovezky</p>
-      <h1 data-split>Everything I've made for learning English.</h1>
+      <h1 data-split>A few things I've made for learning English.</h1>
       <p class="dek" data-reveal style="--d:.55s">Books, workbooks, tests and tools. All mine, all free.</p>
       <div class="rule" aria-hidden="true"></div>
-      <p class="lede" data-reveal style="--d:.75s">Over 20+ years of teaching I've written books, drawn covers, built online workbooks and made tools for my classes. Here they are in one place, <span class="hl">for students, teachers and readers</span>. Use them on your own, or bring them to class.</p>
+      <p class="lede" data-reveal style="--d:.75s">Over 20+ years of teaching I've written books, drawn covers, built online workbooks and made tools for my classes. Here are some of them, <span class="hl">for students, teachers and readers</span>. Use them on your own, or bring them to class.</p>
       <div class="row" data-reveal style="--d:.95s">
         <a data-umami-event="res_placement_hero" class="btn" href="https://jeronimov.org/qr/placement/">Find your level first <span class="arr" aria-hidden="true">→</span></a>
         <a data-umami-event="res_home_hero" class="btn ghost" href="index.html">About my classes</a>
@@ -266,8 +270,10 @@ footer a{color:var(--ink);text-underline-offset:3px}
     </div>
     <a class="fan" href="#books" data-reveal style="--d:.3s" aria-label="Go to the books">
       <img src="images/essay-cover.jpg" alt="" width="600" height="788">
-      <img src="images/gramatica-cover.jpg" alt="" width="564" height="824">
       <img src="images/ways-cover.jpg" alt="" width="600" height="839">
+      <img src="images/gramatica-cover.jpg" alt="" width="564" height="824">
+      <img src="images/irregular-cover.jpg" alt="" width="600" height="852">
+      <img src="images/distancia-cover.jpg" alt="" width="563" height="800">
       <span class="stamp" aria-hidden="true">All<br>free</span>
     </a>
   </section>
@@ -288,7 +294,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
     <img src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400">
     <div>
       <p class="kicker">Who made these</p>
-      <p>Every resource on this page was written, compiled or built by me, Jerónimo Visñovezky, an English teacher from Argentina. The one exception: the story analyses in the Hobby section were written with Claude, following a list of factors I came up with. They're all free to use with your students or on your own. If you'd like help using them, my classes are one-to-one on Zoom®.</p>
+      <p>Every resource on this page was written, compiled or built by me. The one exception: the story analyses in the Hobby section were written with Claude, following a list of factors I came up with. They're all free to use with your students or on your own. If you'd like help using them, my classes are one-to-one on Zoom®.</p>
       <div class="row">
         <a data-umami-event="res_schedule" class="btn" href="https://jeronimov.org/redirect/form_schedule.html">Book your first class <span class="arr" aria-hidden="true">→</span></a>
         <a data-umami-event="res_home_owner" class="btn ghost" href="index.html">Back to the main page</a>
