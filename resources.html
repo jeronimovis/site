@@ -288,7 +288,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
     <img src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400">
     <div>
       <p class="kicker">Who made these</p>
-      <p>Every resource on this page was written, compiled or built by me, Jerónimo Visñovezky, an English teacher from Argentina. They're free to use with your students or on your own. If you'd like help using them, my classes are one-to-one on Zoom®.</p>
+      <p>Every resource on this page was written, compiled or built by me, Jerónimo Visñovezky, an English teacher from Argentina. The one exception: the story analyses in the Hobby section were written with Claude, following a list of factors I came up with. They're all free to use with your students or on your own. If you'd like help using them, my classes are one-to-one on Zoom®.</p>
       <div class="row">
         <a data-umami-event="res_schedule" class="btn" href="https://jeronimov.org/redirect/form_schedule.html">Book your first class <span class="arr" aria-hidden="true">→</span></a>
         <a data-umami-event="res_home_owner" class="btn ghost" href="index.html">Back to the main page</a>
@@ -310,7 +310,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
    Add one object to RESOURCES. Fields:
      section : id of a section in SECTIONS ('books', 'online', 'tools', 'hobby')
      title   : name of the resource
-     by      : credit line (defaults to "By Jerónimo Visñovezky")
+     by      : credit line (defaults to "By Jerónimo Visñovezky"; set it when someone or something else wrote it)
      meta    : short line above the title, e.g. "Book · Spanish · 240 pages"
      desc    : one or two sentences
      for     : who it's for: any of 'students', 'teachers', 'writers'
@@ -327,7 +327,7 @@ var SECTIONS=[
   {id:'books',  label:'Books',            note:'Free PDFs',            title:'Books I wrote',                 dek:'Grammar, vocabulary, essays and verbs, explained the way I explain them in class. Download them and keep them.'},
   {id:'online', label:'Online materials', note:'Open in your browser', title:'Workbooks, tests and exam prep', dek:'Interactive materials that run in your browser. Start with the placement test if you don’t know your level.'},
   {id:'tools',  label:'Things I built',   note:'For teachers and readers', title:'Tools for teaching and reading', dek:'Small apps I made for my own classes and reading, shared so other people can use them too.'},
-  {id:'hobby',  label:'Hobby',            note:'Writing · in Spanish', title:'When I’m not teaching, I write.', dek:'Fiction-writing tools and my close readings of Argentine short-story writers. Mostly in Spanish.', small:true}
+  {id:'hobby',  label:'Hobby',            note:'Writing · in Spanish', title:'When I’m not teaching, I write.', dek:'Fiction-writing tools, plus analyses of Argentine short-story writers that I made with Claude to learn the craft myself. Mostly in Spanish.', small:true}
 ];
 
 var ME='By Jerónimo Visñovezky';
@@ -395,23 +395,23 @@ var RESOURCES=[
    desc:'Short-story writing in nine steps, with a quiz and a prompt at each one.',
    for:['writers'], cover:{style:'navy', k:'Nine levels', t:'La escalera de la escritura', s:'Un cuento, paso a paso'},
    links:[{label:'Open',href:'https://jeronimov.org/qr/writing/staircase.html',event:'res_staircase'}]},
-  {section:'hobby', title:'Anatomía de Casciari', meta:'Reading notes · PDF',
+  {section:'hobby', title:'Anatomía de Casciari', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'176 stories across three books by Hernán Casciari, taken apart.',
    for:['writers'], img:'images/hobby-anatomia-casciari.jpg', w:360, h:501,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1GPR6TXPsgRBvSVbe7ZBsoeRX39ht2PPd/view?usp=sharing',event:'res_anat_casciari'}]},
-  {section:'hobby', title:'Anatomía de Schweblin', meta:'Reading notes · PDF',
+  {section:'hobby', title:'Anatomía de Schweblin', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'Three books by Samanta Schweblin, examined story by story.',
    for:['writers'], img:'images/hobby-anatomia-schweblin.jpg', w:360, h:505,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1tgdVtMFl-1PS4lCOnUmTRW6bT-Tcpdkx/view?usp=sharing',event:'res_anat_schweblin'}]},
-  {section:'hobby', title:'Anatomía de Mariana Enriquez', meta:'Reading notes · PDF',
+  {section:'hobby', title:'Anatomía de Mariana Enriquez', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'36 stories from three books, 2009–2024.',
    for:['writers'], img:'images/hobby-anatomia-enriquez.jpg', w:360, h:505,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1Ay7ToAw95ya4cwi8ndAY_9jxL0tmGr_R/view?usp=sharing',event:'res_anat_enriquez'}]},
-  {section:'hobby', title:'Cómo carajo hacen', meta:'Reading notes · PDF',
+  {section:'hobby', title:'Cómo carajo hacen', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'200 stories by Schweblin, Russo, Verni and Casciari, compared.',
    for:['writers'], img:'images/hobby-como-carajo-hacen.jpg', w:360, h:504,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/16vzFve-GUPVv3cErqZfnVa6fnnYjLoOk/view?usp=sharing',event:'res_como_carajo'}]},
-  {section:'hobby', title:'Una vida inventada', meta:'Reading notes · PDF',
+  {section:'hobby', title:'Una vida inventada', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'How the characters in Nicolás Verni’s Luces are built, read through his own ideas.',
    for:['writers'], img:'images/hobby-una-vida-inventada.jpg', w:360, h:504,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1BiTtGcXoPCQfUR6UNfnet-N4u9OUWHj3/view?usp=sharing',event:'res_vida_inventada'}]}
