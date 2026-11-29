@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Placement Examination</title>
+<style>
+:root{--bg:#f8f5ee;--paper:#fffdf8;--ink:#17150f;--muted:#6d665a;--rule:#d8cfbd;--accent:#7d1a1a;--gold:#9a7b3c}
+[data-theme=dark]{--bg:#121110;--paper:#1a1816;--ink:#ede6d8;--muted:#9f968a;--rule:#3a352e;--accent:#e08a78;--gold:#c9a764}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;font-size:19px;line-height:1.6;transition:background .25s,color .25s}
+.sheet{max-width:860px;margin:34px auto 60px;background:var(--paper);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:6px;padding:28px clamp(22px,6vw,70px) 56px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;font:600 11px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:12px}
+.theme{background:none;border:1px solid var(--rule);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer}
+header{text-align:center;padding:44px 0 34px;border-bottom:3px double var(--ink)}
+.seal{width:96px;height:96px;margin:0 auto 18px;color:var(--gold)}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,7.5vw,72px);line-height:1;margin:14px 0 10px;font-weight:700;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400}
+.sub{font-style:italic;color:var(--muted);margin:0}
+.meta{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:22px;font:600 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.meta span::before{content:"◆";color:var(--gold);margin-right:8px;font-size:8px;vertical-align:2px}
+.lede{margin:34px auto 0;max-width:600px;font-size:21px}
+.lede::first-letter{float:left;font-size:4.1em;line-height:.85;padding:6px 10px 0 0;font-weight:700;color:var(--accent)}
+.warn{max-width:600px;margin:26px auto 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;text-align:center;font-style:italic}
+.warn strong{font-style:normal;font:700 12px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+h2{font:600 12px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;text-align:center;margin:50px 0 22px;display:flex;align-items:center;gap:16px;color:var(--muted)}
+h2::before,h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--ink);padding:28px 26px 24px;color:inherit;text-decoration:none;background:var(--paper);position:relative;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 0 -6px var(--rule)}
+.card .paper{font:600 11px system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:44px;line-height:1;margin:10px 0 4px;font-weight:700;letter-spacing:-.02em}
+.card h3 span{font-weight:400;font-style:italic;font-size:.6em;color:var(--muted);margin:0 6px}
+.card .name{font-style:italic;color:var(--muted);margin:0 0 16px}
+.card ul{margin:0 0 22px;padding:0;list-style:none;font-size:17px;border-top:1px solid var(--rule)}
+.card li{padding:8px 0 8px 24px;border-bottom:1px solid var(--rule);position:relative}
+.card li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.go{margin-top:auto;font:700 13px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--paper);text-align:center;padding:13px}
+.card:hover .go{background:var(--accent)}
+.steps{counter-reset:s;max-width:620px;margin:0 auto;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s,upper-roman);font-weight:700;color:var(--accent);font-size:22px}
+footer{margin-top:46px;padding-top:16px;border-top:3px double var(--ink);text-align:center;font:600 11px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="top"><span>Official Placement</span><button class="theme" id="theme">Dark</button></div>
+
+  <header>
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="50" cy="50" r="24.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.5 1.8"/>
+      <path d="M50 30 L54 45 L70 45 L57 54 L62 70 L50 60 L38 70 L43 54 L30 45 L46 45 Z" fill="currentColor"/>
+      <path id="arc" d="M50 15 A35 35 0 1 1 49.9 15" fill="none"/>
+      <text font-family="system-ui,sans-serif" font-size="6" font-weight="700" letter-spacing="1.6" fill="currentColor"><textPath href="#arc" textLength="214">ENGLISH · PLACEMENT · EXAMINATION ·</textPath></text>
+    </svg>
+    <div class="kicker">Examination of English</div>
+    <h1>Placement <em>Test</em></h1>
+    <p class="sub">Grammar &amp; Vocabulary · Levels A1 to C1</p>
+    <div class="meta"><span>Two tests</span><span>45 questions each</span><span>Results on completion</span></div>
+  </header>
+
+  <p class="lede">There are two tests. You only need to take one of them, so choose the test that matches the level you think you have now, not the level you started at.</p>
+
+  <div class="warn"><strong>Important</strong>If you can already hold a conversation in English, choose the Advanced Test. Starting too low wastes your time and gives you a less accurate result.</div>
+
+  <h2>Choose your test</h2>
+
+  <section class="choices">
+    <a class="card" href="a1-to-b1.html">
+      <div class="paper">Foundation Test</div>
+      <h3>A1<span>to</span>B1</h3>
+      <p class="name">Beginner to intermediate</p>
+      <ul>
+        <li>You are new to English, or you know the basics.</li>
+        <li>You can talk about yourself, your family and your routine.</li>
+        <li>Longer conversations are still difficult for you.</li>
+      </ul>
+      <span class="go">Begin Foundation Test</span>
+    </a>
+    <a class="card" href="b1-to-c1.html">
+      <div class="paper">Advanced Test</div>
+      <h3>B1<span>to</span>C1</h3>
+      <p class="name">Intermediate to advanced</p>
+      <ul>
+        <li>You have studied English for several years.</li>
+        <li>You can follow conversations, series or videos on familiar topics.</li>
+        <li>You can express opinions and tell a story, even with mistakes.</li>
+      </ul>
+      <span class="go">Begin Advanced Test</span>
+    </a>
+  </section>
+
+  <h2>Before you begin</h2>
+  <ol class="steps">
+    <li><span>If you can't decide, choose the <strong>Advanced Test</strong>. If it is too difficult, your results will tell you to take the Foundation Test.</span></li>
+    <li><span>Work alone, without a dictionary or translator.</span></li>
+    <li><span>You can change each answer once. Then it is locked.</span></li>
+    <li><span>Your level appears when you have answered every question.</span></li>
+  </ol>
+
+  <footer>English Placement Examination · A1 – C1</footer>
+</main>
+<script>
+const tb=document.getElementById('theme');
+tb.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';tb.textContent=d?'Dark':'Light';};
+</script>
+</body>
+</html>

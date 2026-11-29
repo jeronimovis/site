@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundation Test: A1 to B1</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1a1a1a;--muted:#6b6660;--rule:#d9d4cc;--accent:#8a1c1c;--sel:#1a1a1a;--selink:#fbfaf7;--ok:#1f6b3a;--okbg:#e6f1e9;--bad:#a12a2a;--badbg:#f6e4e2;--card:#ffffff}
+[data-theme=dark]{--bg:#141312;--ink:#ece8e1;--muted:#9c958b;--rule:#3a3632;--accent:#e07a6a;--sel:#ece8e1;--selink:#141312;--ok:#7fcf98;--okbg:#1d2e22;--bad:#f08f84;--badbg:#3a2220;--card:#1c1b19}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;font-size:19px;line-height:1.55;transition:background .2s,color .2s}
+.wrap{max-width:720px;margin:0 auto;padding:28px 22px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:10px;font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.theme{background:none;border:1px solid var(--rule);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer}
+header.mast{text-align:center;padding:42px 0 26px;border-bottom:3px double var(--ink)}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,7vw,60px);line-height:1.02;margin:12px 0 14px;font-weight:700;letter-spacing:-.02em}
+.dek{font-style:italic;color:var(--muted);max-width:520px;margin:0 auto}
+.rules{margin:26px 0 8px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.rules p{margin:0 0 6px}
+h2{font:600 13px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:46px 0 4px;color:var(--accent);display:flex;gap:12px;align-items:center}
+h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.q{padding:20px 0;border-bottom:1px solid var(--rule)}
+.stem{margin:0 0 12px}
+.num{font-weight:700;margin-right:8px;font-variant-numeric:oldstyle-nums}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:baseline;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;font:inherit;font-size:17px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .l{font:600 12px system-ui,sans-serif;color:var(--muted)}
+.opt.on{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.opt.on .l{color:var(--selink)}
+.opt:disabled{cursor:default}
+.q.locked .opt:not(.on){opacity:.55}
+.note{font:13px system-ui,sans-serif;color:var(--muted);margin-top:8px;min-height:1em}
+.opt.right{background:var(--okbg);color:var(--ok);border-color:var(--ok);opacity:1!important}
+.opt.wrong{background:var(--badbg);color:var(--bad);border-color:var(--bad);opacity:1!important;text-decoration:line-through}
+.opt.right .l,.opt.wrong .l{color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ink);padding:12px 22px}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.prog{flex:1;font:13px system-ui,sans-serif;color:var(--muted)}
+.track{height:3px;background:var(--rule);margin-top:6px}
+.fill{height:3px;background:var(--accent);width:0;transition:width .2s}
+.btn{font:600 14px system-ui,sans-serif;letter-spacing:.04em;padding:11px 20px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink)}
+#result{display:none;margin:40px 0 10px;padding:28px 0;border-top:3px double var(--ink);border-bottom:1px solid var(--ink)}
+#result .big{font-size:clamp(34px,6vw,48px);font-weight:700;line-height:1.1;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:17px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--rule);text-align:left}
+th{font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.advice{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0}
+a{color:var(--accent)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--bg);border:1px solid var(--ink);max-width:420px;padding:24px}
+.dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>English Placement</span><button class="theme" id="theme">Dark</button></div>
+  <header class="mast">
+    <div class="kicker">Foundation Test</div>
+    <h1>A1 to B1</h1>
+    <p class="dek">Forty-five questions on grammar and vocabulary. Find out where to start.</p>
+  </header>
+  <div class="rules">
+    <p>Choose the correct answer for each question: A, B, C or D.</p>
+    <p>You can change each answer <strong>once</strong>. After that, it is locked.</p>
+    <p>You will see your results when you have answered every question.</p>
+  </div>
+  <div id="test"></div>
+  <section id="result"></section>
+</div>
+<div class="bar"><div class="in">
+  <div class="prog"><span id="count">0</span> / <span id="total"></span> answered<div class="track"><div class="fill" id="fill"></div></div></div>
+  <button class="btn" id="finish" disabled>See my results</button>
+</div></div>
+<div class="overlay" id="ov"><div class="dialog">
+  <p>Finish the test and see your results? You won't be able to change your answers.</p>
+  <div class="row"><button class="btn ghost" id="no">Go back</button><button class="btn" id="yes">Finish</button></div>
+</div></div>
+<script>
+const KIND="low";
+const SECS=[{"level": "A1", "items": [{"stem": "___ you a student?", "opts": ["Am", "Is", "Are", "Do"], "a": 2}, {"stem": "My sister ___ in a bank.", "opts": ["work", "working", "is work", "works"], "a": 3}, {"stem": "I have ___ apple and a banana.", "opts": ["a", "an", "the", "some"], "a": 1}, {"stem": "'What's your phone number?' '___ 351 482 7790.'", "opts": ["This", "It", "It's", "Is"], "a": 2}, {"stem": "We don't have ___ milk.", "opts": ["a", "any", "some", "many"], "a": 1}, {"stem": "Those are ___ books.", "opts": ["I", "mine", "my", "me"], "a": 2}, {"stem": "I go to bed ___ eleven o'clock.", "opts": ["in", "to", "on", "at"], "a": 3}, {"stem": "'___ does the film start?' 'At nine.'", "opts": ["Who", "When", "Where", "What"], "a": 1}, {"stem": "She ___ coffee. She prefers tea.", "opts": ["don't like", "not likes", "doesn't like", "isn't like"], "a": 2}, {"stem": "There ___ two chairs in the kitchen.", "opts": ["is", "has", "be", "are"], "a": 3}, {"stem": "I can ___ the guitar.", "opts": ["plays", "play", "playing", "to play"], "a": 1}, {"stem": "My birthday is ___ May.", "opts": ["by", "on", "at", "in"], "a": 3}, {"stem": "'Is this your bag?' 'No, it's ___ bag.'", "opts": ["Annas'", "Annas", "Anna's", "Anna"], "a": 2}, {"stem": "Look! The children ___ in the garden.", "opts": ["play", "playing", "are playing", "plays"], "a": 2}, {"stem": "We ___ at home last night.", "opts": ["was", "did", "are", "were"], "a": 3}]}, {"level": "A2", "items": [{"stem": "Yesterday I ___ my grandparents.", "opts": ["visited", "visit", "visiting", "was visit"], "a": 0}, {"stem": "___ you see the match on Sunday?", "opts": ["Did", "Have", "Do", "Were"], "a": 0}, {"stem": "My brother is ___ than me.", "opts": ["tallest", "taller", "tall", "more tall"], "a": 1}, {"stem": "It's the ___ restaurant in town.", "opts": ["most good", "best", "good", "better"], "a": 1}, {"stem": "I'm ___ to buy a new phone next month.", "opts": ["want", "go", "will", "going"], "a": 3}, {"stem": "How ___ money do you have?", "opts": ["much", "lot", "many", "few"], "a": 0}, {"stem": "You ___ smoke in the hospital. It's not allowed.", "opts": ["don't have to", "mustn't", "aren't", "needn't"], "a": 1}, {"stem": "I've never ___ sushi.", "opts": ["eating", "eat", "ate", "eaten"], "a": 3}, {"stem": "He drives very ___.", "opts": ["care", "carefully", "more careful", "careful"], "a": 1}, {"stem": "I'd like ___ a table for two, please.", "opts": ["booking", "to book", "book", "booked"], "a": 1}, {"stem": "'I'm hungry.' 'I ___ make you a sandwich.'", "opts": ["do", "'m", "am going", "'ll"], "a": 3}, {"stem": "She ___ TV when the phone rang.", "opts": ["was watching", "watched", "has watched", "watches"], "a": 0}, {"stem": "There aren't ___ people here today.", "opts": ["many", "much", "a lot", "any of"], "a": 0}, {"stem": "Can you turn ___ the light? It's dark.", "opts": ["up", "in", "at", "on"], "a": 3}, {"stem": "I enjoy ___ to music.", "opts": ["listen", "listening", "to listen", "listened"], "a": 1}]}, {"level": "B1", "items": [{"stem": "I ___ here since 2019.", "opts": ["lived", "live", "am living", "have lived"], "a": 3}, {"stem": "If it rains tomorrow, we ___ at home.", "opts": ["'ll stay", "would stay", "stay", "stayed"], "a": 0}, {"stem": "This bridge ___ in 1890.", "opts": ["is building", "built", "was built", "has built"], "a": 2}, {"stem": "I ___ play football every weekend, but now I don't.", "opts": ["use to", "am used to", "used to", "was used to"], "a": 2}, {"stem": "When we arrived, the film ___ already started.", "opts": ["has", "was", "had", "did"], "a": 2}, {"stem": "If I ___ more time, I'd learn Japanese.", "opts": ["have", "will have", "had", "would have"], "a": 2}, {"stem": "That's the man ___ car was stolen.", "opts": ["whose", "which", "who", "that"], "a": 0}, {"stem": "She asked me where I ___.", "opts": ["do live", "live", "am living", "lived"], "a": 3}, {"stem": "You ___ wear a suit. It's a casual party.", "opts": ["don't have to", "mustn't", "can't", "shouldn't to"], "a": 0}, {"stem": "I haven't finished my homework ___.", "opts": ["yet", "just", "still", "already"], "a": 0}, {"stem": "He's been working ___ six hours.", "opts": ["for", "during", "since", "from"], "a": 0}, {"stem": "I'm looking forward ___ you.", "opts": ["see", "seeing", "to seeing", "to see"], "a": 2}, {"stem": "___ it was cold, we went to the beach.", "opts": ["Despite", "So", "Although", "Because"], "a": 2}, {"stem": "Could you tell me what time ___?", "opts": ["leaves the train", "the train does leave", "the train leaves", "does the train leave"], "a": 2}, {"stem": "I'm not used ___ up so early.", "opts": ["to getting", "getting", "to get", "get"], "a": 0}]}];
+const L="ABCD", PARTS=["Part one","Part two","Part three"];
+const qs=[]; let done=false;
+const test=document.getElementById('test');
+SECS.forEach((s,si)=>{
+  const h=document.createElement('h2'); h.textContent=PARTS[si]; test.appendChild(h);
+  s.items.forEach(it=>{
+    const n=qs.length+1, st={sec:si,a:it.a,choice:null,changes:0};
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p class="stem"><span class="num">${n}.</span>${it.stem.replace(/___/g,'<span style="letter-spacing:.1em">______</span>')}</p><div class="opts"></div><div class="note"></div>`;
+    const box=d.querySelector('.opts'), note=d.querySelector('.note');
+    st.btns=it.opts.map((o,i)=>{
+      const b=document.createElement('button'); b.className='opt'; b.type='button';
+      b.innerHTML=`<span class="l">${L[i]}</span><span>${o}</span>`;
+      b.onclick=()=>pick(st,i); box.appendChild(b); return b;});
+    st.el=d; st.note=note; test.appendChild(d); qs.push(st);
+  });
+});
+document.getElementById('total').textContent=qs.length;
+function pick(st,i){
+  if(done||st.choice===i)return;
+  if(st.choice===null){st.choice=i;st.note.textContent='You can change this answer once.';}
+  else if(st.changes===0){st.choice=i;st.changes=1;st.note.textContent='Answer changed. It is now locked.';st.el.classList.add('locked');st.btns.forEach(b=>b.disabled=true);}
+  else return;
+  st.btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  const c=qs.filter(q=>q.choice!==null).length;
+  document.getElementById('count').textContent=c;
+  document.getElementById('fill').style.width=(100*c/qs.length)+'%';
+  document.getElementById('finish').disabled=c<qs.length;
+}
+const ov=document.getElementById('ov');
+document.getElementById('finish').onclick=()=>{ if(done){location.reload();return;} ov.style.display='flex';};
+document.getElementById('no').onclick=()=>ov.style.display='none';
+document.getElementById('yes').onclick=()=>{ov.style.display='none';finish();};
+function finish(){
+  done=true;
+  const sc=[0,0,0];
+  qs.forEach(q=>{
+    const ok=q.choice===q.a; if(ok)sc[q.sec]++;
+    q.btns.forEach((b,j)=>{b.disabled=true;b.classList.remove('on');
+      if(j===q.a)b.classList.add('right'); else if(j===q.choice)b.classList.add('wrong');});
+    q.note.textContent=ok?'Correct.':'Incorrect. The correct answer is '+L[q.a]+'.';
+    q.el.classList.remove('locked');
+  });
+  const lv=SECS.map(s=>s.level), P=10, total=sc.reduce((a,b)=>a+b,0);
+  let level, advice='', border=false;
+  const first=sc.findIndex(x=>x<P);
+  if(KIND==='low'){
+    if(first===-1){level='B1 or above';advice='You did very well. Take the <a href="b1-to-c1.html">Advanced Test</a> to find out how far above B1 you are.';}
+    else{level=lv[first];border=sc[first]>=8;}
+  }else{
+    if(sc[0]<8){level='Below B1';advice='This test may be too difficult for you right now. Take the <a href="a1-to-b1.html">Foundation Test</a> to find your starting point.';}
+    else if(first===-1){level='C1 or above';advice='Excellent work. You are ready for advanced material.';}
+    else{level=lv[first];border=sc[first]>=8;}
+  }
+  if(border)advice+=(advice?' ':'')+'Your score in one part was close to the line, so a short speaking interview would help to confirm your level.';
+  const r=document.getElementById('result');
+  r.innerHTML=`<div class="kicker">Your result</div><div class="big">${level==='Below B1'?'Below B1':'Start at '+level}</div>
+  <p>You answered <strong>${total} of ${qs.length}</strong> questions correctly.</p>
+  <table><tr><th>Part</th><th>Level tested</th><th style="text-align:right">Score</th></tr>
+  ${sc.map((x,i)=>`<tr><td>${PARTS[i]}</td><td>${lv[i]}</td><td class="n">${x} / ${SECS[i].items.length}</td></tr>`).join('')}</table>
+  ${advice?`<p class="advice">${advice}</p>`:''}
+  <p style="font-size:16px;color:var(--muted)">Scroll up to see the correct answers to every question.</p>`;
+  r.style.display='block'; r.scrollIntoView({behavior:'smooth'});
+  const f=document.getElementById('finish'); f.textContent='Start again'; f.disabled=false;
+}
+const tb=document.getElementById('theme');
+tb.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';tb.textContent=d?'Dark':'Light';};
+</script>
+</body>
+</html>
