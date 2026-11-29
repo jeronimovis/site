@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef"></script>
+<title>Resources | Jerónimo Visñovezky, English Teacher</title>
+<meta name="description" content="Free books, workbooks, tests and tools for English students and teachers, all written and built by Jerónimo Visñovezky.">
+<script>
+/* Theme: light by default. Shares the 'jv-theme' choice with index.html (light / dark / auto). */
+(function(){var r=document.documentElement,p='light';try{p=localStorage.getItem('jv-theme')||'light'}catch(e){}
+if(p!=='light'&&p!=='dark'&&p!=='auto')p='light';
+var d=p==='dark'||(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+r.setAttribute('data-theme',d?'dark':'light');r.setAttribute('data-mode',p);r.classList.add('js');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Same editorial system as index.html */
+:root{
+  --bg:#e9dfcb; --surface:#f4eee2; --tint:#dfd3bb;
+  --ink:#121212; --ink-2:#36322c; --muted:#625b50;
+  --rule:#c9bca2; --accent:#a11d1d; --on-accent:#ffffff; --mark:#f3d27a;
+  --navy:#1c2a44; --green:#2f5d46; --plum:#6b2a5e;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Libre Franklin','Franklin Gothic Medium','Helvetica Neue',Arial,sans-serif;
+  --wrap:1120px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#131313; --surface:#1a1a19; --tint:#1d1c1a;
+  --ink:#eceae5; --ink-2:#c9c6bf; --muted:#9a968e;
+  --rule:#302e2b; --accent:#f08b7d; --on-accent:#131313; --mark:#5b4a17;
+  --navy:#a9b8d6; --green:#8fc4a6; --plum:#d7a3cb;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.015em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px),3vw)}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}
+.kicker{font:600 .74rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.small{font:400 .82rem/1.5 var(--sans);color:var(--muted);letter-spacing:.01em}
+.small a{color:var(--ink);text-underline-offset:3px}
+
+/* header */
+.masthead{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule);transition:box-shadow .3s}
+.masthead.stuck{box-shadow:0 14px 30px -24px #000a}
+.masthead .wrap{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;padding-block:.85rem}
+.brand{font:600 1.3rem/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.brand em{font-weight:400;color:var(--muted)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.nav a{position:relative;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding-block:.45rem}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1);transform-origin:left}
+.nav a.active{color:var(--accent)}
+.nav a.home{color:var(--muted)}
+.toggle{display:inline-flex;align-items:center;gap:.45rem;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.5rem .85rem;cursor:pointer;transition:border-color .2s}
+.toggle:hover{border-color:var(--ink)}
+.toggle svg{width:14px;height:14px;display:none}
+:root[data-mode="auto"] .toggle .auto,
+:root[data-mode="light"] .toggle .sun,:root:not([data-mode]) .toggle .sun,
+:root[data-mode="dark"] .toggle .moon{display:block;animation:icon-in .4s var(--ease)}
+@keyframes icon-in{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+@media (max-width:600px){.nav{margin-left:0;width:100%;justify-content:space-between;gap:.75rem}}
+
+.dateline{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:.6rem;font:600 .68rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* buttons */
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:1.05em 1.5em;border:1px solid var(--ink);color:var(--bg);background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/100% 0,var(--ink);transition:background-size .35s var(--ease),border-color .35s,color .35s,transform .2s}
+.btn:hover{background-size:100% 100%,auto;border-color:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/100% 0,transparent;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink);color:var(--bg)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* sections */
+section{padding-block:clamp(3rem,6vw,4.75rem)}
+section[id]{scroll-margin-top:4.5rem}
+.label{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.85rem;margin-bottom:clamp(1.25rem,3vw,1.75rem)}
+.label::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--ink);transform-origin:left;transition:transform 1s var(--ease)}
+.label span{font:700 .74rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.label i{font:italic 400 .95rem/1.3 var(--serif);color:var(--muted)}
+.label span,.label i{transition:opacity .7s .35s}
+.js .label:not(.in)::before{transform:scaleX(0)}
+.js .label:not(.in) span,.js .label:not(.in) i{opacity:0}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,26rem);gap:.75rem clamp(2rem,5vw,4rem);align-items:end;margin-bottom:clamp(2rem,4.5vw,3rem)}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
+.sec-head p{color:var(--ink-2);font-size:1.12rem}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr}}
+
+/* reveals */
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+.js [data-split] .w>span{transform:translateY(115%)}
+.js [data-split].in .w>span{transform:none;transition:transform .9s var(--ease) calc(var(--i)*70ms + var(--d,0ms))}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:clamp(2.5rem,6vw,4.5rem)}
+.hero .kicker{margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+.dek{font:italic 400 clamp(1.25rem,2.6vw,1.65rem)/1.3 var(--serif);color:var(--ink-2);margin-top:1.1rem}
+.hero .rule{width:56px;height:2px;background:var(--accent);margin:1.8rem 0;transform-origin:left;transition:transform .9s var(--ease) .7s}
+.js .hero .rule:not(.in){transform:scaleX(0)}
+.lede{max-width:36rem;font-size:clamp(1.12rem,1.7vw,1.25rem);line-height:1.6;color:var(--ink-2)}
+.hl{color:var(--ink);font-weight:600;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 100%/100% 42%;transition:background-size 1.1s var(--ease) 1.1s}
+.js .hl:not(.in){background-size:0 42%}
+.hero .row{margin-top:1.9rem}
+/* fanned stack of covers */
+.fan{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:1/1;display:block}
+.fan img{position:absolute;left:50%;top:50%;width:46%;height:auto;aspect-ratio:3/4.2;object-fit:cover;object-position:top;border-radius:2px 5px 5px 2px;box-shadow:0 1px 2px #0002,0 22px 44px -18px #0008;transform:translate(-50%,-50%) rotate(var(--r)) translateX(var(--x));transition:transform .6s var(--ease)}
+.fan img:nth-child(1){--r:-12deg;--x:-34%;z-index:1}
+.fan img:nth-child(2){--r:-1deg;--x:0%;z-index:3}
+.fan img:nth-child(3){--r:11deg;--x:34%;z-index:2}
+.fan:hover img:nth-child(1){--r:-17deg;--x:-52%}
+.fan:hover img:nth-child(3){--r:16deg;--x:52%}
+.fan:hover img:nth-child(2){--r:0deg;--x:0%;transform:translate(-50%,-54%)}
+.fan .stamp{position:absolute;right:2%;bottom:4%;z-index:4;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--accent);color:var(--on-accent);font:700 .62rem/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 10px 24px -12px #0009}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .fan{order:-1;width:280px}
+  .hero .rule{margin-inline:auto}
+  .hero .row{justify-content:center}
+}
+
+/* filter bar */
+.filters{position:sticky;top:3.6rem;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-block:.9rem;border-block:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.filters .small{margin-right:auto;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
+.chip{font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip b{font-weight:500;opacity:.6;margin-left:.35em}
+@media (max-width:600px){.filters{top:6.2rem}.filters .small{width:100%}}
+
+/* gallery */
+.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:3rem 1.75rem}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:2rem 1.25rem}
+.card{display:grid;gap:.45rem;align-content:start;min-width:0}
+.card[hidden]{display:none}
+.thumb{position:relative;display:block;margin-bottom:.75rem;text-decoration:none}
+.thumb img,.tc{width:100%;height:auto;aspect-ratio:3/4.2;object-fit:cover;object-position:top;border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px #0002,0 14px 30px -14px #0006;transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover .thumb img,.card:hover .tc{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 1px 2px #0002,0 26px 44px -18px #0008}
+.badge{position:absolute;top:.6rem;left:-.4rem;z-index:2;background:var(--accent);color:var(--on-accent);font:700 .6rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:.45em .65em .4em;box-shadow:0 6px 14px -8px #000a}
+.meta{font:600 .64rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:1.3rem;line-height:1.18;font-weight:600}
+.card h3 a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0 1px;transition:background-size .35s var(--ease)}
+.card:hover h3 a{background-size:100% 1px}
+.by{font:italic 400 .95rem/1.35 var(--serif);color:var(--muted)}
+.desc{color:var(--ink-2);font-size:1rem;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem}
+.tag{font:600 .6rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:.38em .65em}
+.links{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.35rem}
+.links a{font:600 .68rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.links a:hover{border-bottom-color:currentColor}
+.grid.sm .card h3{font-size:1.02rem}
+.grid.sm .desc{font-size:.9rem}
+.grid.sm .thumb{margin-bottom:.5rem}
+.grid.sm .meta{font-size:.58rem}
+.empty{font:italic 400 1.1rem/1.5 var(--serif);color:var(--muted)}
+
+/* typographic covers for resources without a printed cover */
+.tc{position:relative;display:grid;place-items:center;padding:12% 9%;background:var(--tint);border:1px solid var(--rule);overflow:hidden;--c1:var(--navy);--c2:var(--accent)}
+.tc::before,.tc::after{content:"";position:absolute;inset:-12px;pointer-events:none;background:radial-gradient(circle,var(--c) 0 1.5px,transparent 2px) 0 0/8px 8px;transition:transform 1.2s var(--ease)}
+.tc::before{--c:var(--c1);-webkit-mask-image:linear-gradient(140deg,#000 0%,transparent 55%);mask-image:linear-gradient(140deg,#000 0%,transparent 55%)}
+.tc::after{--c:var(--c2);-webkit-mask-image:linear-gradient(320deg,#000 0%,transparent 55%);mask-image:linear-gradient(320deg,#000 0%,transparent 55%)}
+.card:hover .tc::before{transform:translate(8px,8px)}
+.card:hover .tc::after{transform:translate(-8px,-8px)}
+.tc-card{position:relative;z-index:1;width:100%;display:grid;justify-items:center;gap:.45rem;text-align:center;background:var(--surface);border-top:4px solid var(--c1);padding:1.1rem .7rem 1.2rem;box-shadow:0 18px 36px -22px #0008}
+.tc .k{font:600 .52rem/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c2)}
+.tc .t{font:500 clamp(1.15rem,1.9vw,1.45rem)/1.02 var(--serif);letter-spacing:-.015em;color:var(--c1)}
+.tc .s{font:italic 400 .82rem/1.25 var(--serif);color:var(--c2)}
+.tc .r{width:34px;height:1px;background:var(--c2);margin:.15rem 0}
+.tc .a{font:600 .52rem/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.tc.green{--c1:var(--green)}
+.tc.plum{--c1:var(--plum)}
+.tc.ink{--c1:var(--ink)}
+.tc.red{--c1:var(--accent);--c2:var(--navy)}
+.grid.sm .tc{padding:12% 7%}
+.grid.sm .tc-card{padding:.8rem .45rem .9rem;gap:.3rem}
+.grid.sm .tc .t{font-size:.98rem}
+.grid.sm .tc .s{font-size:.7rem}
+.grid.sm .tc .k{font-size:.46rem}
+.grid.sm .tc .a,.grid.sm .tc .r{display:none}
+
+/* hobby band */
+#hobby{border-top:1px solid var(--rule)}
+#hobby .sec-head h2{font-style:italic;font-weight:400}
+
+/* ownership note + footer */
+.owner{display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:center;padding:clamp(1.5rem,3vw,2rem);background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--ink);margin-bottom:clamp(3rem,6vw,4.5rem)}
+.owner img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 35%;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--rule)}
+.owner p:not(.kicker){color:var(--ink-2);font-size:1.08rem;margin-top:.4rem}
+.owner .row{margin-top:.9rem}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,1fr);gap:2.25rem 1rem}.grid.sm{grid-template-columns:repeat(3,1fr);gap:1.5rem .8rem}.grid.sm .desc,.grid.sm .tc .s{display:none}}
+@media (max-width:560px){.owner{grid-template-columns:1fr;justify-items:start}}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding-block:1.5rem 2.5rem;font:400 .82rem/1.5 var(--sans);color:var(--muted)}
+footer a{color:var(--ink);text-underline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-reveal],.js [data-split] .w>span{opacity:1!important;transform:none!important}
+  .js .label::before,.js .hero .rule{transform:none!important}
+  .js .label span,.js .label i{opacity:1!important}
+  .js .hl{background-size:100% 42%!important}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="masthead" id="masthead">
+  <div class="wrap">
+    <a data-umami-event="res_nav_brand" class="brand" href="index.html" aria-label="Jerónimo Visñovezky, main page">Jerónimo <em>V.</em></a>
+    <nav class="nav" aria-label="Resources">
+      <a data-umami-event="res_nav_home" class="home" href="index.html">← Home</a>
+      <a data-umami-event="res_nav_books" href="#books">Books</a>
+      <a data-umami-event="res_nav_online" href="#online">Online</a>
+      <a data-umami-event="res_nav_tools" href="#tools">Tools</a>
+      <a data-umami-event="res_nav_hobby" href="#hobby">Hobby</a>
+      <button class="toggle" id="theme" type="button">
+        <svg class="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="dateline" data-reveal>
+    <span id="today">Resources edition</span>
+    <span><span id="total">All</span> free resources · Written, drawn and built by Jerónimo Visñovezky</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <p class="kicker" data-reveal>The shelf · Resources by Jerónimo Visñovezky</p>
+      <h1 data-split>Everything I've made for learning English.</h1>
+      <p class="dek" data-reveal style="--d:.55s">Books, workbooks, tests and tools. All mine, all free.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="lede" data-reveal style="--d:.75s">Over 20+ years of teaching I've written books, drawn covers, built online workbooks and made tools for my classes. Here they are in one place, <span class="hl">for students, teachers and readers</span>. Use them on your own, or bring them to class.</p>
+      <div class="row" data-reveal style="--d:.95s">
+        <a data-umami-event="res_placement_hero" class="btn" href="https://jeronimov.org/qr/placement/">Find your level first <span class="arr" aria-hidden="true">→</span></a>
+        <a data-umami-event="res_home_hero" class="btn ghost" href="index.html">About my classes</a>
+      </div>
+    </div>
+    <a class="fan" href="#books" data-reveal style="--d:.3s" aria-label="Go to the books">
+      <img src="images/essay-cover.jpg" alt="" width="600" height="788">
+      <img src="images/gramatica-cover.jpg" alt="" width="564" height="824">
+      <img src="images/ways-cover.jpg" alt="" width="600" height="839">
+      <span class="stamp" aria-hidden="true">All<br>free</span>
+    </a>
+  </section>
+
+  <div class="filters" role="group" aria-label="Show resources for">
+    <span class="small">Show resources for</span>
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">Everyone</button>
+    <button class="chip" type="button" data-filter="students" aria-pressed="false">Students</button>
+    <button class="chip" type="button" data-filter="teachers" aria-pressed="false">Teachers</button>
+    <button class="chip" type="button" data-filter="writers" aria-pressed="false">Readers &amp; writers</button>
+  </div>
+
+  <!-- Sections are rendered from the SECTIONS and RESOURCES lists in the script at the bottom. -->
+  <div id="shelf"></div>
+  <noscript><p class="empty" style="padding-block:3rem">This gallery needs JavaScript. You can still find my main books on the <a href="index.html#books">home page</a>.</p></noscript>
+
+  <aside class="owner" data-reveal>
+    <img src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400">
+    <div>
+      <p class="kicker">Who made these</p>
+      <p>Every resource on this page was written, compiled or built by me, Jerónimo Visñovezky, an English teacher from Argentina. They're free to use with your students or on your own. If you'd like help using them, my classes are one-to-one on Zoom®.</p>
+      <div class="row">
+        <a data-umami-event="res_schedule" class="btn" href="https://jeronimov.org/redirect/form_schedule.html">Book your first class <span class="arr" aria-hidden="true">→</span></a>
+        <a data-umami-event="res_home_owner" class="btn ghost" href="index.html">Back to the main page</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>All resources © 2026 Jerónimo Visñovezky. Free to use; please credit me.</span>
+    <span><a data-umami-event="res_footer_home" href="index.html">jeronimov.org</a> · I made this website myself. Kinda.</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   HOW TO ADD A RESOURCE
+   Add one object to RESOURCES. Fields:
+     section : id of a section in SECTIONS ('books', 'online', 'tools', 'hobby')
+     title   : name of the resource
+     by      : credit line (defaults to "By Jerónimo Visñovezky")
+     meta    : short line above the title, e.g. "Book · Spanish · 240 pages"
+     desc    : one or two sentences
+     for     : who it's for: any of 'students', 'teachers', 'writers'
+     tags    : optional small labels, e.g. ['B1–C1', 'PDF']
+     badge   : optional, e.g. 'New'
+     img     : cover image in images/ (3:4 portrait works best)
+       or
+     cover   : typographic cover, if there's no image:
+               {style:'navy'|'green'|'plum'|'ink'|'red', k:'kicker', t:'title', s:'subtitle'}
+     links   : [{label, href, event}], the first link is also where the cover points
+   To add a whole new section, add one object to SECTIONS (small:true = small thumbnails).
+   ===================================================================== */
+var SECTIONS=[
+  {id:'books',  label:'Books',            note:'Free PDFs',            title:'Books I wrote',                 dek:'Grammar, vocabulary, essays and verbs, explained the way I explain them in class. Download them and keep them.'},
+  {id:'online', label:'Online materials', note:'Open in your browser', title:'Workbooks, tests and exam prep', dek:'Interactive materials that run in your browser. Start with the placement test if you don’t know your level.'},
+  {id:'tools',  label:'Things I built',   note:'For teachers and readers', title:'Tools for teaching and reading', dek:'Small apps I made for my own classes and reading, shared so other people can use them too.'},
+  {id:'hobby',  label:'Hobby',            note:'Writing · in Spanish', title:'When I’m not teaching, I write.', dek:'Fiction-writing tools and my close readings of Argentine short-story writers. Mostly in Spanish.', small:true}
+];
+
+var ME='By Jerónimo Visñovezky';
+var RESOURCES=[
+  /* ---------- BOOKS ---------- */
+  {section:'books', title:'Gramática inglesa para desesperados', meta:'Book · Spanish · 240 pages',
+   desc:'Struggling to pass an English exam? English grammar explained in Spanish, step by step, in 40 topics. Also a podcast.',
+   for:['students'], tags:['Grammar','PDF','Podcast'], img:'images/gramatica-cover.jpg', w:564, h:824,
+   links:[{label:'Free PDF',href:'https://drive.google.com/file/d/1UY_aQ7iqJ_Bp4QRIwwM8pNvAZ0Jgzby0/view?usp=sharing',event:'res_grammar_pdf'},
+          {label:'Spotify',href:'https://open.spotify.com/show/1I3lXN95XZpCFCKB4TBtuu?si=f82683ecc59642d7',event:'res_grammar_spoty'}]},
+  {section:'books', title:'Essay writing ruined', meta:'Book · English',
+   desc:'Three lessons on writing a passing essay under exam pressure, with a clear, structured method.',
+   for:['students'], tags:['Writing','Exams'], img:'images/essay-cover.jpg', w:600, h:788,
+   links:[{label:'Read it',href:'https://jeronimov.org/qr/essay/',event:'res_essay'}]},
+  {section:'books', title:'Ways: vocabulary for life', by:'Compiled by Jerónimo Visñovezky and Ayelén Alfaro', meta:'Book · English',
+   desc:'Grow your advanced vocabulary, one category at a time: ways of walking, laughing, speaking and more.',
+   for:['students'], tags:['Vocabulary','Advanced','PDF'], img:'images/ways-cover.jpg', w:600, h:839,
+   links:[{label:'Free PDF',href:'https://drive.google.com/file/d/13oBbZ6X01eeS1K2cZCRu-EkqTPGCLl2S/view?usp=sharing',event:'res_ways_pdf'}]},
+  {section:'books', title:'Irregular verbs', meta:'Book · English',
+   desc:'Pronouncing, spelling and memorising them, with a list, audio and activities.',
+   for:['students'], tags:['Verbs','Audio'], img:'images/irregular-cover.jpg', w:600, h:852,
+   links:[{label:'Open it',href:'https://jeronimov.org/qr/grammar/irregular_verbs/',event:'res_irregular'}]},
+  {section:'books', title:'Distancia cercana en clases de inglés', meta:'Book · Spanish · For teachers',
+   desc:'For teachers: practical ideas to make your English classes on Zoom feel closer and work better.',
+   for:['teachers'], tags:['Teaching online','PDF'], img:'images/distancia-cover.jpg', w:563, h:800,
+   links:[{label:'Free PDF',href:'https://drive.google.com/file/d/1GD0QB-ao9MrPn6Z39UzQjiE6X7eLS18-/view?usp=sharing',event:'res_distancia_pdf'}]},
+
+  /* ---------- ONLINE MATERIALS ---------- */
+  {section:'online', title:'Verbs in Real Speech', meta:'Workbook · Browser + PDF', badge:'New',
+   desc:'Built from the verb mistakes that come up in my classes, with real native-speaker examples. What Argentine learners get wrong, and how to fix it.',
+   for:['students','teachers'], tags:['B1–C1','Verbs','Self-study'],
+   cover:{style:'navy', k:'A self-study workbook', t:'Verbs in Real Speech', s:'What Argentine learners get wrong'},
+   links:[{label:'Start',href:'https://jeronimov.org/qr/grammar/verbs/',event:'res_verbs_start'},
+          {label:'Course map',href:'https://jeronimov.org/qr/grammar/verbs/#map',event:'res_verbs_map'},
+          {label:'PDF',href:'https://jeronimov.org/qr/grammar/verbs/verbs.pdf',event:'res_verbs_pdf'}]},
+  {section:'online', title:'English placement test', meta:'Test · Browser',
+   desc:'Two 45-question tests of grammar and vocabulary, Foundation (A1–B1) and Advanced (B1–C1). Your level appears when you finish.',
+   for:['students','teachers'], tags:['A1–C1','Grammar','Vocabulary'],
+   cover:{style:'green', k:'Placement examination', t:'What’s my level?', s:'Two tests · 45 questions each'},
+   links:[{label:'Take the test',href:'https://jeronimov.org/qr/placement/',event:'res_placement'}]},
+  {section:'online', title:'B1 Preliminary: exam preparation', meta:'Exam guide · Browser + PDFs',
+   desc:'The four Cambridge B1 Preliminary papers (Reading, Writing, Listening and Speaking) broken down step by step, with a strategy for each.',
+   for:['students','teachers'], tags:['B1','Cambridge','PDFs'],
+   cover:{style:'plum', k:'Cambridge English', t:'B1 Preliminary', s:'Tips for all four papers'},
+   links:[{label:'Open the guide',href:'https://jeronimov.org/qr/class/02b1agustin/01b1tips/',event:'res_b1tips'}]},
+
+  /* ---------- TOOLS ---------- */
+  {section:'tools', title:'LessonRender', meta:'Web app · For teachers',
+   desc:'Turn a simple text file into an interactive English lesson your students can use right away.',
+   for:['teachers'], tags:['Lessons','Free'],
+   cover:{style:'red', k:'Teaching tool', t:'LessonRender', s:'Text file in, lesson out'},
+   links:[{label:'Visit',href:'https://jeronimovis.github.io/lessonrender/',event:'res_lessonrender'}]},
+  {section:'tools', title:'txtWorm', meta:'Web app · For readers',
+   desc:'Open any plain text file and read it like a real book.',
+   for:['writers'], tags:['Reading','Open source'],
+   cover:{style:'ink', k:'Reading tool', t:'txtWorm', s:'Plain text, read like a book'},
+   links:[{label:'GitHub',href:'https://github.com/jeronimovis/txtworm',event:'res_txtworm'}]},
+
+  /* ---------- HOBBY (small thumbnails) ---------- */
+  {section:'hobby', title:'Mesa de escritura', meta:'Writing tools · ES/EN',
+   desc:'Plot structures, scene builders, a name finder and prompts for fiction writers.',
+   for:['writers'], cover:{style:'red', k:'The writing desk', t:'Mesa de escritura', s:'Tools for fiction'},
+   links:[{label:'Open',href:'https://jeronimov.org/qr/writing/',event:'res_writing'}]},
+  {section:'hobby', title:'La escalera de la escritura', meta:'Guide · Spanish',
+   desc:'Short-story writing in nine steps, with a quiz and a prompt at each one.',
+   for:['writers'], cover:{style:'navy', k:'Nine levels', t:'La escalera de la escritura', s:'Un cuento, paso a paso'},
+   links:[{label:'Open',href:'https://jeronimov.org/qr/writing/staircase.html',event:'res_staircase'}]},
+  {section:'hobby', title:'Anatomía de Casciari', meta:'Reading notes · PDF',
+   desc:'176 stories across three books by Hernán Casciari, taken apart.',
+   for:['writers'], img:'images/hobby-anatomia-casciari.jpg', w:360, h:501,
+   links:[{label:'PDF',href:'https://drive.google.com/file/d/1GPR6TXPsgRBvSVbe7ZBsoeRX39ht2PPd/view?usp=sharing',event:'res_anat_casciari'}]},
+  {section:'hobby', title:'Anatomía de Schweblin', meta:'Reading notes · PDF',
+   desc:'Three books by Samanta Schweblin, examined story by story.',
+   for:['writers'], img:'images/hobby-anatomia-schweblin.jpg', w:360, h:505,
+   links:[{label:'PDF',href:'https://drive.google.com/file/d/1tgdVtMFl-1PS4lCOnUmTRW6bT-Tcpdkx/view?usp=sharing',event:'res_anat_schweblin'}]},
+  {section:'hobby', title:'Anatomía de Mariana Enriquez', meta:'Reading notes · PDF',
+   desc:'36 stories from three books, 2009–2024.',
+   for:['writers'], img:'images/hobby-anatomia-enriquez.jpg', w:360, h:505,
+   links:[{label:'PDF',href:'https://drive.google.com/file/d/1Ay7ToAw95ya4cwi8ndAY_9jxL0tmGr_R/view?usp=sharing',event:'res_anat_enriquez'}]},
+  {section:'hobby', title:'Cómo carajo hacen', meta:'Reading notes · PDF',
+   desc:'200 stories by Schweblin, Russo, Verni and Casciari, compared.',
+   for:['writers'], img:'images/hobby-como-carajo-hacen.jpg', w:360, h:504,
+   links:[{label:'PDF',href:'https://drive.google.com/file/d/16vzFve-GUPVv3cErqZfnVa6fnnYjLoOk/view?usp=sharing',event:'res_como_carajo'}]},
+  {section:'hobby', title:'Una vida inventada', meta:'Reading notes · PDF',
+   desc:'How the characters in Nicolás Verni’s Luces are built, read through his own ideas.',
+   for:['writers'], img:'images/hobby-una-vida-inventada.jpg', w:360, h:504,
+   links:[{label:'PDF',href:'https://drive.google.com/file/d/1BiTtGcXoPCQfUR6UNfnet-N4u9OUWHj3/view?usp=sharing',event:'res_vida_inventada'}]}
+];
+
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AUD={students:'Students',teachers:'Teachers',writers:'Readers & writers'};
+
+  /* ---------- tiny element builder ---------- */
+  function h(tag,attrs,kids){
+    var e=document.createElement(tag);
+    for(var k in attrs||{}){if(attrs[k]==null)continue;if(k==='text')e.textContent=attrs[k];else if(k==='cls')e.className=attrs[k];else e.setAttribute(k,attrs[k])}
+    (kids||[]).forEach(function(c){if(c)e.appendChild(c)});
+    return e;
+  }
+  function linkAttrs(l,extra){
+    var ext=/^https?:/.test(l.href)&&l.href.indexOf('jeronimov.org/')===-1;
+    var a={href:l.href,'data-umami-event':l.event||null};
+    if(ext){a.target='_blank';a.rel='noopener'}
+    for(var k in extra||{})a[k]=extra[k];
+    return a;
+  }
+
+  /* ---------- render ---------- */
+  var shelf=document.getElementById('shelf');
+  SECTIONS.forEach(function(s){
+    var items=RESOURCES.filter(function(r){return r.section===s.id});
+    if(!items.length)return;
+    var list=h('ul',{cls:'grid'+(s.small?' sm':'')});
+    items.forEach(function(r,i){
+      var first=r.links&&r.links[0];
+      var vis;
+      if(r.img){vis=h('img',{src:r.img,alt:'Cover of '+r.title,width:r.w||600,height:r.h||840,loading:'lazy'})}
+      else{var c=r.cover||{};vis=h('span',{cls:'tc '+(c.style||'navy'),'aria-hidden':'true'},[h('span',{cls:'tc-card'},[
+        h('span',{cls:'k',text:c.k||''}),h('span',{cls:'t',text:c.t||r.title}),c.s?h('span',{cls:'s',text:c.s}):null,
+        h('span',{cls:'r'}),h('span',{cls:'a',text:'Jerónimo Visñovezky'})])])}
+      var thumb=h('a',linkAttrs(first,{cls:'thumb','aria-label':'Open '+r.title,tabindex:'-1'}),[vis,r.badge?h('span',{cls:'badge',text:r.badge}):null]);
+      var tags=s.small?null:h('div',{cls:'tags'},(r.for||[]).map(function(a){return h('span',{cls:'tag',text:AUD[a]||a})}).concat((r.tags||[]).map(function(t){return h('span',{cls:'tag',text:t})})));
+      var links=r.links&&r.links.length?h('p',{cls:'links'},r.links.map(function(l){return h('a',linkAttrs(l,{text:l.label+(l===first?' →':'')}))})):null;
+      var li=h('li',{cls:'card','data-for':(r.for||[]).join(' '),'data-reveal':''},[
+        thumb,
+        r.meta?h('p',{cls:'meta',text:r.meta}):null,
+        h('h3',null,[h('a',linkAttrs(first,{text:r.title}))]),
+        h('p',{cls:'by',text:r.by||ME}),
+        r.desc?h('p',{cls:'desc',text:r.desc}):null,
+        tags,links
+      ]);
+      li.style.setProperty('--d',((i%5)*90)+'ms');
+      list.appendChild(li);
+    });
+    var sec=h('section',{id:s.id},[
+      h('div',{cls:'label'},[h('span',{text:s.label}),h('i',{text:s.note+' · '+items.length})]),
+      h('div',{cls:'sec-head'},[h('h2',{'data-split':'',text:s.title}),h('p',{'data-reveal':'',text:s.dek})]),
+      list,
+      h('p',{cls:'empty',hidden:'',text:'Nothing here for this group. Try “Everyone”.'})
+    ]);
+    shelf.appendChild(sec);
+  });
+  document.getElementById('total').textContent=RESOURCES.length;
+
+  /* ---------- filters ---------- */
+  var chips=document.querySelectorAll('.chip');
+  function count(f){return RESOURCES.filter(function(r){return f==='all'||(r.for||[]).indexOf(f)>-1}).length}
+  chips.forEach(function(c){c.appendChild(h('b',{text:count(c.getAttribute('data-filter'))}))});
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-filter');
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    shelf.querySelectorAll('section').forEach(function(sec){
+      var shown=0;
+      sec.querySelectorAll('.card').forEach(function(card){
+        var ok=f==='all'||card.getAttribute('data-for').split(' ').indexOf(f)>-1;
+        card.hidden=!ok;if(ok){shown++;card.classList.add('in')}
+      });
+      sec.querySelector('.empty').hidden=shown>0;
+    });
+    try{if(window.umami)umami.track('res_filter_'+f)}catch(e){}
+  })});
+
+  /* ---------- theme: Light → Dark → Auto (starts on Light) ---------- */
+  var btn=document.getElementById('theme'), lbl=document.getElementById('theme-label');
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  var mode=root.getAttribute('data-mode')||'light';
+  var names={auto:'Auto',light:'Light',dark:'Dark'}, next={light:'dark',dark:'auto',auto:'light'};
+  function apply(){
+    var dark=mode==='dark'||(mode==='auto'&&mq&&mq.matches);
+    root.setAttribute('data-theme',dark?'dark':'light');
+    root.setAttribute('data-mode',mode);
+    lbl.textContent=names[mode];
+    btn.setAttribute('aria-label','Theme: '+names[mode]+'. Switch to '+names[next[mode]]+'.');
+  }
+  apply();
+  btn.addEventListener('click',function(){mode=next[mode];try{localStorage.setItem('jv-theme',mode)}catch(e){}apply()});
+  if(mq){var onMq=function(){if(mode==='auto')apply()};
+    if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);}
+
+  /* ---------- dateline ---------- */
+  try{document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
+
+  /* ---------- split headlines into words ---------- */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var words=el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label',words.join(' '));
+    el.textContent='';
+    words.forEach(function(w,i){
+      var o=h('span',{cls:'w','aria-hidden':'true'}), s=h('span',{text:w});
+      s.style.setProperty('--i',i);o.appendChild(s);el.appendChild(o);
+      if(i<words.length-1)el.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var targets=document.querySelectorAll('[data-reveal],[data-split],.label,.hl,.hero .rule');
+  function show(el){el.classList.add('in');
+    if(el.hasAttribute('data-reveal'))setTimeout(function(){el.removeAttribute('data-reveal')},1900)}
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);show(en.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(t){io.observe(t)});
+    var links={};
+    document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var nio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){var a=links[en.target.id];if(!a)return;
+        if(en.isIntersecting){for(var k in links)links[k].classList.remove('active');a.classList.add('active')}
+        else a.classList.remove('active')});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)nio.observe(s)});
+  }else{targets.forEach(show)}
+
+  /* ---------- reading progress + header shadow ---------- */
+  var bar=document.getElementById('progress'), head=document.getElementById('masthead'), ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var hh=document.documentElement.scrollHeight-window.innerHeight, y=window.scrollY||0;
+      bar.style.transform='scaleX('+(hh>0?Math.min(y/hh,1):0)+')';
+      head.classList.toggle('stuck',y>8);
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
