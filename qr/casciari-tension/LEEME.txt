@@ -1,0 +1,7 @@
+Tensión en 100 covers / Tension in 100 Covers
+
+Abrí index.html con doble clic. Funciona sin conexión.
+Mantené juntos index.html, data.js, las dos imágenes banner y la carpeta fonts.
+
+Double-click index.html. It works offline.
+Keep index.html, data.js, both banner images and the fonts folder together.

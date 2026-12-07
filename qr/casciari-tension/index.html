@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensión en 100 covers</title>
+<meta name="claude:search" content="Un ensayo visual bilingüe (español e inglés) sobre cómo construyen la tensión 99 cuentos breves versionados en el libro 100 covers de cuentos clásicos. Abre con un banner de collage en semitono y muestra un espectrograma de tensión cuento por cuento, curvas medianas, cadenas de causa y efecto, siembras y pagos, finales y un explorador de cada cuento. Cierra con un taller donde el lector dibuja la curva de su propio cuento. Parecido a una nota de gráficos de un diario o a un cuaderno de análisis literario.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* VOICE  editorial, de mesa de gráficos de un buen diario, sobre literatura: preciso y con aire
+   IDEA   un sismógrafo del relato: cada cuento es una tira de calor que se enciende hacia el final
+   PICTURE banner de collage en semitono (claro/oscuro según el tema) y, debajo, el espectrograma de los 99 cuentos
+   COLOUR blanco y tinta; rampa de calor roja para la tensión; rojo = «pero», violeta = «porque», gris = «y entonces»
+   TYPE   Newsreader (titulares y texto) + Inter (rótulos de gráficos)
+   LAYOUT banner a todo el ancho con el título en su zona vacía de la izquierda; en el teléfono, recorte a la cara y título debajo */
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mute:#666;--rule:#e4e4e4;--panel:#f5f5f6;--paper:247,239,225;--pero:#e03b3c;--porque:#6a4ce2;--yen:#a9a9a9;--el:#257de0;--fe:#f47230;--rv:#00b894;--az:#f2a600;--mas:#008a17;--menos:#e2508f;--ret:#f2a600;--h0:#f3efee;--h1:#f8cdc6;--h2:#f19a8d;--h3:#e2604f;--h4:#bb2a26;--h5:#6e1012}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ececec;--mute:#9c9c9c;--rule:#2c2c2c;--panel:#1c1c1c;--paper:55,52,50;--pero:#eb6263;--porque:#9887ef;--yen:#5f5f5f;--el:#338ced;--fe:#e76624;--rv:#00a888;--az:#d28e05;--mas:#0aac23;--menos:#e24d8b;--ret:#d28e05;--h0:#211b1a;--h1:#4d211e;--h2:#842b25;--h3:#c23f35;--h4:#ee6b5c;--h5:#ffc2b8}
+html[data-lang=es] [data-l=en],html[data-lang=en] [data-l=es]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:650;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:66ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px);border-top:1px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mute);font-size:18px;margin-top:12px}
+.lab,.fig text,.tbl,.chip,.lg{font-family:Inter,system-ui,sans-serif}
+.fig{position:relative;min-height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:13px;fill:var(--ink)}
+.fig .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.scroll{overflow-x:auto}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:12px 0 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.note{font-size:16px}
+.note b{font-weight:650}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+#tip{position:fixed;z-index:20;pointer-events:none;max-width:300px;background:var(--ink);color:var(--bg);font:13px/1.4 Inter,sans-serif;padding:8px 10px;border-radius:6px;opacity:0;transition:opacity .12s}
+#tip b{font-weight:600}
+button,select,input{font:16px Inter,sans-serif;color:var(--ink)}
+button,select{min-height:44px;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--el);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<style>
+.top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font:14px Inter,sans-serif}
+.top nav{display:flex;gap:4px 16px;overflow-x:auto;flex:1 1 auto;white-space:nowrap;padding-block:6px}
+.top a{color:var(--ink);text-decoration:none;flex:none}
+.top a:hover{text-decoration:underline}
+.top .brand{font-weight:600;flex:none}
+.top button{min-height:36px;font-size:14px;padding:0 12px;flex:none}
+.langs{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;flex:none}
+.langs button{border:0;border-radius:0;min-width:44px}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:10}}
+</style>
+<header class="top">
+  <span class="brand"><span data-l="es">Tensión en 100 covers</span><span data-l="en">Tension in 100 Covers</span></span>
+  <nav aria-label="Secciones">
+    <a href="#anatomia"><span data-l="es">Anatomía</span><span data-l="en">Anatomy</span></a><a href="#curva"><span data-l="es">La curva</span><span data-l="en">The curve</span></a><a href="#cadena"><span data-l="es">La cadena</span><span data-l="en">The chain</span></a><a href="#informacion"><span data-l="es">Quién sabe qué</span><span data-l="en">Who knows what</span></a><a href="#siembras"><span data-l="es">Siembras</span><span data-l="en">Setups</span></a><a href="#pago"><span data-l="es">El pago</span><span data-l="en">The payoff</span></a><a href="#explorador"><span data-l="es">Explorador</span><span data-l="en">Explorer</span></a><a href="#taller"><span data-l="es">Taller</span><span data-l="en">Workshop</span></a>
+  </nav>
+  <span class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-set="es" aria-pressed="true">ES</button><button type="button" data-set="en" aria-pressed="false">EN</button></span>
+  <button id="theme" type="button"><span data-l="es">Tema</span><span data-l="en">Theme</span>: <span id="thl"></span></button>
+</header>
+
+<style>
+.ban{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.ban img{display:block;width:100%;height:auto}
+:root[data-theme=dark] .b-l,:root:not([data-theme=dark]) .b-d{display:none}
+.ban::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(var(--paper),.8) 0%,rgba(var(--paper),.55) 30%,rgba(var(--paper),0) 44%);pointer-events:none}
+.ttl{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(38%,560px)}
+.ttl h1{font-size:clamp(40px,5.6vw,92px);line-height:.98;letter-spacing:-.03em}
+.ttl p{font-size:clamp(17px,1.55vw,23px);line-height:1.3;margin-top:.7em}
+@media(max-width:760px){.ban::before{display:none}.ban img{aspect-ratio:4/3;object-fit:cover;object-position:80% 50%}.ttl{position:static;transform:none;width:auto;padding:22px max(5vw,16px) 0}.ban{border:0}}
+.hero{padding:clamp(24px,3vw,44px) max(5vw,16px) clamp(24px,3vw,40px)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 28px;margin:26px 0 8px}
+.figs div{border-top:2px solid var(--ink);padding-top:8px;font-size:15px;color:var(--mute);line-height:1.3}
+.figs b{display:block;font:650 clamp(30px,3.4vw,42px)/1 Newsreader,serif;color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+#spec{min-height:420px}
+#load{font:14px Inter,sans-serif;color:var(--mute);padding:20px 0}
+.heat{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.heat i{width:22px;height:12px;border-radius:2px;margin:0}
+</style>
+<div class="ban">
+  <img class="b-l" src="banner-claro.jpg" alt="" width="2400" height="1018">
+  <img class="b-d" src="banner-oscuro.jpg" alt="" width="2400" height="1018">
+  <div class="ttl">
+    <h1><span data-l="es">Tensión en 100 covers</span><span data-l="en">Tension in 100 Covers</span></h1>
+    <p data-l="es">Una pregunta a la cuarta parte, un «pero» tardío y el golpe en la última línea.</p>
+    <p data-l="en">A question a quarter of the way in, a late “but”, and the blow in the last line.</p>
+  </div>
+</div>
+<section class="hero"><div class="wrap">
+  <p class="lede" data-l="es">Así construyen la tensión los 99 cuentos de <i>100 covers de cuentos clásicos</i> (Casciari y equipo, 2021). Cada fila de abajo es un cuento; el color es la tensión de cada escena, de 0 a 5. Leelo de izquierda a derecha: casi todo se enciende en el último cuarto.</p>
+  <p class="lede" data-l="en">How the 99 stories in <i>100 covers de cuentos clásicos</i> (Casciari and team, 2021) build tension. Each row below is one story; the colour is the tension of each scene, from 0 to 5. Read it left to right: almost everything lights up in the last quarter.</p>
+  <div class="figs">
+    <div><b><span data-l="es">26,8 %</span><span data-l="en">26.8%</span></b><span data-l="es">del cuento ya leído cuando se abre la pregunta principal</span><span data-l="en">of the story read when the main question opens</span></div>
+    <div><b><span data-l="es">74,6 %</span><span data-l="en">74.6%</span></b><span data-l="es">punto sin retorno (lo tienen 83 de 99)</span><span data-l="en">point of no return (83 of 99 have one)</span></div>
+    <div><b><span data-l="es">90,7 %</span><span data-l="en">90.7%</span></b><span data-l="es">clímax: casi al final</span><span data-l="en">climax: almost at the end</span></div>
+    <div><b>73</b><span data-l="es">palabras quedan después del clímax, en mediana</span><span data-l="en">words left after the climax (median)</span></div>
+  </div>
+  <div id="load">…</div>
+  <div class="fig" id="spec" role="img" aria-label="Espectrograma de tensión / Tension spectrogram"></div>
+  <div class="lg"><span data-l="es">Tensión estimada</span><span data-l="en">Estimated tension</span> <span class="heat"><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><i style="background:var(--h5)"></i></span> 0 → 5 · <span data-l="es">Filas agrupadas por forma de curva y ordenadas por la posición del clímax · Tocá una fila para abrir el cuento en el explorador</span><span data-l="en">Rows grouped by curve shape and sorted by where the climax falls · Tap a row to open the story in the explorer</span></div>
+</div></section>
+
+<style>
+#anat{min-height:520px}
+</style>
+<section class="band" id="anatomia"><div class="wrap">
+  <h2><span data-l="es">La deuda se abre temprano y se cobra al final</span><span data-l="en">The debt opens early and is collected at the end</span></h2>
+  <p class="sub" data-l="es">Dónde cae cada pieza del mecanismo en los 99 cuentos. Un punto por cuento (o por siembra); la marca roja es la mediana.</p>
+  <p class="sub" data-l="en">Where each part of the mechanism falls across the 99 stories. One dot per story (or per setup); the red mark is the median.</p>
+  <div class="two">
+    <div class="fig" id="anat" role="img" aria-label="Anatomía / Anatomy"></div>
+    <div class="note">
+      <div data-l="es">
+      <p>Entre que se abre la pregunta principal y llega el clímax pasan, en mediana, <b>casi dos tercios del cuento</b>. Esa franja es la deuda: el lector sigue leyendo porque el texto le debe algo.</p>
+      <p>Las <b>siembras</b> se plantan más o menos donde se abre la pregunta y se <b>pagan</b> en la última décima. La <b>historia secreta</b>, cuando la hay (47 cuentos), sale a la luz casi al mismo tiempo que el clímax: muchas veces <i>es</i> el clímax.</p>
+      <p>El <b>punto sin retorno</b> es la pieza más dispersa: hay cuentos que lo ponen en la primera sexta parte (<i>El hombre que debía adivinarle la edad al Diablo</i> firma el pacto al 15,8 %) y otros en la última línea.</p>
+      </div>
+      <div data-l="en">
+      <p>Between the moment the main question opens and the climax, <b>almost two thirds of the story</b> go by (median). That stretch is the debt: the reader keeps reading because the text owes them something.</p>
+      <p><b>Setups</b> are planted roughly where the question opens and <b>paid off</b> in the last tenth. The <b>secret story</b>, when there is one (47 stories), surfaces almost at the same moment as the climax: often it <i>is</i> the climax.</p>
+      <p>The <b>point of no return</b> is the most scattered piece: some stories place it in the first sixth (in <i>El hombre que debía adivinarle la edad al Diablo</i> the pact is signed at 15.8%) and others in the last line.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#curve{min-height:380px}
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;margin-top:34px}
+.sm .fig{min-height:170px}
+.sm h3{font:600 14px Inter,sans-serif;margin:0 0 4px;letter-spacing:0}
+.sm p{font-size:15px;color:var(--mute);margin:6px 0 0}
+@media(max-width:760px){.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.sm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="curva"><div class="wrap">
+  <h2><span data-l="es">La tensión sube un escalón por cada cuarto de cuento</span><span data-l="en">Tension climbs one step for every quarter of the story</span></h2>
+  <p class="sub" data-l="es">Las 99 curvas superpuestas, con la mediana y la franja del 50 % central.</p>
+  <p class="sub" data-l="en">All 99 curves overlaid, with the median and the middle 50% band.</p>
+  <div class="two">
+    <div><div class="fig" id="curve" role="img" aria-label="Curvas / Curves"></div>
+      <div class="lg"><span><i style="background:var(--ink)"></i><span data-l="es">mediana</span><span data-l="en">median</span></span><span><i style="background:color-mix(in srgb,var(--pero) 22%,transparent)"></i><span data-l="es">cuartiles 25–75</span><span data-l="en">quartiles 25–75</span></span><span><i style="background:var(--yen)"></i><span data-l="es">cada cuento</span><span data-l="en">each story</span></span></div></div>
+    <div class="note">
+      <p data-l="es">La curva típica arranca en 1, pasa a 2 cerca del 18 %, a 3 en el 41 %, a 4 en el 66 % y a 5 en el 85 %. Es una escalera pareja: <b>ningún cuento del libro tiene una meseta en el medio</b>; las mesetas que hay (22 cuentos) están todas al comienzo, en la exposición.</p>
+      <p data-l="en">The typical curve starts at 1, moves to 2 around 18%, to 3 at 41%, to 4 at 66% and to 5 at 85%. It is an even staircase: <b>no story in the book has a plateau in the middle</b>; the plateaus that exist (22 stories) are all at the start, in the exposition.</p>
+      <p id="lastmax"></p>
+      <p data-l="es">Abajo, la misma idea separada por <b>forma de curva</b>. El ascenso sostenido y los escalones son casi tres cuartos del libro; las formas raras (dientes de sierra, doble pico, pico temprano) son las que más enseñan, porque rompen la escalera a propósito.</p>
+      <p data-l="en">Below, the same idea split by <b>curve shape</b>. Steady climbs and steps make up almost three quarters of the book; the rare shapes (sawtooth, double peak, early peak) teach the most, because they break the staircase on purpose.</p>
+    </div>
+  </div>
+  <div class="sm" id="shapes"></div>
+</div></section>
+
+<style>
+.waf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:22px}
+.waf h3{font:600 15px Inter,sans-serif;letter-spacing:0;display:flex;justify-content:space-between;gap:8px}
+.waf h3 span{color:var(--mute);font-weight:500;white-space:nowrap}
+.cells{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+.cells i{width:9px;height:9px;border-radius:2px}
+.waf p{font-size:15px;color:var(--mute);margin:8px 0 0}
+.jump{margin-top:22px;display:grid;gap:14px}
+.jrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 13em;gap:14px;align-items:center;font:14px Inter,sans-serif}
+.jrow .bar{height:26px;background:var(--panel);border-radius:4px;position:relative}
+.jrow .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.jrow .bar em{position:absolute;top:3px;font:600 14px Inter,sans-serif;font-style:normal;white-space:nowrap}
+.hist{display:flex;align-items:flex-end;gap:2px;height:40px}
+.hist i{flex:1;background:var(--yen);border-radius:2px 2px 0 0;min-height:1px}
+.hist i.up{background:var(--ink)}
+.hlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+@media(max-width:600px){.jrow{grid-template-columns:minmax(0,1fr)}.waf{grid-template-columns:minmax(0,1fr)}}
+#chains{min-height:400px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:14px;font-size:17px}
+.flow .nd{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;max-width:100%}
+.lk{font:600 13px Inter,sans-serif;padding:4px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.lk.pero{background:var(--pero)}.lk.porque{background:var(--porque)}.lk.yen{background:var(--yen);color:var(--ink)}
+.marks{font:13px Inter,sans-serif;color:var(--mute);margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets button{font-size:14px}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{display:grid;gap:8px;margin-top:12px;font:14px Inter,sans-serif}
+.rows div{display:grid;grid-template-columns:10em minmax(0,1fr) 3.5em;gap:10px;align-items:center}
+.rows span.b{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}
+.rows span.b i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.small{font:13px Inter,sans-serif;color:var(--mute)}
+</style>
+<section class="band" id="cadena"><div class="wrap">
+  <h2><span data-l="es">Un «pero» sube la tensión casi el doble que un «y entonces»</span><span data-l="en">A “but” raises tension almost twice as much as an “and then”</span></h2>
+  <p class="sub" data-l="es">La cadena de causas y efectos, escena por escena. Esta es la sección para pensar tus propios cuentos.</p>
+  <p class="sub" data-l="en">The chain of causes and effects, scene by scene. This is the section for thinking about your own stories.</p>
+
+  <div class="two">
+    <div>
+      <h3><span data-l="es">Cuánto sube la tensión en la escena que sigue, según el enlace</span><span data-l="en">How much tension rises in the next scene, by type of link</span></h3>
+      <div class="jump" id="jump"></div>
+      <p class="lg" data-l="es">Barra: subida media de tensión (de una escena a la siguiente). Histograma: cuántas veces baja, se queda o sube (de −4 a +3).</p>
+      <p class="lg" data-l="en">Bar: average rise in tension (from one scene to the next). Histogram: how often it falls, stays or rises (from −4 to +3).</p>
+    </div>
+    <div class="note">
+      <div data-l="es">
+      <p>El 84 % de los pasos de escena a escena son «y entonces»: una cosa pasa después de la otra. Pero cuando el texto marca un vínculo explícito, la tensión se dispara: <b>después de un «pero» sube en promedio casi un punto</b>, y casi nunca baja.</p>
+      <p>El «porque» rinde igual y se usa todavía menos (23 veces en 619 escenas). Es el eslabón más barato de agregar: una escena que <i>ocurre a causa</i> de la anterior obliga al lector a mirar hacia atrás y hacia adelante a la vez.</p>
+      <p class="small">Ojo: «porque» y «pero» se marcaron solo cuando el texto hace explícito el vínculo. Las cifras son tendencia, no ley.</p>
+      </div>
+      <div data-l="en">
+      <p>84% of scene-to-scene steps are “and then”: one thing happens after another. But when the text makes a link explicit, tension jumps: <b>after a “but” it rises by almost a full point on average</b>, and it almost never falls.</p>
+      <p>“Because” works just as well and is used even less (23 times in 619 scenes). It is the cheapest link to add: a scene that happens <i>because of</i> the previous one makes the reader look back and forward at the same time.</p>
+      <p class="small">Note: “because” and “but” were only marked when the text makes the link explicit. The figures show tendencies, not laws.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:48px"><span data-l="es">Qué empuja cada escena: 619 escenas, un cuadrado cada una</span><span data-l="en">What drives each scene: 619 scenes, one square each</span></h3>
+  <div class="waf" id="waffle"></div>
+
+  <h3 style="margin-top:48px"><span data-l="es">Las 99 cadenas, eslabón por eslabón</span><span data-l="en">The 99 chains, link by link</span></h3>
+  <div class="two" style="margin-top:12px">
+    <div><div class="fig" id="chains" role="img" aria-label="Cadenas / Chains"></div>
+      <div class="lg" id="chainlg"></div></div>
+    <div class="note">
+      <div data-l="es">
+      <p>Cada fila es el resumen causal de un cuento en una línea, estirado al mismo ancho: la izquierda es la premisa, la derecha el final. Arriba, las cadenas con más «pero» y «porque».</p>
+      <p>El rojo se amontona hacia la derecha. <b>En 29 cuentos la cadena termina con un «pero» que reencuadra todo lo anterior</b>: el collar era falso, el que llama es el panadero, Jaime también vendió lo suyo. Es la máquina del libro.</p>
+      <p>Tocá una fila para ver su cadena completa abajo.</p>
+      </div>
+      <div data-l="en">
+      <p>Each row is the one-line causal summary of a story, stretched to the same width: left is the premise, right is the ending. At the top, the chains with the most “but” and “because”.</p>
+      <p>The red piles up on the right. <b>In 29 stories the chain ends with a “but” that reframes everything before it</b>: the necklace was fake, the caller is the baker, Jaime sold his treasure too. It is the book’s engine.</p>
+      <p>Tap a row to see its full chain below.</p>
+      </div>
+    </div>
+  </div>
+  <div class="presets" id="presets"></div>
+  <div class="flow" id="flow" aria-live="polite"></div>
+  <div class="marks" id="flowm"></div>
+
+  <div class="two" style="margin-top:48px">
+    <div>
+      <h3><span data-l="es">Qué pasa con lo que está en juego</span><span data-l="en">What happens to the stakes</span></h3>
+      <div class="rows" id="apuesta"></div>
+    </div>
+    <div class="note">
+      <p data-l="es">En más de la mitad de los cuentos la apuesta <b>sube</b>; en un tercio <b>cambia de tipo</b>: del dinero a la hija en <i>La cata de vino</i>, de la hipoteca al hijo en <i>La pata de mono</i>. Cambiar lo que se juega renueva la tensión sin alargar el texto, que en un cuento de 750 palabras es oro.</p>
+      <p data-l="en">In more than half the stories the stakes <b>rise</b>; in a third they <b>change kind</b>: from money to the daughter in <i>La cata de vino</i>, from the mortgage to the son in <i>La pata de mono</i>. Changing what is at stake renews tension without lengthening the text, which in a 750-word story is gold.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#lector{min-height:320px}
+#secret{min-height:140px}
+</style>
+<section class="band" id="informacion"><div class="wrap">
+  <h2><span data-l="es">Cuando el lector sabe más que el personaje, la tensión sube</span><span data-l="en">When the reader knows more than the character, tension rises</span></h2>
+  <p class="sub" data-l="es">Qué sabe el lector en cada punto del cuento, en los 99 cuentos a la vez.</p>
+  <p class="sub" data-l="en">What the reader knows at each point of the story, across all 99 stories at once.</p>
+  <div class="two">
+    <div><div class="fig" id="lector" role="img" aria-label="Lector / Reader"></div>
+      <div class="lg" id="lectorlg"></div></div>
+    <div>
+      <h3><span data-l="es">Tensión media de las escenas, según lo que sabe el lector</span><span data-l="en">Average scene tension, by what the reader knows</span></h3>
+      <div class="rows" id="sabe"></div>
+      <p class="note" style="margin-top:18px" data-l="es">La posición por defecto es acompañar al personaje (dos tercios de las escenas). La <b>ironía dramática</b> (sabe más) produce la tensión más alta: el temor dura más que la sorpresa. El narrador que retiene a la vista casi no se usa y da la tensión más baja.</p>
+      <p class="note" style="margin-top:18px" data-l="en">The default position is to travel alongside the character (two thirds of scenes). <b>Dramatic irony</b> (knowing more) produces the highest tension: dread lasts longer than surprise. A narrator who visibly withholds is barely used and gives the lowest tension.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:44px"><span data-l="es">Dónde emerge la historia secreta (47 cuentos)</span><span data-l="en">Where the secret story surfaces (47 stories)</span></h3>
+  <div class="fig" id="secret" role="img" aria-label="Historia secreta / Secret story"></div>
+  <p class="note" data-l="es">Casi todas aparecen en el último décimo. Las excepciones enseñan otra cosa: en <i>La perla</i> (40,9 %) y <i>Una muerte en la familia</i> (32,3 %) el secreto se le entrega al lector temprano para que <b>mire a los personajes equivocarse</b>. El misterio se convierte en temor.</p>
+  <p class="note" data-l="en">Almost all surface in the last tenth. The exceptions teach something else: in <i>La perla</i> (40.9%) and <i>Una muerte en la familia</i> (32.3%) the secret is handed to the reader early so they <b>watch the characters get it wrong</b>. Mystery turns into dread.</p>
+</div></section>
+
+<style>
+#seeds{min-height:300px}
+</style>
+<section class="band" id="siembras"><div class="wrap">
+  <h2><span data-l="es">Se siembra a un cuarto del cuento y se cosecha en la última décima</span><span data-l="en">Planted a quarter of the way in, harvested in the last tenth</span></h2>
+  <p class="sub" data-l="es">164 siembras pagadas: cada arco va de donde aparece el elemento a donde vuelve con peso. Pasá el cursor para ver de qué cuento es.</p>
+  <p class="sub" data-l="en">164 paid-off setups: each arc runs from where an element first appears to where it returns with weight. Hover to see which story it belongs to.</p>
+  <div class="fig" id="seeds" role="img" aria-label="Siembras / Setups"></div>
+  <div class="lg"><span><i style="background:var(--ink)"></i><span data-l="es">siembra → pago</span><span data-l="en">setup → payoff</span></span><span><i style="background:var(--pero);border-radius:50%"></i><span data-l="es">pago sin siembra (el gas de <em>Una muerte en la familia</em>, el balcón de <em>Carta a una señorita en París</em>)</span><span data-l="en">payoff with no setup (the gas in <em>Una muerte en la familia</em>, the balcony in <em>Carta a una señorita en París</em>)</span></span></div>
+  <div class="two">
+    <p class="note" data-l="es">Los arcos más largos son los que mejor funcionan en la relectura: <b>la siembra parece decoración</b>. Los nenes que juntan piedras en <i>La lotería</i> aparecen al 14 % y vuelven al 92 %; la pata de cordero de <i>Cordero asado</i> es una compra para la cena al 35 % y el arma desaparecida al 88 %.</p>
+    <p class="note" data-l="en">The longest arcs work best on rereading: <b>the setup looks like decoration</b>. The kids gathering stones in <i>La lotería</i> appear at 14% and return at 92%; the leg of lamb in <i>Cordero asado</i> is a dinner purchase at 35% and the missing weapon at 88%.</p>
+    <p class="note" data-l="es">Los dos pagos sin siembra son, justamente, los de dos finales que el análisis marca como «parciales»: el giro llega por algo que el cuento apenas había mostrado. El 92 % de los finales del libro resiste la prueba retrospectiva.</p>
+    <p class="note" data-l="en">The two payoffs without a setup belong, precisely, to two endings the analysis marks as “partial”: the twist arrives through something the story had barely shown. 92% of the book’s endings pass the look-back test.</p>
+  </div>
+</div></section>
+
+<style>
+#alluv{min-height:440px;min-width:640px}
+#clim{min-height:300px}
+</style>
+<section class="band" id="pago"><div class="wrap">
+  <h2><span data-l="es">Un tercio de los cuentos no contesta lo que preguntó</span><span data-l="en">A third of the stories don’t answer what they asked</span></h2>
+  <p class="sub" data-l="es">Del tipo de pregunta al destino de esa pregunta y al tipo de final. El grosor es la cantidad de cuentos.</p>
+  <p class="sub" data-l="en">From the type of question, to what happens to that question, to the type of ending. Thickness is the number of stories.</p>
+  <div class="scroll"><div class="fig" id="alluv" role="img" aria-label="Flujo / Flow"></div></div>
+  <div class="two">
+    <div class="note">
+      <div data-l="es">
+      <p>64 cuentos <b>contestan</b> la pregunta; los otros 35 la <b>reencuadran</b> (la pregunta era la equivocada), <b>contestan otra</b> (el panadero de <i>Parece una pavada</i>) o <b>se niegan</b> a contestar, a propósito.</p>
+      <p>Solo las preguntas de curiosidad («¿qué pasó?», «¿qué es esto?») se quedan sin respuesta. Las de suspenso siempre se cobran, aunque a veces en otra moneda.</p>
+      </div>
+      <div data-l="en">
+      <p>64 stories <b>answer</b> the question; the other 35 <b>reframe</b> it (it was the wrong question), <b>answer another one</b> (the baker in <i>Parece una pavada</i>) or deliberately <b>refuse</b> to answer.</p>
+      <p>Only curiosity questions (“what happened?”, “what is this?”) are left unanswered. Suspense questions always get paid, though sometimes in a different currency.</p>
+      </div>
+    </div>
+    <div>
+      <h3><span data-l="es">El clímax llega tarde y se despacha rápido</span><span data-l="en">The climax comes late and is over fast</span></h3>
+      <div class="fig" id="clim" role="img" aria-label="Clímax / Climax"></div>
+      <p class="lg" data-l="es">Horizontal: dónde cae el clímax. Vertical: palabras que quedan después. Tamaño del punto: cuánto se estira la escena del clímax respecto de una escena media.</p>
+      <p class="lg" data-l="en">Across: where the climax falls. Up: words left after it. Dot size: how much the climax scene stretches compared with an average scene.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.ctl select{flex:1 1 280px;max-width:520px}
+.ex{margin-top:26px}
+.ex h3.t{font-size:clamp(26px,3vw,36px)}
+.ex .by{color:var(--mute);margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px 24px;margin:18px 0;font:14px/1.35 Inter,sans-serif}
+.facts div{border-top:1px solid var(--rule);padding-top:6px}
+.facts span{display:block;color:var(--mute);font-size:13px}
+#exc{min-height:380px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+.tbl td{border-bottom:1px solid var(--rule);padding:7px 8px 7px 0;vertical-align:top}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tchip{display:inline-block;min-width:26px;text-align:center;border-radius:4px;padding:1px 6px;font-weight:600}
+.quote{font-size:clamp(20px,2.2vw,26px);line-height:1.3;border-left:3px solid var(--pero);padding-left:16px;margin:12px 0;max-width:46ch}
+.qs{list-style:none;padding:0;margin:8px 0;font-size:16px}
+.qs li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.qs .lab{font-size:13px;color:var(--mute)}
+.ex h4{font-size:20px;font-weight:650;margin:28px 0 0;letter-spacing:-.01em}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l2);color:var(--mute);text-align:left}}
+</style>
+<section class="band" id="explorador"><div class="wrap">
+  <h2><span data-l="es">Cada cuento, desarmado</span><span data-l="en">Every story, taken apart</span></h2>
+  <p class="sub" data-l="es">Elegí un cuento: su curva, sus preguntas abiertas, sus siembras y su cadena.</p>
+  <p class="sub" data-l="en">Pick a story: its curve, its open questions, its setups and its chain. Scene names, notes and quotes stay in the book’s Spanish.</p>
+  <div class="ctl">
+    <button id="prev" type="button" aria-label="←">←</button>
+    <select id="sel" aria-label="Cuento / Story"></select>
+    <button id="next" type="button" aria-label="→">→</button>
+    <button id="rnd" type="button"><span data-l="es">Uno al azar</span><span data-l="en">Random</span></button>
+  </div>
+  <div class="ex" id="ex"></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:26px}
+.card{background:var(--panel);border-radius:10px;padding:18px 20px}
+.card h3{font-size:19px}
+.card p{font-size:16px;margin:.5em 0 0}
+.bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:900px){.bld{grid-template-columns:minmax(0,1fr)}}
+.scn{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:1.6em minmax(0,1fr) 44px;gap:8px;align-items:center;background:var(--panel);border-radius:10px;padding:10px}
+.srow .num{font:600 14px Inter,sans-serif;color:var(--mute)}
+.srow input[type=text]{width:100%;min-height:40px;border:1px solid var(--rule);border-radius:6px;padding:0 10px;background:var(--bg)}
+.srow .sub2{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px Inter,sans-serif}
+.srow select{min-height:40px;font-size:15px;padding:0 8px}
+.srow input[type=range]{accent-color:var(--pero);width:120px;height:32px}
+.srow .tv{min-width:2.2em;text-align:center;border-radius:4px;font-weight:600}
+.srow .x{min-height:40px;padding:0;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0;font:14px Inter,sans-serif;align-items:center}
+#mine{min-height:300px}
+.diag{list-style:none;padding:0;margin:16px 0 0;font-size:16px}
+.diag li{padding:10px 0 10px 28px;border-bottom:1px solid var(--rule);position:relative}
+.diag li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.diag li.ok::before{background:var(--mas)}
+.diag li.w::before{background:var(--pero)}
+</style>
+<section class="band" id="taller"><div class="wrap">
+  <h2><span data-l="es">Siete mecanismos para robar, y una curva para dibujar la tuya</span><span data-l="en">Seven mechanisms to steal, and a curve to draw your own</span></h2>
+  <p class="sub" data-l="es">No son reglas: son cosas que el libro hace seguido y que se pueden copiar.</p>
+  <p class="sub" data-l="en">These aren’t rules: they are things the book does often and that you can copy.</p>
+  <div class="cards" data-l="es">
+    <div class="card"><h3>El «pero» tardío</h3><p>Guardá un «pero» para la última escena y que no anule algo: que lo <i>reencuadre</i>. En <i>El collar de diamantes</i> anula nueve años; en <i>El regalo de los Reyes Magos</i> duplica el sacrificio.</p></div>
+    <div class="card"><h3>Contestar otra pregunta</h3><p>Es más barato que inventar un giro. Dejá que el lector sospeche de alguien y contestá con otro que el cuento mostró de costado (el panadero, no el conductor).</p></div>
+    <div class="card"><h3>Clímax tarde, y cortar</h3><p>Ponelo después del 90 % y dejá un párrafo, no más. La escena fuerte no necesita ser más larga que las otras: en la mitad del libro no lo es.</p></div>
+    <div class="card"><h3>Sembrar en la decoración</h3><p>Lo que vuelve al final tiene que aparecer antes como paisaje: una compra, unos chicos jugando, un color de pocillo. La relectura tiene que encontrarlo ahí.</p></div>
+    <div class="card"><h3>Temor antes que sorpresa</h3><p>Si el lector sabe más que el personaje, la tensión arranca alta y dura. <i>El barril de amontillado</i> dice el plan en la primera frase y no pierde nada.</p></div>
+    <div class="card"><h3>Una sola pregunta</h3><p>La mediana es una pregunta por cuento. Plantala a la cuarta parte; si vas a demorarla, que el retrato que la precede ya contenga una siembra.</p></div>
+    <div class="card"><h3>Si la cadena es de fuerzas externas, poné un reloj</h3><p>Cuando al personaje le pasan cosas, el lector solo mira: necesita un plazo (la sangre que avanza). Si son elecciones, alcanza con que cada una tenga precio.</p></div>
+  </div>
+  <div class="cards" data-l="en">
+    <div class="card"><h3>The late “but”</h3><p>Save a “but” for the last scene, and make it reframe rather than cancel. In <i>El collar de diamantes</i> it cancels nine years; in <i>El regalo de los Reyes Magos</i> it doubles the sacrifice.</p></div>
+    <div class="card"><h3>Answer a different question</h3><p>Cheaper than inventing a twist. Let the reader suspect someone, then answer with someone the story showed sideways (the baker, not the driver).</p></div>
+    <div class="card"><h3>Late climax, then cut</h3><p>Put it after 90% and leave a paragraph, no more. The big scene doesn’t need to be longer than the others: in half the book it isn’t.</p></div>
+    <div class="card"><h3>Plant it in the scenery</h3><p>Whatever returns at the end must first appear as background: a purchase, kids playing, the colour of a cup. A second reading must find it there.</p></div>
+    <div class="card"><h3>Dread before surprise</h3><p>If the reader knows more than the character, tension starts high and lasts. <i>El barril de amontillado</i> states the plan in the first sentence and loses nothing.</p></div>
+    <div class="card"><h3>One question is enough</h3><p>The median is one question per story. Plant it a quarter of the way in; if you delay it, make sure the portrait before it already holds a setup.</p></div>
+    <div class="card"><h3>External forces need a clock</h3><p>When things happen to the character, the reader can only watch: give them a deadline (the blood that keeps flowing). If the chain is made of choices, each one just needs a price.</p></div>
+  </div>
+
+  <h3 style="margin-top:52px;font-size:clamp(24px,2.6vw,32px)"><span data-l="es">Dibujá la curva de tu cuento</span><span data-l="en">Draw your story’s curve</span></h3>
+  <p class="note" data-l="es">Cargá tus escenas en orden, con la tensión que imaginás para cada una, qué la empuja y cómo se enlaza con la siguiente. La curva se compara con la del libro y abajo aparece un diagnóstico. Empieza con un ejemplo inventado: borralo o cambialo.</p>
+  <p class="note" data-l="en">Enter your scenes in order, with the tension you imagine for each, what drives it and how it links to the next one. Your curve is compared with the book’s and a diagnosis appears below. It starts with a made-up example: delete it or change it.</p>
+  <div class="bld">
+    <div>
+      <div class="scn" id="scn"></div>
+      <div class="opts">
+        <button id="add" type="button"><span data-l="es">+ Agregar escena</span><span data-l="en">+ Add scene</span></button>
+        <button id="reset" type="button"><span data-l="es">Volver al ejemplo</span><span data-l="en">Back to the example</span></button>
+        <button id="clear" type="button"><span data-l="es">Empezar de cero</span><span data-l="en">Start from scratch</span></button>
+      </div>
+      <div class="opts">
+        <label for="qat"><span data-l="es">La pregunta principal se abre en la escena</span><span data-l="en">The main question opens in scene</span></label><select id="qat"></select>
+        <label for="cat"><span data-l="es">El clímax es la escena</span><span data-l="en">The climax is scene</span></label><select id="cat"></select>
+      </div>
+      <p class="small"><span data-l="es">Se guarda solo en este navegador.</span><span data-l="en">Saved only in this browser.</span></p>
+    </div>
+    <div>
+      <div class="fig" id="mine" role="img" aria-label="Tu curva / Your curve"></div>
+      <div class="lg"><span><i style="background:var(--pero)"></i><span data-l="es">tu cuento</span><span data-l="en">your story</span></span><span><i style="background:var(--ink)"></i><span data-l="es">mediana del libro</span><span data-l="en">book median</span></span><span><i style="background:color-mix(in srgb,var(--ink) 12%,transparent)"></i><span data-l="es">cuartiles 25–75</span><span data-l="en">quartiles 25–75</span></span></div>
+      <ul class="diag" id="diag"></ul>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap small">
+  <p data-l="es">Datos: fichas de tensión de <i>100 covers de cuentos clásicos</i> (Editorial Orsai, 2021): 100 textos, 99 cuentos y una crónica (<i>El clac de Sarmiento</i>, que está en el explorador pero fuera de los totales). Posiciones medidas sobre el texto; niveles de tensión estimados a mano con una escala fija de 0 a 5. Las fichas describen la versión del libro, no el cuento original.</p>
+  <p data-l="en">Data: tension records for <i>100 covers de cuentos clásicos</i> (Editorial Orsai, 2021): 100 texts, 99 stories and one chronicle (<i>El clac de Sarmiento</i>, included in the explorer but left out of the totals). Positions measured on the text; tension levels estimated by hand on a fixed 0–5 scale. The records describe the book’s version, not the original story.</p>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const root=document.documentElement,tip=$('#tip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN=()=>root.dataset.lang==='en';
+const t=(es,en)=>EN()?en:es;
+const nf=(n,d=1)=>n==null?'—':Number(n).toLocaleString(EN()?'en-US':'es-AR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const pc=v=>EN()?nf(v)+'%':nf(v)+' %';
+const med=a=>{const b=a.filter(v=>v!=null).sort((x,y)=>x-y);if(!b.length)return null;const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const qtl=(a,p)=>{const b=[...a].sort((x,y)=>x-y);const i=(b.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return b[lo]+(b[hi]-b[lo])*(i-lo)};
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const H=v=>`var(--h${Math.max(0,Math.min(5,Math.round(v)))})`;
+const MOT={'fuerza externa':'var(--fe)','elección':'var(--el)','revelación':'var(--rv)','azar':'var(--az)'};
+const LNK={'pero':'var(--pero)','porque':'var(--porque)','y entonces':'var(--yen)'};
+const SAB={'sabe lo mismo':'var(--yen)','sabe más':'var(--mas)','sabe menos':'var(--menos)','el narrador retiene':'var(--ret)'};
+const SHAPES=['ascenso sostenido','escalones','meseta y pico','dientes de sierra','doble pico','pico temprano y eco'];
+const D_EN={'fuerza externa':'external force','elección':'choice','revelación':'revelation','azar':'chance','pero':'but','porque':'because','y entonces':'and then','fin':'end',
+'sabe lo mismo':'knows the same','sabe más':'knows more','sabe menos':'knows less','el narrador retiene':'narrator withholds',
+'ascenso sostenido':'steady climb','escalones':'steps','meseta y pico':'plateau and peak','dientes de sierra':'sawtooth','doble pico':'double peak','pico temprano y eco':'early peak and echo',
+'suspenso':'suspense','curiosidad':'curiosity','sorpresa':'surprise','principal':'main','secundaria':'secondary',
+'contesta':'answers','reencuadra':'reframes','contesta otra':'answers another','se niega':'refuses','se diluye':'fades',
+'golpe trágico':'tragic blow','remate irónico':'ironic twist','giro o revelación':'twist or reveal','imagen abierta':'open image','remate cómico':'comic punchline','epifonema emotivo':'closing maxim','cierre feliz':'happy ending','circular':'circular','suspendido':'suspended',
+'sube':'rises','cambia de tipo':'changes kind','estable':'stable','no hay apuesta':'no stakes',
+'presentación del personaje':'character introduction','atmósfera o lugar':'atmosphere or place','deseo o plan declarado':'stated desire or plan','irrupción':'sudden event','anomalía o premisa insólita':'anomaly or strange premise','estabilidad amenazada':'threatened stability','final adelantado':'ending told first','marco o tesis del narrador':"narrator’s frame or thesis",
+'prueba, dilema o deseo con precio':'test, dilemma or costly desire','misterio o extrañeza':'mystery or strangeness','escalada':'escalation','retención y revelación postergada':'withholding and delayed reveal','expectativa del remate':'waiting for the punchline','amenaza anunciada':'announced threat','ironía dramática':'dramatic irony','plazo o cuenta regresiva':'deadline or countdown','tensión baja':'low tension','anuncio del narrador o del título':'promised by narrator or title','curiosidad formal':'formal curiosity','peligro físico o persecución':'physical danger or chase',
+'cierra':'closes','imagen':'image','golpe':'blow','eco':'echo','remate':'punchline','sembrado':'seeded','parcial':'partial',
+'pero tardío que reencuadra':'late “but” that reframes','azar que resuelve':'chance that resolves','profecía autocumplida':'self-fulfilling prophecy','azar como premisa':'chance as premise'};
+const tr=k=>EN()?(D_EN[k]??k):k;
+
+/* tema e idioma */
+const tb=$('#theme');
+const setTheme=v=>{root.dataset.theme=v;$('#thl').innerHTML=v==='dark'?'<span data-l="es">oscuro</span><span data-l="en">dark</span>':'<span data-l="es">claro</span><span data-l="en">light</span>';try{localStorage.setItem('mapa-tema',v)}catch(e){}};
+let sv='light';try{sv=localStorage.getItem('mapa-tema')||'light'}catch(e){}
+setTheme(sv);
+tb.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+const setLang=(v,re)=>{root.dataset.lang=v;root.lang=v;document.title=v==='en'?'Tension in 100 Covers':'Tensión en 100 covers';document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));try{localStorage.setItem('mapa-idioma',v)}catch(e){}if(re)render()};
+let lv='es';try{lv=localStorage.getItem('mapa-idioma')||'es'}catch(e){}
+setLang(lv==='en'?'en':'es',false);
+document.querySelector('.langs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.dataset.set!==root.dataset.lang)setLang(b.dataset.set,true)});
+
+/* tooltip */
+const showTip=(html,ev)=>{tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
+const hideTip=()=>{tip.style.opacity=0};
+
+/* mount: un svg por figura; se puede volver a dibujar */
+const mount=(el,fn)=>{let s=el.querySelector(':scope>svg');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s)}el._fn=fn;const draw=()=>{const W=el.clientWidth;if(W)el._fn(s,W)};el._draw=draw;if(!el._ro){el._ro=new ResizeObserver(()=>el._draw());el._ro.observe(el)}draw();return draw};
+
+let ALL=[],S=[];
+const tAt=(c,x)=>{let v=c.sc[0][6];for(const s of c.sc){if(s[1]<=x)v=s[6];else break}return v};
+const grid=[...Array(101).keys()];
+const pq=c=>c.q.find(q=>q[3]==='principal')||c.q[0];
+const ends=c=>c.sc.map((s,i)=>i<c.sc.length-1?c.sc[i+1][1]:100);
+const axisX=(x0,pw,y,W)=>{const st=W<520?[0,50,100]:[0,25,50,75,100];return st.map(v=>`<line x1="${x0+v/100*pw}" x2="${x0+v/100*pw}" y1="${y}" y2="${y+5}" stroke="var(--mute)"/><text x="${x0+v/100*pw}" y="${y+19}" text-anchor="${v===0?'start':v===100?'end':'middle'}" fill="var(--mute)">${pc(v)}</text>`).join('')};
+const curveOf=c=>grid.map(x=>tAt(c,x));
+function bandPaths(set,X,Y){const cs=set.map(curveOf);const q1=grid.map(x=>qtl(cs.map(c=>c[x]),.25)),q3=grid.map(x=>qtl(cs.map(c=>c[x]),.75)),md=grid.map(x=>med(cs.map(c=>c[x])));
+  return {band:`M${grid.map(x=>`${X(x)},${Y(q3[x])}`).join('L')}L${grid.slice().reverse().map(x=>`${X(x)},${Y(q1[x])}`).join('L')}Z`,md:'M'+grid.map(x=>`${X(x)},${Y(md[x])}`).join('L')}}
+function stepD(c,X,Y){const e=ends(c);let d='';c.sc.forEach((s,i)=>{d+=(i?'L':'M')+X(s[1])+','+Y(s[6])+'L'+X(e[i])+','+Y(s[6])});return d}
+function yAxis(ml,W,Y,mr=0){return [0,1,2,3,4,5].map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" fill="var(--mute)">${v}</text>`).join('')}
+
+/* datos */
+const load=$('#load');
+if(!window.CASCIARI_DATA){load.textContent='No se encontró data.js: tiene que estar en la misma carpeta que index.html. / data.js not found: keep it in the same folder as index.html.'}
+else{ALL=window.CASCIARI_DATA;load.remove();S=ALL.filter(c=>c.k==='cuento');addEventListener('DOMContentLoaded',()=>{render();explorerInit();tallerInit()})}
+
+function render(){spec();anat();curve();shapes();jump();waffle();chains();apuesta();lector();secret();seeds();alluv();clim();if(cur)openStory(cur,false,true);if(window._tallerRender)window._tallerRender()}
+
+/* 1. espectrograma */
+function spec(){
+  const rows=[];SHAPES.forEach(sh=>{S.filter(c=>c.cu[0]===sh).sort((a,b)=>a.cl[0]-b.cl[0]).forEach((c,i)=>rows.push({c,sh,first:i===0}))});
+  const mA=med(S.map(c=>pq(c)[4])),mP=med(S.map(c=>c.pnr)),mC=med(S.map(c=>c.cl[0]));
+  mount($('#spec'),(s,W)=>{
+    const rh=W<600?3.2:4.4,gap=W<600?5:8,ml=W>=760?160:0,mr=4,top=70,pw=W-ml-mr;
+    let y=top,out='',lab='';const pos=[];let gi=-1;
+    rows.forEach(r=>{if(r.first){if(gi>=0)y+=gap;gi++;const n=S.filter(c=>c.cu[0]===r.sh).length;if(ml)lab+=`<text x="${ml-12}" y="${y+Math.max(n*rh/2,7)+4}" text-anchor="end">${esc(tr(r.sh))} <tspan fill="var(--mute)">${n}</tspan></text>`}
+      const e=ends(r.c);r.c.sc.forEach((sc,i)=>{out+=`<rect x="${(ml+sc[1]/100*pw).toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(.5,(e[i]-sc[1])/100*pw).toFixed(1)}" height="${rh}" fill="${H(sc[6])}"/>`});
+      pos.push([y,r.c]);y+=rh});
+    const bot=y;$('#spec').style.height=(bot+34)+'px';
+    const ms=[[mA,W<600?t('pregunta','question'):t('se abre la pregunta','question opens'),0],[mP,t(W<600?'sin retorno':'punto sin retorno','no return'),1],[mC,t('clímax','climax'),0]];
+    let mk='';ms.forEach(([v,lb,k],i)=>{const x=ml+v/100*pw,ty=k?44:18;mk+=`<line x1="${x}" x2="${x}" y1="${ty+8}" y2="${bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="${i===2?'':'4 3'}"/><text x="${x}" y="${ty}" text-anchor="${i===2?'end':'middle'}" class="halo" font-weight="600">${pc(v)} · ${lb}</text>`});
+    s.innerHTML=`<g shape-rendering="crispEdges">${out}</g>${lab}${mk}${axisX(ml,pw,bot+4,W)}<rect id="hl" x="${ml}" width="${pw}" height="${rh}" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity="0"/><rect x="${ml}" y="${top}" width="${pw}" height="${bot-top}" fill="transparent" id="hit"/>`;
+    const hl=s.querySelector('#hl'),hit=s.querySelector('#hit');
+    const find=ev=>{const yy=ev.clientY-s.getBoundingClientRect().top;return pos.find(p=>yy>=p[0]-.5&&yy<p[0]+rh+.5)};
+    hit.onpointermove=ev=>{const p=find(ev);if(!p){hl.setAttribute('opacity',0);hideTip();return}hl.setAttribute('y',p[0]);hl.setAttribute('opacity',1);const c=p[1];showTip(`<b>${esc(c.t)}</b><br>${esc(c.a)}<br>${esc(tr(c.cu[0]))} · ${t('clímax al','climax at')} ${pc(c.cl[0])}<br>${t('tensión','tension')}: ${c.sc.map(x=>x[6]).join(' · ')}`,ev)};
+    hit.onpointerleave=()=>{hl.setAttribute('opacity',0);hideTip()};
+    hit.onclick=ev=>{const p=find(ev);if(p)openStory(p[1].o,true)};
+  });
+}
+
+/* 2. anatomía */
+function anat(){
+  const seedS=[],seedP=[];S.forEach(c=>c.si.forEach(x=>{if(x[1]!=null)seedS.push([x[1],c,x[0]]);if(x[2]!=null)seedP.push([x[2],c,x[0],x[1]==null])}));
+  const R=[
+    [t('se abre la pregunta principal','main question opens'),S.map(c=>[pq(c)[4],c,pq(c)[1]])],
+    [t('se planta una siembra','a setup is planted'),seedS],
+    [t('punto sin retorno','point of no return'),S.filter(c=>c.pnr!=null).map(c=>[c.pnr,c,''])],
+    [t('clímax','climax'),S.map(c=>[c.cl[0],c,''])],
+    [t('emerge la historia secreta','secret story surfaces'),S.filter(c=>c.hs).map(c=>[c.hs[1],c,c.hs[0]])],
+    [t('se paga la siembra','setup is paid off'),seedP],
+  ];
+  mount($('#anat'),(s,W)=>{
+    const ml=8,mr=10,pw=W-ml-mr,rh=86,top=10,r=W<520?2.2:2.8,d=r*2+.6;
+    const mA=med(R[0][1].map(v=>v[0])),mC=med(R[3][1].map(v=>v[0]));
+    let o=`<rect x="${ml+mA/100*pw}" y="${top}" width="${(mC-mA)/100*pw}" height="${R.length*rh}" fill="color-mix(in srgb,var(--pero) 9%,transparent)"/>`;
+    R.forEach(([name,vals],i)=>{const y0=top+i*rh,cy=y0+46,m=med(vals.map(v=>v[0]));
+      o+=`<line x1="${ml}" x2="${ml+pw}" y1="${cy}" y2="${cy}" stroke="var(--rule)"/>`;
+      const bins={};[...vals].sort((a,b)=>a[0]-b[0]).forEach(v=>{const x=ml+v[0]/100*pw,b=Math.round(x/d);const k=bins[b]=(bins[b]||0)+1;let off=Math.ceil((k-1)/2)*d*((k-1)%2?-1:1);off=Math.max(-24,Math.min(24,off));o+=`<circle cx="${x.toFixed(1)}" cy="${(cy+off).toFixed(1)}" r="${r}" fill="${v[3]?'var(--pero)':'var(--ink)'}" opacity="${v[3]?1:.55}" data-t="${esc(v[1].t)}" data-x="${pc(v[0])}" data-e="${esc(v[2]||'')}" data-o="${v[1].o}"/>`});
+      o+=`<text x="${ml}" y="${y0+14}" font-weight="600">${name}</text><text x="${ml+pw}" y="${y0+14}" text-anchor="end" fill="var(--mute)">n = ${vals.length}</text>`;
+      o+=`<line x1="${ml+m/100*pw}" x2="${ml+m/100*pw}" y1="${cy-22}" y2="${cy+22}" stroke="var(--pero)" stroke-width="3"/><text x="${ml+m/100*pw+(m>80?-6:6)}" y="${cy+37}" text-anchor="${m>80?'end':'start'}" class="halo" fill="var(--pero)" font-weight="600">${t('mediana','median')} ${pc(m)}</text>`});
+    o+=axisX(ml,pw,top+R.length*rh+2,W);
+    $('#anat').style.height=(top+R.length*rh+30)+'px';
+    s.innerHTML=o;
+    s.onpointermove=ev=>{const c=ev.target.closest('circle');if(!c)return hideTip();showTip(`<b>${c.dataset.t}</b> · ${c.dataset.x}${c.dataset.e?'<br>'+c.dataset.e:''}`,ev)};
+    s.onpointerleave=hideTip;s.onclick=ev=>{const c=ev.target.closest('circle');if(c)openStory(+c.dataset.o,true)};
+  });
+}
+
+/* 3. curva */
+function curve(){
+  const last=S.filter(c=>{const v=c.sc.map(s=>s[6]);return v[v.length-1]===Math.max(...v)}).length;
+  $('#lastmax').innerHTML=t(`En <b>${last} de 99</b> cuentos la última escena es la más tensa (o empata con la más tensa): el libro no se estira después del golpe.`,`In <b>${last} of 99</b> stories the last scene is the tensest (or ties for it): the book doesn’t linger after the blow.`);
+  mount($('#curve'),(s,W)=>{const ml=28,mr=8,mt=10,mb=30,Hh=$('#curve').clientHeight,pw=W-ml-mr,ph=Hh-mt-mb;
+    const X=x=>(ml+x/100*pw).toFixed(1),Y=v=>(mt+ph-v/5*ph).toFixed(1);const b=bandPaths(S,X,Y);
+    s.innerHTML=yAxis(ml,W,Y,mr)+`<path d="${b.band}" fill="color-mix(in srgb,var(--pero) 22%,transparent)"/>`+S.map(c=>`<path d="${stepD(c,X,Y)}" fill="none" stroke="var(--yen)" stroke-width="1" opacity=".35"/>`).join('')+`<path d="${b.md}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><text x="${X(30)}" y="${+Y(2)-10}" class="halo" font-weight="600">${t('mediana','median')}</text>`+axisX(ml,pw,mt+ph+2,W);});
+}
+const EX={'ascenso sostenido':['Sube casi sin pausa. El Evangelio según Marcos: 0·1·1·2·3·4·5.','Rises almost without a pause. El Evangelio según Marcos: 0·1·1·2·3·4·5.'],'escalones':['Subidas con descansos. En el bosque: cada testimonio, un peldaño.','Climbs with landings. En el bosque: each testimony is one step.'],'meseta y pico':['Exposición quieta y todo sube al final. La lotería.','Quiet exposition, then everything rises at the end. La lotería.'],'dientes de sierra':['Treguas falsas. La lluvia de fuego para dos veces y vuelve.','False truces. In La lluvia de fuego the rain stops twice and comes back.'],'doble pico':['Dos clímax. Cordero asado: el crimen y la cena.','Two climaxes. Cordero asado: the murder and the dinner.'],'pico temprano y eco':['Lo fuerte pasa pronto; el resto es consecuencia. Vendrán lluvias suaves.','The big moment comes early; the rest is aftermath. Vendrán lluvias suaves.']};
+function shapes(){
+  const box=$('#shapes');
+  box.innerHTML=SHAPES.map((sh,i)=>{const n=S.filter(c=>c.cu[0]===sh).length;return `<div><h3>${esc(tr(sh))} · ${n}</h3><div class="fig" id="sh${i}"></div><p>${esc(t(...EX[sh]))}</p></div>`}).join('');
+  SHAPES.forEach((sh,i)=>{const set=S.filter(c=>c.cu[0]===sh);mount($('#sh'+i),(s,W)=>{const ml=18,mt=6,mb=18,Hh=170,pw=W-ml-4,ph=Hh-mt-mb;const X=x=>(ml+x/100*pw).toFixed(1),Y=v=>(mt+ph-v/5*ph).toFixed(1);const b=bandPaths(set,X,Y);
+    s.innerHTML=[0,5].map(v=>`<text x="${ml-6}" y="${+Y(v)+4}" text-anchor="end" fill="var(--mute)">${v}</text>`).join('')+`<line x1="${ml}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--rule)"/>`+set.map(c=>`<path d="${stepD(c,X,Y)}" fill="none" stroke="var(--yen)" opacity=".5"/>`).join('')+`<path d="${b.md}" fill="none" stroke="var(--pero)" stroke-width="2.5"/>`})});
+}
+
+/* 4. cadena */
+const lkClass=k=>k==='y entonces'?'yen':k;
+function jump(){
+  const D={'y entonces':[],'pero':[],'porque':[]};S.forEach(c=>c.sc.forEach((s,i)=>{if(i<c.sc.length-1&&D[s[4]])D[s[4]].push(c.sc[i+1][6]-s[6])}));
+  const mx=1.2;
+  $('#jump').innerHTML=Object.entries(D).map(([k,v])=>{const m=mean(v),up=v.filter(x=>x>0).length/v.length,h=[-4,-3,-2,-1,0,1,2,3].map(b=>v.filter(x=>x===b).length),hm=Math.max(...h);
+    return `<div class="jrow"><div><span class="lk ${lkClass(k)}">${esc(tr(k))}</span><div class="small" style="margin-top:6px">${v.length} ${t('pasos','steps')}</div></div>
+    <div class="bar"><i style="width:${m/mx*100}%;background:${LNK[k]}"></i><em style="left:calc(${m/mx*100}% + 8px)">+${nf(m,2)}</em></div>
+    <div><div class="hist">${h.map((n,j)=>`<i class="${j>4?'up':''}" style="height:${n/hm*100}%" title="${j-4}: ${n}"></i>`).join('')}</div><div class="hlab"><span>${t('baja','falls')}</span><span>${t('sube','rises')} ${Math.round(up*100)}${EN()?'%':' %'}</span></div></div></div>`}).join('');
+}
+function waffle(){
+  const all=S.flatMap(c=>c.sc.map(s=>s[3]));const n=all.length;
+  const txt={'fuerza externa':['Algo le pasa al personaje. Necesita plazo o escalada para no volverse una lista.','Something happens to the character. It needs a deadline or escalation so it doesn’t become a list.'],'elección':['Alguien decide y paga. El lector anticipa y teme.','Someone decides and pays. The reader anticipates and fears.'],'revelación':['Un dato nuevo cambia todo sin que nadie actúe. Motor de los giros.','A new fact changes everything without anyone acting. The engine of twists.'],'azar':['Coincidencia. Aceptable como premisa, débil como solución: casi no se usa.','Coincidence. Fine as a premise, weak as a solution: barely used.']};
+  $('#waffle').innerHTML=Object.keys(MOT).map(k=>{const c=all.filter(x=>x===k).length;return `<div><h3>${esc(tr(k))}<span>${c} · ${Math.round(c/n*100)}${EN()?'%':' %'}</span></h3><div class="cells" aria-hidden="true">${`<i style="background:${MOT[k]}"></i>`.repeat(c)}</div><p>${t(...txt[k])}</p></div>`}).join('');
+}
+const parseChain=s=>s.split(' → ').map((p,i)=>{if(!i)return['',p];for(const k of['y entonces','pero','porque'])if(p.startsWith(k+' ')||p.startsWith(k+','))return[k,p.slice(k.length).replace(/^,?\s*/,'')];return['y entonces',p]});
+let flowCur=72;
+function chains(){
+  $('#chainlg').innerHTML=['pero','porque','y entonces'].map(k=>`<span><i style="background:${LNK[k]}"></i>${esc(tr(k))}</span>`).join('')+`<span><i style="background:var(--ink);border-radius:50%"></i>${esc(tr('pero tardío que reencuadra'))}</span>`;
+  const rows=S.map(c=>{const L=parseChain(c.cad).slice(1).map(x=>x[0]);return{c,L,score:L.filter(x=>x!=='y entonces').length*10+(c.mar.includes('pero tardío que reencuadra')?5:0)}}).sort((a,b)=>b.score-a.score||a.L.length-b.L.length);
+  mount($('#chains'),(s,W)=>{const ml=0,mr=16,rh=W<600?4:5,g=2,top=4,pw=W-ml-mr;let o='';const pos=[];
+    rows.forEach((r,i)=>{const y=top+i*(rh+g),n=r.L.length;pos.push([y,r.c]);r.L.forEach((k,j)=>{o+=`<rect x="${(ml+j/n*pw+1).toFixed(1)}" y="${y}" width="${Math.max(1,pw/n-2).toFixed(1)}" height="${rh}" rx="1" fill="${LNK[k]}"/>`});if(r.c.mar.includes('pero tardío que reencuadra'))o+=`<circle cx="${ml+pw+9}" cy="${y+rh/2}" r="2.6" fill="var(--ink)"/>`});
+    const bot=top+rows.length*(rh+g);$('#chains').style.height=(bot+30)+'px';
+    o+=`<text x="${ml}" y="${bot+20}" fill="var(--mute)">${t('premisa','premise')}</text><text x="${ml+pw}" y="${bot+20}" text-anchor="end" fill="var(--mute)">${t('final','ending')}</text><rect id="chl" x="0" width="${W}" height="${rh+2}" fill="none" stroke="var(--ink)" opacity="0"/>`;
+    s.innerHTML=o;const hl=s.querySelector('#chl');
+    const find=ev=>{const y=ev.clientY-s.getBoundingClientRect().top;return pos.find(p=>y>=p[0]-g/2&&y<p[0]+rh+g/2)};
+    s.onpointermove=ev=>{const p=find(ev);if(!p){hideTip();hl.setAttribute('opacity',0);return}hl.setAttribute('y',p[0]-1);hl.setAttribute('opacity',1);showTip(`<b>${esc(p[1].t)}</b><br>${esc(p[1].cad)}`,ev)};
+    s.onpointerleave=()=>{hideTip();hl.setAttribute('opacity',0)};
+    s.onclick=ev=>{const p=find(ev);if(p)showFlow(p[1])};
+  });
+  const P=[[t('Pero tardío','Late “but”'),72],[t('Cadena de elecciones','Chain of choices'),27],[t('Cadena de fuerzas externas','Chain of external forces'),46],[t('Acumulación con «y entonces»','Piling up “and then”'),45]];
+  $('#presets').innerHTML=P.map(([l,o])=>`<button type="button" data-o="${o}" aria-pressed="false">${esc(l)}: ${esc(ALL.find(c=>c.o===o).t)}</button>`).join('');
+  $('#presets').onclick=ev=>{const b=ev.target.closest('button');if(b)showFlow(ALL.find(c=>c.o===+b.dataset.o))};
+  showFlow(ALL.find(c=>c.o===flowCur));
+}
+const flowHTML=c=>parseChain(c.cad).map(([k,s],i)=>(i?`<span class="lk ${lkClass(k)}">${esc(tr(k))}</span>`:'')+`<span class="nd">${esc(s)}</span>`).join('');
+function showFlow(c){flowCur=c.o;$('#flow').innerHTML=`<span class="nd" style="background:none;border:0;padding-left:0;font-weight:650">${esc(c.t)}:</span>`+flowHTML(c);
+  const cnt={};c.sc.forEach(s=>cnt[s[3]]=(cnt[s[3]]||0)+1);
+  $('#flowm').textContent=(c.mar.length?t('Marca: ','Mark: ')+c.mar.map(tr).join(', ')+' · ':'')+t('Motores de sus escenas: ','Scene drivers: ')+Object.entries(cnt).map(([k,v])=>`${tr(k)} ${v}`).join(', ');
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===c.o))}
+function apuesta(){const k=['sube','cambia de tipo','estable','no hay apuesta'];const n=S.length;
+  $('#apuesta').innerHTML=k.map(x=>{const c=S.filter(s=>s.ap[0]===x).length;return `<div><span>${esc(tr(x))}</span><span class="b"><i style="width:${c/n*100}%"></i></span><em>${c}</em></div>`}).join('')}
+
+/* 5. información */
+function lector(){
+  const K=['sabe lo mismo','sabe más','sabe menos','el narrador retiene'];
+  const sh=grid.map(x=>{const cnt=Object.fromEntries(K.map(k=>[k,0]));S.forEach(c=>{let v=c.sc[0][5];for(const s of c.sc){if(s[1]<=x)v=s[5];else break}cnt[v]++});return cnt});
+  $('#lectorlg').innerHTML=K.map(k=>`<span><i style="background:${SAB[k]}"></i>${esc(tr(k))}</span>`).join('');
+  mount($('#lector'),(s,W)=>{const ml=40,mr=6,mt=8,mb=30,Hh=$('#lector').clientHeight,pw=W-ml-mr,ph=Hh-mt-mb;const X=x=>(ml+x/100*pw).toFixed(1),Y=v=>(mt+ph-v/S.length*ph).toFixed(1);
+    let acc=grid.map(()=>0),o='';
+    K.forEach(k=>{const lo=[...acc];acc=acc.map((a,x)=>a+sh[x][k]);o+=`<path d="M${grid.map(x=>X(x)+','+Y(acc[x])).join('L')}L${grid.slice().reverse().map(x=>X(x)+','+Y(lo[x])).join('L')}Z" fill="${SAB[k]}" stroke="var(--bg)" stroke-width="1.5"/>`});
+    o+=[0,.5,1].map(f=>`<text x="${ml-6}" y="${+Y(f*S.length)+4}" text-anchor="end" fill="var(--mute)">${pc(f*100)}</text>`).join('');
+    o+=`<text x="${X(45)}" y="${+Y(S.length*.3)}" text-anchor="middle" class="halo" font-weight="600">${esc(tr('sabe lo mismo'))}</text>`;
+    s.innerHTML=o+axisX(ml,pw,mt+ph+2,W)});
+  const tm=K.map(k=>{const v=S.flatMap(c=>c.sc.filter(s=>s[5]===k).map(s=>s[6]));return[k,mean(v),v.length]});
+  $('#sabe').innerHTML=tm.sort((a,b)=>b[1]-a[1]).map(([k,m])=>`<div><span>${esc(tr(k))}</span><span class="b"><i style="width:${m/5*100}%;background:${SAB[k]}"></i></span><em>${nf(m,1)}</em></div>`).join('')+`<div class="small" style="grid-template-columns:1fr">${t('sobre 5','out of 5')} · ${tm.map(x=>tr(x[0])+': '+x[2]).join(' · ')} ${t('escenas','scenes')}</div>`;
+}
+function secret(){
+  const v=S.filter(c=>c.hs).map(c=>[c.hs[1],c]).sort((a,b)=>a[0]-b[0]);const m=med(v.map(x=>x[0]));
+  mount($('#secret'),(s,W)=>{const ml=6,mr=6,pw=W-ml-mr,cy=92,r=W<520?4:5.5,d=r*2+1;const bins={};let o=`<line x1="${ml}" x2="${ml+pw}" y1="${cy}" y2="${cy}" stroke="var(--rule)"/>`;
+    v.forEach(([x,c])=>{const px=ml+x/100*pw,b=Math.round(px/d),k=bins[b]=(bins[b]||0)+1;const off=Math.min(70,(k-1)*d);o+=`<circle cx="${px}" cy="${cy-off}" r="${r}" fill="var(--porque)" stroke="var(--bg)" stroke-width="1.5" data-o="${c.o}" data-h="<b>${esc(c.t)}</b> · ${pc(x)}<br>${esc(c.hs[0])}"/>`});
+    o+=`<line x1="${ml+m/100*pw}" x2="${ml+m/100*pw}" y1="${cy-80}" y2="${cy+6}" stroke="var(--pero)" stroke-width="2"/><text x="${ml+m/100*pw-8}" y="${cy-70}" text-anchor="end" class="halo" fill="var(--pero)" font-weight="600">${t('mediana','median')} ${pc(m)}</text>`;
+    $('#secret').style.height='140px';s.innerHTML=o+axisX(ml,pw,cy+4,W);
+    s.onpointermove=ev=>{const c=ev.target.closest('circle');c?showTip(c.dataset.h,ev):hideTip()};s.onpointerleave=hideTip;s.onclick=ev=>{const c=ev.target.closest('circle');if(c)openStory(+c.dataset.o,true)}});
+}
+
+/* 6. siembras */
+function seeds(){
+  const arcs=[];S.forEach(c=>c.si.forEach(x=>arcs.push({c,e:x[0],s:x[1],p:x[2]})));
+  const ms=med(arcs.map(a=>a.s)),mp=med(arcs.map(a=>a.p));
+  mount($('#seeds'),(s,W)=>{const ml=6,mr=6,pw=W-ml-mr,base=250,X=x=>ml+x/100*pw;let o='';
+    const arc=(x1,x2)=>{const h=(x2-x1)/pw*(base-14)*2/1.33;return `M${x1.toFixed(1)},${base}Q${((x1+x2)/2).toFixed(1)},${(base-h*1.33).toFixed(1)} ${x2.toFixed(1)},${base}`};
+    arcs.forEach((a,i)=>{if(a.s==null){o+=`<circle cx="${X(a.p)}" cy="${base}" r="5" fill="var(--pero)" data-i="${i}"/>`;return}o+=`<path d="${arc(X(a.s),X(a.p))}" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="1.4" data-i="${i}"/>`});
+    o+=`<line x1="${ml}" x2="${ml+pw}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
+    [[ms,t('siembra','setup')],[mp,t('pago','payoff')]].forEach(([v,lb],j)=>{o+=`<text x="${X(v)+(j?-6:6)}" y="${base-8}" text-anchor="${j?'end':'start'}" class="halo" fill="var(--pero)" font-weight="600">${lb} ${pc(v)}</text><circle cx="${X(v)}" cy="${base}" r="4" fill="var(--pero)"/>`});
+    s.innerHTML=o+'<g id="shl"></g>'+axisX(ml,pw,base+4,W);$('#seeds').style.height=(base+34)+'px';
+    const g=s.querySelector('#shl');
+    s.onpointermove=ev=>{const el=ev.target.closest('[data-i]');if(!el){hideTip();g.innerHTML='';return}const a=arcs[+el.dataset.i];
+      g.innerHTML=arcs.filter(b=>b.c===a.c&&b.s!=null).map(b=>`<path d="${arc(X(b.s),X(b.p))}" fill="none" stroke="var(--pero)" stroke-width="3"/>`).join('');
+      showTip(`<b>${esc(a.c.t)}</b><br>${esc(a.e)}<br>${a.s==null?t('sin siembra','no setup'):pc(a.s)} → ${pc(a.p)}`,ev)};
+    s.onpointerleave=()=>{hideTip();g.innerHTML=''};s.onclick=ev=>{const el=ev.target.closest('[data-i]');if(el)openStory(arcs[+el.dataset.i].c.o,true)}});
+}
+
+/* 7. pago */
+function alluv(){
+  const C1=['suspenso','curiosidad'],C2=['contesta','reencuadra','contesta otra','se niega'],C3=['golpe trágico','remate irónico','giro o revelación','imagen abierta','remate cómico','epifonema emotivo','cierre feliz','circular','suspendido'];
+  const a=c=>pq(c)[2],b=c=>c.fi[1],f=c=>c.fi[0];const col2={contesta:'var(--ink)',reencuadra:'var(--pero)','contesta otra':'var(--porque)','se niega':'var(--az)'};
+  mount($('#alluv'),(s,W)=>{const Hh=440,mt=10,mb=10,nw=12,gap=10,lw=W<760?110:150,x1=lw,x2=W/2-nw/2,x3=W-lw-nw-10;const n=S.length;
+    const lay=(cats,fn)=>{const ph=Hh-mt-mb-gap*(cats.length-1);let y=mt;return Object.fromEntries(cats.map(k=>{const c=S.filter(x=>fn(x)===k).length,h=c/n*ph;const r=[k,{y,h,c,o1:0,o2:0}];y+=h+gap;return r}))};
+    const N1=lay(C1,a),N2=lay(C2,b),N3=lay(C3,f);let o='';
+    const link=(NA,NB,fa,fb,xa,xb,colf)=>{for(const ka in NA)for(const kb in NB){const c=S.filter(x=>fa(x)===ka&&fb(x)===kb).length;if(!c)continue;const A=NA[ka],B=NB[kb],ha=c/A.c*A.h,hb=c/B.c*B.h;const ya=A.y+A.o1,yb=B.y+B.o2;A.o1+=ha;B.o2+=hb;const xa2=xa+nw,mx=(xa2+xb)/2;
+      o+=`<path d="M${xa2},${ya}C${mx},${ya} ${mx},${yb} ${xb},${yb}L${xb},${yb+hb}C${mx},${yb+hb} ${mx},${ya+ha} ${xa2},${ya+ha}Z" fill="${colf(ka,kb)}" fill-opacity=".38" data-h="${esc(tr(ka))} → ${esc(tr(kb))}: ${c}"/>`}};
+    link(N1,N2,a,b,x1,x2,(p,q)=>col2[q]);link(N2,N3,b,f,x2,x3,(p)=>col2[p]);
+    const node=(N,x,side,colf)=>Object.entries(N).forEach(([k,v])=>{o+=`<rect x="${x}" y="${v.y}" width="${nw}" height="${Math.max(1,v.h)}" fill="${colf(k)}"/>`;const ty=v.y+v.h/2+4;o+=side==='l'?`<text x="${x-8}" y="${ty}" text-anchor="end">${esc(tr(k))} <tspan fill="var(--mute)">${v.c}</tspan></text>`:side==='r'?`<text x="${x+nw+8}" y="${ty}">${esc(tr(k))} <tspan fill="var(--mute)">${v.c}</tspan></text>`:`<text x="${x+nw/2}" y="${v.y-4>12?v.y-4:ty}" text-anchor="middle" class="halo" font-weight="600">${esc(tr(k))} ${v.c}</text>`});
+    node(N1,x1,'l',()=>'var(--ink)');node(N2,x2,'c',k=>col2[k]);node(N3,x3,'r',()=>'var(--ink)');
+    o+=`<text x="${x1+nw}" y="${Hh+4}" text-anchor="middle" fill="var(--mute)">${t('tipo de pregunta','question type')}</text><text x="${x2+nw/2}" y="${Hh+4}" text-anchor="middle" fill="var(--mute)">${t('destino','outcome')}</text><text x="${x3}" y="${Hh+4}" text-anchor="middle" fill="var(--mute)">${t('tipo de final','ending type')}</text>`;
+    s.innerHTML=o;$('#alluv').style.height=(Hh+14)+'px';s.onpointermove=ev=>{const p=ev.target.closest('path');p?showTip(p.dataset.h,ev):hideTip()};s.onpointerleave=hideTip});
+}
+function clim(){
+  mount($('#clim'),(s,W)=>{const ml=40,mr=10,mt=14,mb=26,Hh=300,pw=W-ml-mr,ph=Hh-mt-mb,X=x=>ml+(x-55)/45*pw,Y=v=>mt+ph-Math.min(340,v)/340*ph;
+    const mx=med(S.map(c=>c.cl[0])),my=med(S.map(c=>c.cl[1]));let o='';
+    [0,100,200,300].forEach(v=>o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" fill="var(--mute)">${v}</text>`);
+    [60,70,80,90,100].forEach(v=>o+=`<text x="${X(v)}" y="${mt+ph+18}" text-anchor="middle" fill="var(--mute)">${pc(v)}</text>`);
+    o+=`<line x1="${X(mx)}" x2="${X(mx)}" y1="${mt}" y2="${mt+ph}" stroke="var(--pero)" stroke-dasharray="4 3"/><line x1="${ml}" x2="${W-mr}" y1="${Y(my)}" y2="${Y(my)}" stroke="var(--pero)" stroke-dasharray="4 3"/>`;
+    S.forEach(c=>{o+=`<circle cx="${X(Math.max(55,c.cl[0]))}" cy="${Y(c.cl[1])}" r="${3+c.cl[2]*1.6}" fill="var(--ink)" fill-opacity=".35" stroke="var(--bg)" data-o="${c.o}" data-h="<b>${esc(c.t)}</b><br>${t('clímax al','climax at')} ${pc(c.cl[0])} · ${c.cl[1]} ${t('palabras después','words after')} · ${t('ralentización','slow-down')} ${nf(c.cl[2])}"/>`});
+    o+=`<text x="${X(mx)-6}" y="${mt+10}" text-anchor="end" class="halo" fill="var(--pero)" font-weight="600">${pc(mx)}</text><text x="${W-mr}" y="${Y(my)-6}" text-anchor="end" class="halo" fill="var(--pero)" font-weight="600">${my} ${t('palabras','words')}</text>`;
+    s.innerHTML=o;$('#clim').style.height=(Hh+6)+'px';s.onpointermove=ev=>{const c=ev.target.closest('circle');c?showTip(c.dataset.h,ev):hideTip()};s.onpointerleave=hideTip;s.onclick=ev=>{const c=ev.target.closest('circle');if(c)openStory(+c.dataset.o,true)}});
+}
+
+/* 8. explorador */
+let cur=0;
+function explorerInit(){
+  const sel=$('#sel');sel.innerHTML=ALL.map(c=>`<option value="${c.o}">${c.o}. ${esc(c.t)} (${esc(c.a)})</option>`).join('');
+  sel.onchange=()=>openStory(+sel.value);
+  $('#prev').onclick=()=>openStory(cur>1?cur-1:100);$('#next').onclick=()=>openStory(cur<100?cur+1:1);
+  $('#rnd').onclick=()=>openStory(1+Math.floor(Math.random()*100));
+  const h=location.hash.match(/^#cuento-(\d+)$/);openStory(h?+h[1]:72,!!h,true);
+  addEventListener('hashchange',()=>{const m=location.hash.match(/^#cuento-(\d+)$/);if(m&&+m[1]!==cur)openStory(+m[1],true)});
+}
+function openStory(o,scroll,quiet){
+  const c=ALL.find(x=>x.o===o);if(!c)return;cur=o;$('#sel').value=o;
+  if(!quiet)try{history.replaceState(null,'','#cuento-'+o)}catch(e){}
+  const fact=(l,v)=>`<div><span>${l}</span>${esc(v)}</div>`;
+  const cols=[t('#','#'),t('Escena','Scene'),t('Empieza','Starts'),t('Motor','Driver'),t('Giro de valor','Value shift'),t('Lector','Reader'),t('Enlace','Link'),t('Tensión','Tension')];
+  $('#ex').innerHTML=`<h3 class="t">${esc(c.t)}</h3><p class="by">${esc(c.a)} · ${c.w} ${t('palabras','words')}${c.k!=='cuento'?t(' · crónica, fuera de los totales',' · chronicle, left out of the totals'):''}</p>
+  <div class="facts">${fact(t('Comienzo','Opening'),tr(c.com))}${fact(t('Estrategia','Strategy'),tr(c.est))}${fact(t('Forma de la curva','Curve shape'),tr(c.cu[0]))}${fact(t('La apuesta','Stakes'),tr(c.ap[0])+': '+c.ap[1])}${fact(t('Punto sin retorno','Point of no return'),c.pnr==null?t('no hay','none'):pc(c.pnr))}${fact(t('Clímax','Climax'),pc(c.cl[0])+' · '+c.cl[1]+' '+t('palabras después','words after'))}</div>
+  <p class="quote">«${esc(c.pf)}»</p>
+  <div class="fig" id="exc" role="img" aria-label="${esc(c.t)}"></div>
+  <div class="lg">${Object.keys(MOT).map(k=>`<span><i style="background:${MOT[k]}"></i>${esc(tr(k))}</span>`).join('')}<span>· ${t('altura y color: tensión · líneas:','height and colour: tension · lines:')} <b style="color:var(--ink)">${t('sin retorno','no return')}</b>, <b style="color:var(--pero)">${t('clímax','climax')}</b>, <b style="color:var(--porque)">${t('secreto','secret')}</b> · ${t('abajo: preguntas y siembras','below: questions and setups')}</span></div>
+  <h4>${t('La cadena','The chain')}</h4><div class="flow">${flowHTML(c)}</div>
+  <h4>${t('Preguntas','Questions')}</h4><ul class="qs">${c.q.map(q=>`<li>${q[3]==='principal'?'★ ':''}${esc(q[1])} <span class="lab">${esc(tr(q[2]))} · ${pc(q[4])} → ${q[5]==null?t('nunca se cierra','never closes'):pc(q[5])} · ${esc(tr(q[6]))}</span></li>`).join('')}</ul>
+  <h4>${t('Escenas','Scenes')}</h4>
+  <div class="scroll"><table class="tbl stack"><thead><tr>${cols.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${c.sc.map((s,i)=>`<tr><td class="n" data-l2="${cols[0]}">${i+1}</td><td data-l2="${cols[1]}">${esc(s[0])}</td><td class="n" data-l2="${cols[2]}">${pc(s[1])}</td><td data-l2="${cols[3]}"><span><span class="dot" style="background:${MOT[s[3]]}"></span>${esc(tr(s[3]))}</span></td><td data-l2="${cols[4]}">${s[7]?esc(s[7]+': '+s[8]+' → '+s[9]):t('sin giro','no shift')}</td><td data-l2="${cols[5]}">${esc(tr(s[5]))}</td><td data-l2="${cols[6]}">${esc(tr(s[4]))}</td><td class="n" data-l2="${cols[7]}"><span class="tchip" style="background:${H(s[6])};color:${s[6]>=3?'#fff':'#141414'}">${s[6]}</span></td></tr>`).join('')}</tbody></table></div>
+  ${c.hs?`<h4>${t('La historia secreta','The secret story')}</h4><p>${esc(c.hs[0])} <span class="small">${t('Emerge al','Surfaces at')} ${pc(c.hs[1])}.</span></p>`:''}
+  <h4>${t('El final','The ending')}: ${esc(tr(c.fi[0]))}</h4>
+  <p class="quote">«${esc(c.fi[3])}»</p>
+  <p class="note">${esc(c.fi[5])} <span class="small">${t('Pregunta principal','Main question')}: ${esc(tr(c.fi[1]))} · ${t('última frase','last sentence')}: ${esc(tr(c.fi[4]))} · ${t('prueba retrospectiva','look-back test')}: ${esc(tr(c.fi[2]))}</span></p>`;
+  mount($('#exc'),(s,W)=>drawStory(s,W,c));
+  if(scroll)$('#explorador').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function drawStory(s,W,c){
+  const ml=24,mr=8,top=58,ah=170,pw=W-ml-mr,X=x=>ml+x/100*pw,base=top+ah,Y=v=>base-v/5*(ah-6);const e=ends(c);
+  let o=yAxis(ml,W,Y,mr);
+  c.sc.forEach((sc,i)=>{const x0=X(sc[1]),x1=X(e[i]);o+=`<rect x="${x0+1}" y="${Y(sc[6])}" width="${Math.max(1,x1-x0-2)}" height="${base-Y(sc[6])}" fill="${H(sc[6])}" data-i="${i}"/><rect x="${x0+1}" y="${base+3}" width="${Math.max(1,x1-x0-2)}" height="6" rx="2" fill="${MOT[sc[3]]}"/>`;if(x1-x0>16)o+=`<text x="${(x0+x1)/2}" y="${Y(sc[6])-6}" text-anchor="middle" fill="var(--mute)">${i+1}</text>`});
+  const M=[];if(c.pnr!=null)M.push([c.pnr,t('sin retorno','no return'),'var(--ink)']);M.push([c.cl[0],t('clímax','climax'),'var(--pero)']);if(c.hs)M.push([c.hs[1],t('secreto','secret'),'var(--porque)']);
+  M.forEach(([v,lb,col],i)=>{const x=X(v),ty=14+i*16,right=x>W-110;o+=`<line x1="${x}" x2="${x}" y1="${ty+4}" y2="${base}" stroke="${col}" stroke-width="1.5" stroke-dasharray="${i?'':'4 3'}"/><text x="${right?x-5:x+5}" y="${ty+4}" text-anchor="${right?'end':'start'}" class="halo" fill="${col}" font-weight="600">${lb} ${pc(v)}</text>`});
+  let y=base+30;
+  c.q.forEach(q=>{const x0=X(q[4]),x1=X(q[5]==null?100:q[5]),pr=q[3]==='principal';o+=`<rect x="${x0}" y="${y}" width="${Math.max(3,x1-x0)}" height="${pr?10:7}" rx="3" fill="${pr?'var(--ink)':'var(--yen)'}" ${q[5]==null?'opacity=".45"':''} data-q="${esc(q[1])}<br>${esc(tr(q[2]))} · ${esc(tr(q[6]))}"/><text x="${x0>W/2?x0-6:x1+6}" y="${y+9}" text-anchor="${x0>W/2?'end':'start'}" fill="var(--mute)">${q[0]}${pr?' ★':''}</text>`;y+=18});
+  const sb=y+6;let hasS=false;
+  c.si.forEach(si=>{hasS=true;if(si[1]==null){o+=`<circle cx="${X(si[2])}" cy="${sb}" r="5" fill="var(--pero)" data-q="${esc(si[0])}: ${t('pago sin siembra','payoff with no setup')}"/>`;return}const x1=X(si[1]),x2=X(si[2]),h=Math.min(46,(x2-x1)*.35+8);o+=`<path d="M${x1},${sb}Q${(x1+x2)/2},${sb+h*1.6} ${x2},${sb}" fill="none" stroke="var(--pero)" stroke-width="2" data-q="${esc(si[0])}<br>${pc(si[1])} → ${pc(si[2])}"/><circle cx="${x1}" cy="${sb}" r="3.5" fill="var(--bg)" stroke="var(--pero)" stroke-width="2"/><circle cx="${x2}" cy="${sb}" r="3.5" fill="var(--pero)"/>`});
+  const Hh=sb+(hasS?62:6)+24;o+=axisX(ml,pw,Hh-24,W);
+  $('#exc').style.height=Hh+'px';s.innerHTML=o;
+  s.onpointermove=ev=>{const el=ev.target;if(el.dataset.i!=null){const sc=c.sc[+el.dataset.i];showTip(`<b>${+el.dataset.i+1}. ${esc(sc[0])}</b> · ${t('tensión','tension')} ${sc[6]}<br>${esc(tr(sc[3]))} · ${esc(tr(sc[5]))}<br>${t('da','gives')}: ${esc(sc[10])}<br>${t('retiene','withholds')}: ${esc(sc[11])}`,ev)}else if(el.dataset.q)showTip(el.dataset.q,ev);else hideTip()};s.onpointerleave=hideTip;
+}
+
+/* 9. taller */
+const KEY='taller-curva-v1';
+const EXAMPLE={sc:[['la rutina del farero',1,'fuerza externa','y entonces'],['llega una carta sin remitente',2,'revelación','pero'],['decide no abrirla',3,'elección','y entonces'],['la guarda en el cajón',3,'elección','y entonces'],['el desconocido en la puerta',4,'fuerza externa','pero'],['la carta era suya',5,'revelación','fin']],q:1,c:5};
+let T;try{T=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!T||!Array.isArray(T.sc))T=JSON.parse(JSON.stringify(EXAMPLE));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+function tallerInit(){
+  const box=$('#scn');
+  const book=S.map(curveOf);const bm=grid.map(x=>med(book.map(c=>c[x]))),b1=grid.map(x=>qtl(book.map(c=>c[x]),.25)),b3=grid.map(x=>qtl(book.map(c=>c[x]),.75));
+  const shapeMed=Object.fromEntries(SHAPES.map(sh=>{const cs=S.filter(c=>c.cu[0]===sh).map(curveOf);return[sh,grid.map(x=>med(cs.map(c=>c[x])))]}));
+  const tvStyle=v=>`background:${H(v)};color:${v>=3?'#fff':'#141414'}`;
+  const opt=v=>T.sc.map((s,i)=>`<option value="${i}"${i===v?' selected':''}>${i+1}. ${esc(s[0]||t('escena','scene'))}</option>`).join('');
+  const renderT=()=>{const n=T.sc.length;T.q=Math.min(T.q,n-1);T.c=Math.min(T.c,n-1);
+    box.innerHTML=T.sc.map((s,i)=>`<div class="srow"><span class="num">${i+1}</span><input type="text" id="sn${i}" value="${esc(s[0])}" aria-label="${t('Escena','Scene')} ${i+1}" placeholder="${t('qué pasa','what happens')}"><button class="x" type="button" data-del="${i}" aria-label="${t('Quitar escena','Remove scene')} ${i+1}">×</button>
+      <div class="sub2"><label for="st${i}">${t('tensión','tension')}</label><input type="range" id="st${i}" min="0" max="5" step="1" value="${s[1]}"><span class="tv" style="${tvStyle(s[1])}">${s[1]}</span>
+      <select id="sm${i}" aria-label="${t('Motor','Driver')} ${i+1}">${Object.keys(MOT).map(k=>`<option value="${k}"${k===s[2]?' selected':''}>${esc(tr(k))}</option>`).join('')}</select>
+      ${i<n-1?`<select id="se${i}" aria-label="${t('Enlace','Link')} ${i+1}">${['y entonces','pero','porque'].map(k=>`<option value="${k}"${k===s[3]?' selected':''}>${esc(tr(k))}</option>`).join('')}</select>`:`<span class="small">${t('fin','end')}</span>`}</div></div>`).join('');
+    $('#qat').innerHTML=opt(T.q);$('#cat').innerHTML=opt(T.c);upd()};
+  window._tallerRender=renderT;
+  box.oninput=ev=>{const id=ev.target.id,i=+id.slice(2),k=id.slice(0,2);if(k==='sn'){T.sc[i][0]=ev.target.value;const lbl=`${i+1}. ${ev.target.value||t('escena','scene')}`;if($('#qat').options[i])$('#qat').options[i].textContent=lbl;if($('#cat').options[i])$('#cat').options[i].textContent=lbl}if(k==='st'){const v=+ev.target.value;T.sc[i][1]=v;const tv=ev.target.nextElementSibling;tv.textContent=v;tv.style.cssText=tvStyle(v)}if(k==='sm')T.sc[i][2]=ev.target.value;if(k==='se')T.sc[i][3]=ev.target.value;upd()};
+  box.onclick=ev=>{const b=ev.target.closest('[data-del]');if(!b||T.sc.length<=2)return;T.sc.splice(+b.dataset.del,1);T.sc[T.sc.length-1][3]='fin';renderT()};
+  $('#add').onclick=()=>{const l=T.sc[T.sc.length-1];if(l)l[3]='y entonces';T.sc.push(['',l?l[1]:1,'fuerza externa','fin']);renderT();$('#sn'+(T.sc.length-1)).focus()};
+  $('#reset').onclick=()=>{T=JSON.parse(JSON.stringify(EXAMPLE));renderT()};
+  $('#clear').onclick=()=>{T={sc:[['',1,'fuerza externa','y entonces'],['',2,'elección','y entonces'],['',3,'fuerza externa','fin']],q:0,c:2};renderT()};
+  $('#qat').onchange=ev=>{T.q=+ev.target.value;upd()};$('#cat').onchange=ev=>{T.c=+ev.target.value;upd()};
+  const mine=()=>{const n=T.sc.length;return{n,cv:grid.map(x=>T.sc[Math.min(n-1,Math.floor(x/100*n))][1])}};
+  mount($('#mine'),(s,W)=>{const ml=26,mr=8,mt=26,mb=30,Hh=300,pw=W-ml-mr,ph=Hh-mt-mb,X=x=>ml+x/100*pw,Y=v=>mt+ph-v/5*ph;const m=mine();
+    let o=yAxis(ml,W,Y,mr)+`<path d="M${grid.map(x=>X(x)+','+Y(b3[x])).join('L')}L${grid.slice().reverse().map(x=>X(x)+','+Y(b1[x])).join('L')}Z" fill="color-mix(in srgb,var(--ink) 12%,transparent)"/><path d="M${grid.map(x=>X(x)+','+Y(bm[x])).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`;
+    let d='';T.sc.forEach((sc,i)=>{const x0=X(i/m.n*100),x1=X((i+1)/m.n*100);d+=(i?'L':'M')+x0+','+Y(sc[1])+'L'+x1+','+Y(sc[1]);o+=`<rect x="${x0+1}" y="${Y(0)+3}" width="${x1-x0-2}" height="5" rx="2" fill="${MOT[sc[2]]}"/>`;if(i<m.n-1&&sc[3]!=='y entonces')o+=`<circle cx="${x1}" cy="${(Y(sc[1])+Y(T.sc[i+1][1]))/2}" r="6" fill="${LNK[sc[3]]}" stroke="var(--bg)" stroke-width="2"/>`});
+    o+=`<path d="${d}" fill="none" stroke="var(--pero)" stroke-width="3.5" stroke-linejoin="round"/>`;
+    const qx=X(T.q/m.n*100),cx=X(T.c/m.n*100);o+=`<line x1="${qx}" x2="${qx}" y1="${mt-12}" y2="${Y(0)}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${qx+4}" y="${mt-14}" class="halo" font-weight="600">${t('pregunta','question')}</text><line x1="${X(26.8)}" x2="${X(26.8)}" y1="${Y(0)-6}" y2="${Y(0)+6}" stroke="var(--ink)" stroke-width="2"/>`;
+    o+=`<line x1="${cx}" x2="${cx}" y1="${mt-12}" y2="${Y(0)}" stroke="var(--pero)" stroke-dasharray="3 3"/><text x="${cx>W-70?cx-4:cx+4}" y="${mt-14+(Math.abs(cx-qx)<70?14:0)}" text-anchor="${cx>W-70?'end':'start'}" class="halo" fill="var(--pero)" font-weight="600">${t('clímax','climax')}</text>`;
+    s.innerHTML=o+axisX(ml,pw,mt+ph+10,W);$('#mine').style.height=(Hh+20)+'px'});
+  const upd=()=>{save();$('#mine')._draw();const m=mine(),n=m.n,L=T.sc.slice(0,-1).map(s=>s[3]),out=[];
+    const qp=T.q/n*100;
+    out.push(qp<12?['ok',t(`Abrís la pregunta enseguida (al ${pc(qp)}), como las irrupciones del libro: la deuda corre desde la primera página.`,`You open the question right away (at ${pc(qp)}), like the book’s sudden-event openings: the debt runs from the first page.`)]:qp>40?['w',t(`La pregunta principal se abre al ${pc(qp)}. El libro la abre a la cuarta parte (26,8 %). Si la demorás, que el retrato que la precede ya contenga una siembra, como el sótano de <i>Una muerte en la familia</i>.`,`The main question opens at ${pc(qp)}. The book opens it a quarter of the way in (26.8%). If you delay it, make sure the portrait before it already holds a setup, like the basement in <i>Una muerte en la familia</i>.`)]:['ok',t(`La pregunta se abre al ${pc(qp)}, cerca de la mediana del libro (26,8 %).`,`The question opens at ${pc(qp)}, close to the book’s median (26.8%).`)]);
+    const after=100-(T.c+1)/n*100;
+    out.push(T.c>=n-1?['ok',t('El clímax es la última escena: como en la mayoría del libro, después del golpe queda apenas una frase.','The climax is the last scene: as in most of the book, only a sentence or so follows the blow.')]:after>25?['w',t(`Después del clímax queda ${pc(after)} del cuento. El libro deja 73 palabras en mediana (un párrafo). Si lo que sigue no es un eco o un remate, cortalo.`,`${pc(after)} of the story remains after the climax. The book leaves 73 words (median): one paragraph. If what follows isn’t an echo or a punchline, cut it.`)]:['ok',t(`Después del clímax queda una escena breve (${pc(after)}): sirve si es remate, eco o golpe final.`,`A short scene follows the climax (${pc(after)}): fine if it’s a punchline, an echo or a final blow.`)]);
+    const k=L.filter(x=>x!=='y entonces').length,share=L.length?k/L.length:0;
+    out.push(k===0?['w',t('Todos tus enlaces son «y entonces». En el libro, después de un «pero» o un «porque» la tensión sube casi el doble. Probá convertir un paso en consecuencia («porque») o en contradicción («pero»).','All your links are “and then”. In the book, tension rises almost twice as much after a “but” or a “because”. Try turning one step into a consequence (“because”) or a contradiction (“but”).')]:['ok',t(`${k} de ${L.length} enlaces son «pero» o «porque» (${Math.round(share*100)} %). En las cadenas del libro son el 41 %.`,`${k} of ${L.length} links are “but” or “because” (${Math.round(share*100)}%). In the book’s chains they are 41%.`)]);
+    const lastThird=L.slice(Math.floor(L.length*2/3));if(!lastThird.includes('pero'))out.push(['w',t('No hay un «pero» en el último tercio. 29 cuentos del libro terminan con un «pero» tardío que reencuadra todo lo anterior: ¿qué podría contradecir tu última escena?','There is no “but” in the last third. 29 stories in the book end with a late “but” that reframes everything before it: what could contradict your last scene?')]);
+    const tv=T.sc.map(s=>s[1]);let mes=-1;for(let i=1;i<n-2;i++){if(i>=Math.floor(n/3)&&tv[i]===tv[i+1]&&T.sc[i][3]==='y entonces')mes=i}
+    if(mes>=0)out.push(['w',t(`Meseta en el medio: las escenas ${mes+1} y ${mes+2} tienen la misma tensión y se enlazan con «y entonces». En el libro las mesetas aparecen solo al comienzo; ninguno de los 99 cuentos tiene una en el medio. Que la segunda agregue un grado, o fusionalas.`,`Plateau in the middle: scenes ${mes+1} and ${mes+2} have the same tension and are linked by “and then”. In the book plateaus only appear at the start; none of the 99 stories has one in the middle. Make the second one add a notch, or merge them.`)]);
+    if(Math.max(...tv)>tv[n-1]&&T.c!==n-1)out.push(['w',t('La última escena baja la tensión. Funciona si es un remate o un eco; si no, terminá en lo más alto.','The last scene lowers the tension. That works for a punchline or an echo; otherwise, end at the peak.')]);
+    const mc={};T.sc.forEach(s=>mc[s[2]]=(mc[s[2]]||0)+1);const top=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];
+    if(top[0]==='fuerza externa'&&top[1]/n>.5)out.push(['w',t('A tu personaje le pasan cosas más de lo que decide. El lector solo puede mirar: poné un plazo o un reloj (la sangre que avanza en <i>El rastro de tu sangre en la nieve</i>).','Things happen to your character more than they decide. The reader can only watch: add a deadline or a clock (the blood that keeps flowing in <i>El rastro de tu sangre en la nieve</i>).')]);
+    else if(top[0]==='elección')out.push(['ok',t('Tu cadena la empujan las decisiones: alcanza con que cada elección tenga un precio visible, como en <i>El candelabro de plata</i>.','Your chain is driven by choices: each one just needs a visible price, as in <i>El candelabro de plata</i>.')]);
+    let best=null,bd=1e9;SHAPES.forEach(sh=>{const d=grid.reduce((a,x)=>a+Math.abs(shapeMed[sh][x]-m.cv[x]),0);if(d<bd){bd=d;best=sh}});
+    const ex=S.filter(c=>c.cu[0]===best).slice(0,3).map(c=>`<i>${esc(c.t)}</i>`).join(', ');
+    out.push(['',t(`Tu curva se parece a la forma <b>${esc(tr(best))}</b>. Para leer con lápiz: ${ex}.`,`Your curve resembles the <b>${esc(tr(best))}</b> shape. Read these with a pencil: ${ex}.`)]);
+    $('#diag').innerHTML=out.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')};
+  renderT();
+}
+}
+</script>
+</body>
+</html>
