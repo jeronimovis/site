@@ -1,0 +1,11 @@
+Una playlist de tensión / A Playlist of Tension
+
+ES
+Abrí index.html con doble clic. Funciona sin conexión.
+Mantené juntos index.html, data.js, las dos imágenes banner y la carpeta fonts.
+Arriba podés cambiar el idioma (ES | EN), el tema (claro u oscuro) y filtrar por tipo de texto (cuentos, crónicas, ensayos).
+
+EN
+Double-click index.html. It works offline.
+Keep index.html, data.js, both banner images and the fonts folder together.
+At the top you can switch language (ES | EN), theme (light or dark) and filter by type of text (stories, chronicles, essays).
