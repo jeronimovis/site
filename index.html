@@ -303,6 +303,15 @@ h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 .tool.pop:hover{border-color:var(--ink)}
 .tool.pop p,.tool.pop .visit,.tool.pop .kicker{color:var(--on-accent)}
 .tool.pop .kicker{opacity:.8}
+/* HomeworkRender (navy) and WordDealer (felt green): colours taken from each tool's own page */
+.tool.hw{--t-bg:#22375a;--t-dot:#2c4570;--t-ink:#f4f1e8;--t-muted:#b9c6dd;--t-hi:#ff7a6e}
+.tool.wd{--t-bg:#1f5a44;--t-dot:#266a51;--t-ink:#f3ead2;--t-muted:#cfe0d3;--t-hi:#e0c06a}
+:root[data-theme="dark"] .tool.hw{--t-bg:#0f1a2c;--t-dot:#18263f;--t-ink:#ebeff7;--t-muted:#8ea0bf}
+:root[data-theme="dark"] .tool.wd{--t-bg:#0e241b;--t-dot:#14301f;--t-ink:#efe6cc;--t-muted:#9fb6a6}
+.tool.hw,.tool.wd{background:radial-gradient(circle,var(--t-dot) 0 1.6px,transparent 2.1px) 0 0/12px 12px,var(--t-bg);border-color:var(--t-bg);border-top-color:var(--ink);color:var(--t-ink)}
+.tool.hw:hover,.tool.wd:hover{border-color:var(--ink)}
+.tool.hw p,.tool.wd p{color:var(--t-muted)}
+.tool.hw .kicker,.tool.wd .kicker,.tool.hw .visit,.tool.wd .visit{color:var(--t-hi)}
 @media (max-width:760px){.tool-row{grid-template-columns:1fr}}
 
 /* contact */
@@ -571,11 +580,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <p>Teachers: turn a simple text file into an interactive English lesson your students can use right away.</p>
         <span class="visit">Visit LessonRender →</span>
       </a>
-      <a class="tool" data-umami-event="txtworm" target="_blank" rel="noopener" href="https://github.com/jeronimovis/txtworm">
+      <a class="tool hw" data-umami-event="homeworkrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/homeworkrender/reference.html">
+        <p class="kicker">Teaching tool</p>
+        <h3>HomeworkRender</h3>
+        <p>Teachers: make a self-checking homework page your students can complete on a phone or computer.</p>
+        <span class="visit">Visit HomeworkRender →</span>
+      </a>
+      <a class="tool wd" data-umami-event="worddealer" target="_blank" rel="noopener" href="https://jeronimovis.github.io/worddealer/reference.html">
+        <p class="kicker">Teaching tool</p>
+        <h3>WordDealer</h3>
+        <p>Teachers: pick a topic, level and look, and get a ready-to-play word game for your class: crosswords, hangman, memory and more.</p>
+        <span class="visit">Visit WordDealer →</span>
+      </a>
+      <a class="tool" data-umami-event="txtworm" target="_blank" rel="noopener" href="https://jeronimovis.github.io/txtworm/reference.html">
         <p class="kicker">Reading tool</p>
         <h3>txtWorm</h3>
         <p>Readers: open any plain text file and read it like a real book.</p>
-        <span class="visit">See txtWorm on GitHub →</span>
+        <span class="visit">Visit txtWorm →</span>
       </a>
     </div>
   </section>
