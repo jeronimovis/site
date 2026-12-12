@@ -27,7 +27,7 @@ r.setAttribute('data-theme',d?'dark':'light');r.setAttribute('data-mode',p);r.cl
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-/* Editorial layout: newspaper-style serif headlines, Franklin labels, hairline rules. Auto theme by default. */
+/* Editorial layout: newspaper-style serif headlines, Franklin labels, hairline rules. Light theme by default. */
 :root{
   --bg:#e9dfcb; --surface:#f4eee2; --tint:#dfd3bb;
   --ink:#121212; --ink-2:#36322c; --muted:#625b50;
@@ -49,16 +49,19 @@ r.setAttribute('data-theme',d?'dark':'light');r.setAttribute('data-mode',p);r.cl
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.015em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 ::selection{background:var(--accent);color:var(--on-accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px),3vw)}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:40;background:var(--ink);color:var(--bg);font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.9rem 1.1rem;transition:top .2s}
+.skip:focus{top:1rem}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px),3vw);padding-right:max(16px,env(safe-area-inset-right,0px),3vw)}
 
 /* reading progress */
 .progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}
@@ -90,6 +93,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;let
 .drop .menu a+a{border-top:1px solid var(--rule)}
 .drop .menu a:hover{background:var(--tint);color:var(--accent);padding-left:1.4rem}
 @keyframes menu-in{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.drop .menu.flip{right:auto;left:0;transform-origin:top left}
 .toggle{display:inline-flex;align-items:center;gap:.45rem;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.5rem .85rem;cursor:pointer;transition:border-color .2s}
 .toggle:hover{border-color:var(--ink)}
 .toggle svg{width:14px;height:14px;display:none}
@@ -97,7 +101,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;let
 :root[data-mode="light"] .toggle .sun,:root:not([data-mode]) .toggle .sun,
 :root[data-mode="dark"] .toggle .moon{display:block;animation:icon-in .4s var(--ease)}
 @keyframes icon-in{from{transform:rotate(-90deg) scale(.4);opacity:0}}
-@media (max-width:600px){.nav{margin-left:0;width:100%;justify-content:space-between;gap:.75rem}}
+@media (max-width:600px){.nav{margin-left:0;width:100%;justify-content:space-between;gap:.25rem .75rem}.masthead .wrap{padding-block:.55rem;row-gap:.35rem}}
 
 /* dateline strip */
 .dateline{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:.6rem;font:600 .68rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -117,6 +121,7 @@ section{padding-block:clamp(3.25rem,7vw,5.5rem)}
 section[id]{scroll-margin-top:calc(var(--header-h,3.6rem) + .9rem)}
 .label{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.85rem;margin-bottom:clamp(1.75rem,4vw,2.75rem)}
 .label::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--ink);transform-origin:left;transition:transform 1s var(--ease)}
+.label h2{font:700 .74rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0}
 .label span{font:700 .74rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 .label i{font:italic 400 .95rem/1.3 var(--serif);color:var(--muted)}
 .label span,.label i{transition:opacity .7s .35s}
@@ -125,13 +130,13 @@ section[id]{scroll-margin-top:calc(var(--header-h,3.6rem) + .9rem)}
 h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 
 /* scroll reveals */
-.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms)}
-.js [data-reveal="left"]{transform:translateX(-30px)}
-.js [data-reveal="right"]{transform:translateX(30px)}
-.js [data-reveal="zoom"]{transform:scale(.94)}
-.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal]{transition:opacity .8s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms)}
+.js [data-reveal]:not(.in){opacity:0;transform:translateY(26px)}
+.js [data-reveal="left"]:not(.in){transform:translateX(-30px)}
+.js [data-reveal="right"]:not(.in){transform:translateX(30px)}
+.js [data-reveal="zoom"]:not(.in){transform:scale(.94)}
 /* word-by-word headlines */
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em;margin:0 -.08em -.14em}
 .w>span{display:inline-block}
 .js [data-split] .w>span{transform:translateY(115%)}
 .js [data-split].in .w>span{transform:none;transition:transform .9s var(--ease) calc(var(--i)*70ms + var(--d,0ms))}
@@ -165,7 +170,7 @@ h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 /* ticker */
 .ticker{overflow:hidden;border-block:1px solid var(--rule);padding-block:.9rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker .track{display:flex;width:max-content;animation:tick 38s linear infinite}
-.ticker:hover .track,.ticker:focus-within .track{animation-play-state:paused}
+.ticker:hover .track,.ticker:focus-within .track,.ticker.paused .track{animation-play-state:paused}
 .ticker ul{list-style:none;margin:0;padding:0;display:flex;flex:none}
 .ticker li{font:italic 400 1.15rem/1 var(--serif);color:var(--ink-2);white-space:nowrap;display:flex;align-items:center}
 .ticker li::after{content:"✦";font-style:normal;font-size:.7rem;color:var(--accent);margin-inline:1.6rem}
@@ -173,7 +178,7 @@ h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 
 /* problem */
 .problem-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,5vw,4rem)}
-.problem-grid h2{position:sticky;top:6rem}
+.problem-grid h2{position:sticky;top:calc(var(--header-h,3.6rem) + 1.5rem)}
 .problem-grid .copy{display:grid;gap:1.25rem;align-content:start}
 .problem-grid .copy p{font-size:1.2rem;color:var(--ink-2)}
 .problem-grid .copy p.turn{color:var(--ink);font-weight:500;border-left:3px solid var(--accent);padding-left:1.1rem}
@@ -245,9 +250,9 @@ h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 .shelf .thumb{display:block;margin-bottom:.9rem}
 .shelf .thumb img{width:100%;height:auto;aspect-ratio:3/4.2;object-fit:cover;object-position:top;border-radius:2px 4px 4px 2px;box-shadow:0 1px 2px #0002,0 14px 30px -14px #0006;transition:transform .35s var(--ease),box-shadow .35s}
 .shelf li:hover .thumb img{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 1px 2px #0002,0 26px 44px -18px #0008}
-.shelf h3{font-size:1.3rem;line-height:1.2;font-weight:600}
-.shelf h3 a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0 1px;transition:background-size .35s var(--ease)}
-.shelf li:hover h3 a{background-size:100% 1px}
+.shelf h4{font-size:1.3rem;line-height:1.2;font-weight:600}
+.shelf h4 a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0 1px;transition:background-size .35s var(--ease)}
+.shelf li:hover h4 a{background-size:100% 1px}
 .shelf p{color:var(--muted);font-size:1rem;line-height:1.5}
 @media (max-width:860px){.shelf{grid-template-columns:repeat(2,1fr);gap:2.25rem 1.25rem}}
 
@@ -339,6 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   .js .label::before,.js .hero .rule{transform:none!important}
   .js .label span,.js .label i,.js .pitch h2::before,.js .pitch h2::after{opacity:1!important;transform:none!important}
   .js .hl{background-size:100% 42%!important}
+  .ticker{-webkit-mask-image:none;mask-image:none}
   .ticker .track{flex-wrap:wrap;width:auto;row-gap:.6rem}
   .ticker ul[aria-hidden]{display:none}
   .ticker ul{flex-wrap:wrap;row-gap:.6rem}
@@ -348,11 +354,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 </head>
 <body>
 
+<a class="skip" href="#top">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="masthead" id="masthead">
   <div class="wrap">
-    <a data-umami-event="nav_brand" class="brand" href="#" aria-label="Top of page">Jerónimo <em>V.</em></a>
+    <a data-umami-event="nav_brand" class="brand" href="#" aria-label="Jerónimo V., top of page">Jerónimo <em>V.</em></a>
     <nav class="nav" aria-label="Main">
       <a data-umami-event="nav_how" href="#how">How it works</a>
       <a data-umami-event="nav_reviews" href="#feedback">Reviews</a>
@@ -401,12 +408,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <defs><path id="ring-path" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
         <text><textPath href="#ring-path" textLength="556">One-to-one ✦ Online on Zoom ✦ You talk, I listen ✦ First class risk-free ✦</textPath></text>
       </svg>
-      <img class="portrait" src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400">
+      <img class="portrait" fetchpriority="high" src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400">
     </div>
   </section>
 
   <!-- TICKER -->
-  <div class="ticker" aria-label="Highlights">
+  <div class="ticker" role="region" aria-label="Highlights">
     <div class="track">
       <ul>
         <li><a data-umami-event="ticker_verbs" href="#books" style="text-decoration:none">New: <b style="font-weight:500">Verbs in Real Speech</b>, a free workbook</a></li>
@@ -451,7 +458,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
   <!-- PLAN: three steps -->
   <section id="how" class="plan">
-    <div class="label"><span>How it works</span><i>Three steps</i></div>
+    <div class="label"><h2><span>How it works</span></h2><i>Three steps</i></div>
     <ol class="steps" data-stagger>
       <li>
         <h3>Book your first class</h3>
@@ -472,18 +479,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   </section>
 
   <section id="feedback">
-    <div class="label"><span>Students who got there</span><i>Rated five stars</i></div>
+    <div class="label"><h2><span>Students who got there</span></h2><i>Rated five stars</i></div>
     <div class="quotes" data-stagger>
       <figure class="quote">
-        <div class="who"><img src="images/person1.png" alt="" loading="lazy" width="74" height="98"><div class="stars" aria-label="5 stars">★★★★★</div></div>
+        <div class="who"><img src="images/person1.png" alt="" loading="lazy" width="74" height="98"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></div>
         <blockquote><p><b>Jero is a fantastic teacher</b> who balances professionalism with a fun, engaging atmosphere. His lessons are tailored to my interests, and his patience with difficult concepts makes a huge difference in my confidence.</p></blockquote>
       </figure>
       <figure class="quote">
-        <div class="who"><img src="images/person2.png" alt="" loading="lazy" width="70" height="98"><div class="stars" aria-label="5 stars">★★★★★</div></div>
+        <div class="who"><img src="images/person2.png" alt="" loading="lazy" width="70" height="98"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></div>
         <blockquote><p>I appreciate how conversational and dynamic the classes are. I never get bored and my fluency has improved a lot. <b>Jero's passion for teaching is clear</b>, and his pronunciation is excellent.</p></blockquote>
       </figure>
       <figure class="quote">
-        <div class="who"><img src="images/person5.png" alt="" loading="lazy" width="70" height="99"><div class="stars" aria-label="5 stars">★★★★★</div></div>
+        <div class="who"><img src="images/person5.png" alt="" loading="lazy" width="70" height="99"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></div>
         <blockquote><p>The flexibility and dedication are unmatched. <b>He truly cares about his students' goals</b> and goes the extra mile with extra materials. I look forward to every session.</p></blockquote>
       </figure>
     </div>
@@ -524,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       </div>
       <div class="copy" data-stagger>
         <p class="kicker">Featured book</p>
-        <h2>Gramática inglesa para desesperados</h2>
+        <h2 lang="es">Gramática inglesa para desesperados</h2>
         <p class="body">Struggling to pass an English exam? This 240-page book explains English grammar in Spanish, step by step. Download it free, or listen to the podcast on the way to work.</p>
         <div class="row">
           <a data-umami-event="Grammar_pdf" target="_blank" rel="noopener" class="btn" href="https://drive.google.com/file/d/1UY_aQ7iqJ_Bp4QRIwwM8pNvAZ0Jgzby0/view?usp=sharing">Free PDF download</a>
@@ -535,10 +542,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
     <h3 class="sub" data-reveal>More from the shelf</h3>
     <ul class="shelf" data-stagger>
-      <li><a data-umami-event="essay_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://jeronimov.org/qr/essay/"><img src="images/essay-cover.jpg" alt="Cover of Essay writing ruined" width="600" height="788" loading="lazy"></a><h3><a data-umami-event="essay_pdf" target="_blank" rel="noopener" href="https://jeronimov.org/qr/essay/">Essay writing ruined</a></h3><p>Pass your essay writing tasks with a clear, structured method.</p></li>
-      <li><a data-umami-event="ways_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://drive.google.com/file/d/13oBbZ6X01eeS1K2cZCRu-EkqTPGCLl2S/view?usp=sharing"><img src="images/ways-cover.jpg" alt="Cover of Ways: vocabulary for life" width="600" height="839" loading="lazy"></a><h3><a data-umami-event="ways_pdf" target="_blank" rel="noopener" href="https://drive.google.com/file/d/13oBbZ6X01eeS1K2cZCRu-EkqTPGCLl2S/view?usp=sharing">Ways: vocabulary for life</a></h3><p>Grow your advanced vocabulary, one category at a time.</p></li>
-      <li><a data-umami-event="irregular_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://jeronimov.org/qr/grammar/irregular_verbs/"><img src="images/irregular-cover.jpg" alt="Cover of Irregular verbs" width="600" height="852" loading="lazy"></a><h3><a data-umami-event="irregular_pdf" target="_blank" rel="noopener" href="https://jeronimov.org/qr/grammar/irregular_verbs/">Irregular verbs</a></h3><p>Finally learn them, with a list, audio and activities.</p></li>
-      <li><a data-umami-event="distancia_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://drive.google.com/file/d/1GD0QB-ao9MrPn6Z39UzQjiE6X7eLS18-/view?usp=sharing"><img src="images/distancia-cover.jpg" alt="Cover of Distancia cercana" width="563" height="800" loading="lazy"></a><h3><a data-umami-event="distancia_pdf" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1GD0QB-ao9MrPn6Z39UzQjiE6X7eLS18-/view?usp=sharing">Distancia cercana</a></h3><p>For teachers: tools to make your Zoom classes better.</p></li>
+      <li><a data-umami-event="essay_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://jeronimov.org/qr/essay/"><img src="images/essay-cover.jpg" alt="Cover of Essay writing ruined" width="600" height="788" loading="lazy"></a><h4><a data-umami-event="essay_pdf" target="_blank" rel="noopener" href="https://jeronimov.org/qr/essay/">Essay writing ruined</a></h4><p>Pass your essay writing tasks with a clear, structured method.</p></li>
+      <li><a data-umami-event="ways_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://drive.google.com/file/d/13oBbZ6X01eeS1K2cZCRu-EkqTPGCLl2S/view?usp=sharing"><img src="images/ways-cover.jpg" alt="Cover of Ways: vocabulary for life" width="600" height="839" loading="lazy"></a><h4><a data-umami-event="ways_pdf" target="_blank" rel="noopener" href="https://drive.google.com/file/d/13oBbZ6X01eeS1K2cZCRu-EkqTPGCLl2S/view?usp=sharing">Ways: vocabulary for life</a></h4><p>Grow your advanced vocabulary, one category at a time.</p></li>
+      <li><a data-umami-event="irregular_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://jeronimov.org/qr/grammar/irregular_verbs/"><img src="images/irregular-cover.jpg" alt="Cover of Irregular verbs" width="600" height="852" loading="lazy"></a><h4><a data-umami-event="irregular_pdf" target="_blank" rel="noopener" href="https://jeronimov.org/qr/grammar/irregular_verbs/">Irregular verbs</a></h4><p>Finally learn them, with a list, audio and activities.</p></li>
+      <li><a data-umami-event="distancia_pdf" target="_blank" rel="noopener" class="thumb" tabindex="-1" aria-hidden="true" href="https://drive.google.com/file/d/1GD0QB-ao9MrPn6Z39UzQjiE6X7eLS18-/view?usp=sharing"><img src="images/distancia-cover.jpg" alt="Cover of Distancia cercana" width="563" height="800" loading="lazy"></a><h4 lang="es"><a data-umami-event="distancia_pdf" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1GD0QB-ao9MrPn6Z39UzQjiE6X7eLS18-/view?usp=sharing">Distancia cercana</a></h4><p>For teachers: tools to make your Zoom classes better.</p></li>
     </ul>
     <div class="row" data-reveal style="margin-top:clamp(2.5rem,5vw,3.5rem);justify-content:center">
       <a data-umami-event="resources" class="btn" href="resources.html">Stash of resources <span class="arr" aria-hidden="true">→</span></a>
@@ -555,7 +562,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       </div>
       <div class="copy" data-stagger>
         <p class="dropcap">I've met many capable students who go quiet in English, not because they don't know enough, but because no one gave them the chance to use it. Getting them talking is my job.</p>
-        <p>I have a degree in English teaching. At Facultad de Lenguas, UNC, I taught intensive courses and later trained other teachers to work in virtual classrooms. Then came institutes and secondary schools, and in 2021 I moved to Zoom® full-time. Today I teach adults and professionals from all over Argentina.</p>
+        <p>I have a degree in English teaching. At <span lang="es">Facultad de Lenguas</span>, UNC, I taught intensive courses and later trained other teachers to work in virtual classrooms. Then came institutes and secondary schools, and in 2021 I moved to Zoom® full-time. Today I teach adults and professionals from all over Argentina.</p>
         <p>My full CV and qualifications are below.</p>
         <div class="row">
           <a data-umami-event="CV" target="_blank" rel="noopener" class="btn" href="https://docs.google.com/document/d/1LOux9OzlGmzYIQIRkbmVBb-1BNDmwvR9/edit">Full CV</a>
@@ -572,7 +579,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   </section>
 
   <section id="tools">
-    <div class="label"><span>Things I built</span><i>For teachers and readers</i></div>
+    <div class="label"><h2><span>Things I built</span></h2><i>For teachers and readers</i></div>
     <div class="tool-row" data-stagger>
       <a class="tool pop" data-umami-event="lessonrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/lessonrender/">
         <p class="kicker">Teaching tool</p>
@@ -607,7 +614,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     <h2 data-split>Your next conversation in English can feel different.</h2>
     <p class="stake">Every month you wait is another meeting, trip or interview where you say less than you know. If the first class isn't for you, you don't pay.</p>
     <a data-umami-event="ask_anything" class="btn" href="https://jeronimov.org/redirect/form_schedule.html">Book your first class <span class="arr" aria-hidden="true">→</span></a>
-    <p class="addr">Not sure yet? Ask me anything.<br>jeronimov [at] gmail<br><a data-umami-event="whatsapp" target="_blank" rel="noopener" href="https://wa.me/543855309501?text=I%20want%20to%20schedule%20a%20class!">+54 9 3855309501</a></p>
+    <p class="addr">Not sure yet? Ask me anything.<br>jeronimov [at] gmail<br><a data-umami-event="whatsapp" target="_blank" rel="noopener" href="https://wa.me/5493855309501?text=I%20want%20to%20schedule%20a%20class!">+54 9 3855309501</a></p>
   </section>
 </main>
 
@@ -649,6 +656,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   document.addEventListener('click',function(e){if(hobby.open&&!hobby.contains(e.target))hobby.open=false});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&hobby.open){hobby.open=false;hobby.querySelector('summary').focus()}});
   hobby.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){hobby.open=false})});
+  var hmenu=hobby.querySelector('.menu');
+  hobby.addEventListener('toggle',function(){hmenu.classList.remove('flip');if(hobby.open&&hmenu.getBoundingClientRect().left<8)hmenu.classList.add('flip')});
   hobby.addEventListener('focusout',function(e){if(hobby.open&&e.relatedTarget&&!hobby.contains(e.relatedTarget))hobby.open=false});
 
   /* ---------- dateline ---------- */
@@ -658,7 +667,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   document.querySelectorAll('[data-split]').forEach(function(el){
     var words=el.textContent.trim().split(/\s+/);
     el.textContent='';
-    var sr=document.createElement('span');sr.className='sr-only';sr.textContent=words.join(' ');el.appendChild(sr);
+    el.setAttribute('aria-label',words.join(' '));
     words.forEach(function(w,i){
       var o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');
       var s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i);
@@ -666,6 +675,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       if(i<words.length-1)el.appendChild(document.createTextNode(' '));
     });
   });
+
+  /* ---------- tap the ticker to pause it (touch screens) ---------- */
+  var tick=document.querySelector('.ticker');
+  if(tick)tick.addEventListener('click',function(e){if(!e.target.closest('a'))tick.classList.toggle('paused')});
 
   /* ---------- stars, one by one ---------- */
   document.querySelectorAll('.stars').forEach(function(el){

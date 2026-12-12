@@ -49,7 +49,7 @@ r.setAttribute('data-theme',d?'dark':'light');r.setAttribute('data-mode',p);r.cl
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
@@ -57,7 +57,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;let
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 ::selection{background:var(--accent);color:var(--on-accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px),3vw)}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:40;background:var(--ink);color:var(--bg);font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.9rem 1.1rem;transition:top .2s}
+.skip:focus{top:1rem}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px),3vw);padding-right:max(16px,env(safe-area-inset-right,0px),3vw)}
 .progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}
 .kicker{font:600 .74rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .small{font:400 .82rem/1.5 var(--sans);color:var(--muted);letter-spacing:.01em}
@@ -82,7 +84,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;let
 :root[data-mode="light"] .toggle .sun,:root:not([data-mode]) .toggle .sun,
 :root[data-mode="dark"] .toggle .moon{display:block;animation:icon-in .4s var(--ease)}
 @keyframes icon-in{from{transform:rotate(-90deg) scale(.4);opacity:0}}
-@media (max-width:600px){.nav{margin-left:0;width:100%;justify-content:space-between;gap:.75rem}}
+@media (max-width:600px){.nav{margin-left:0;width:100%;justify-content:space-between;gap:.25rem .75rem}.masthead .wrap{padding-block:.55rem;row-gap:.35rem}}
 
 .dateline{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:.6rem;font:600 .68rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
@@ -113,7 +115,7 @@ section[id]{scroll-margin-top:calc(var(--header-h,3.6rem) + var(--filters-h,3.6r
 /* reveals */
 .js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms)}
 .js [data-reveal].in{opacity:1;transform:none}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em;margin:0 -.08em -.14em}
 .w>span{display:inline-block}
 .js [data-split] .w>span{transform:translateY(115%)}
 .js [data-split].in .w>span{transform:none;transition:transform .9s var(--ease) calc(var(--i)*70ms + var(--d,0ms))}
@@ -157,7 +159,7 @@ section[id]{scroll-margin-top:calc(var(--header-h,3.6rem) + var(--filters-h,3.6r
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chip b{font-weight:500;opacity:.6;margin-left:.35em}
-@media (max-width:600px){.filters .small{width:100%}}
+@media (max-width:600px){.filters{padding-block:.6rem;gap:.45rem .5rem}.filters .small{width:100%}}
 
 /* gallery */
 .grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:3rem 1.75rem}
@@ -237,11 +239,12 @@ footer a{color:var(--ink);text-underline-offset:3px}
 </head>
 <body>
 
+<a class="skip" href="#top">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="masthead" id="masthead">
   <div class="wrap">
-    <a data-umami-event="res_nav_brand" class="brand" href="index.html" aria-label="Jerónimo Visñovezky, main page">Jerónimo <em>V.</em></a>
+    <a data-umami-event="res_nav_brand" class="brand" href="index.html" aria-label="Jerónimo V., main page">Jerónimo <em>V.</em></a>
     <nav class="nav" aria-label="Resources">
       <a data-umami-event="res_nav_home" class="home" href="index.html">← Home</a>
       <a data-umami-event="res_nav_books" href="#books">Books</a>
@@ -300,7 +303,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
   <noscript><p class="empty" style="padding-block:3rem">This gallery needs JavaScript. You can still find my main books on the <a href="index.html#books">home page</a>.</p></noscript>
 
   <aside class="owner" data-reveal>
-    <img src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400">
+    <img src="images/jero2.png" alt="Portrait of Jerónimo Visñovezky" width="400" height="400" loading="lazy">
     <div>
       <p class="kicker">Who made these</p>
       <p>Every resource on this page was written, compiled or built by me. The one exception: the story analyses in the Hobby section were written with Claude, following a list of factors I came up with. They're all free to use with your students or on your own. If you'd like help using them, my classes are one-to-one on Zoom®.</p>
@@ -335,6 +338,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
        or
      cover   : typographic cover, if there's no image:
                {style:'navy'|'green'|'plum'|'ink'|'red', k:'kicker', t:'title', s:'subtitle'}
+     lang    : optional, 'es' when the title is in Spanish
      links   : [{label, href, event}], the first link is also where the cover points
    To add a whole new section, add one object to SECTIONS (small:true = small thumbnails).
    ===================================================================== */
@@ -348,7 +352,7 @@ var SECTIONS=[
 var ME='By Jerónimo Visñovezky';
 var RESOURCES=[
   /* ---------- BOOKS ---------- */
-  {section:'books', title:'Gramática inglesa para desesperados', meta:'Book · Spanish · 240 pages',
+  {section:'books', title:'Gramática inglesa para desesperados', lang:'es', meta:'Book · Spanish · 240 pages',
    desc:'Struggling to pass an English exam? English grammar explained in Spanish, step by step, in 40 topics. Also a podcast.',
    for:['students'], tags:['Grammar','PDF','Podcast'], img:'images/gramatica-cover.jpg', w:564, h:824,
    links:[{label:'Free PDF',href:'https://drive.google.com/file/d/1UY_aQ7iqJ_Bp4QRIwwM8pNvAZ0Jgzby0/view?usp=sharing',event:'res_grammar_pdf'},
@@ -365,7 +369,7 @@ var RESOURCES=[
    desc:'Pronouncing, spelling and memorising them, with a list, audio and activities.',
    for:['students'], tags:['Verbs','Audio'], img:'images/irregular-cover.jpg', w:600, h:852,
    links:[{label:'Open it',href:'https://jeronimov.org/qr/grammar/irregular_verbs/',event:'res_irregular'}]},
-  {section:'books', title:'Distancia cercana en clases de inglés', meta:'Book · Spanish · For teachers',
+  {section:'books', title:'Distancia cercana en clases de inglés', lang:'es', meta:'Book · Spanish · For teachers',
    desc:'For teachers: practical ideas to make your English classes on Zoom feel closer and work better.',
    for:['teachers'], tags:['Teaching online','PDF'], img:'images/distancia-cover.jpg', w:563, h:800,
    links:[{label:'Free PDF',href:'https://drive.google.com/file/d/1GD0QB-ao9MrPn6Z39UzQjiE6X7eLS18-/view?usp=sharing',event:'res_distancia_pdf'}]},
@@ -435,39 +439,39 @@ var RESOURCES=[
    links:[{label:'GitHub',href:'https://github.com/jeronimovis/txtworm',event:'res_txtworm'}]},
 
   /* ---------- HOBBY (small thumbnails) ---------- */
-  {section:'hobby', title:'Mesa de escritura', meta:'Writing tools · ES/EN',
+  {section:'hobby', title:'Mesa de escritura', lang:'es', meta:'Writing tools · ES/EN',
    desc:'Plot structures, scene builders, a name finder and prompts for fiction writers.',
    for:['writers'], cover:{style:'red', k:'The writing desk', t:'Mesa de escritura', s:'Tools for fiction'},
    links:[{label:'Open',href:'https://jeronimov.org/qr/writing/',event:'res_writing'}]},
-  {section:'hobby', title:'La escalera de la escritura', meta:'Guide · Spanish',
+  {section:'hobby', title:'La escalera de la escritura', lang:'es', meta:'Guide · Spanish',
    desc:'Short-story writing in nine steps, with a quiz and a prompt at each one.',
    for:['writers'], cover:{style:'navy', k:'Nine levels', t:'La escalera de la escritura', s:'Un cuento, paso a paso'},
    links:[{label:'Open',href:'https://jeronimov.org/qr/writing/staircase.html',event:'res_staircase'}]},
-  {section:'hobby', title:'Anatomía de Casciari', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
+  {section:'hobby', title:'Anatomía de Casciari', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'176 stories across three books by Hernán Casciari, taken apart.',
    for:['writers'], img:'images/hobby-anatomia-casciari.jpg', w:360, h:501,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1mfkEA260MJLHIebTlL3V1HqkZS35Bp7N/view?usp=sharing',event:'res_anat_casciari'}]},
-  {section:'hobby', title:'Anatomía de Schweblin', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
+  {section:'hobby', title:'Anatomía de Schweblin', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'Three books by Samanta Schweblin, examined story by story.',
    for:['writers'], img:'images/hobby-anatomia-schweblin.jpg', w:360, h:505,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1UpUpkMbeKgO7p15dXEDe_8VOA4EmNyYn/view?usp=sharing',event:'res_anat_schweblin'}]},
-  {section:'hobby', title:'Anatomía de Mariana Enriquez', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
+  {section:'hobby', title:'Anatomía de Mariana Enriquez', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'36 stories from three books, 2009–2024.',
    for:['writers'], img:'images/hobby-anatomia-enriquez.jpg', w:360, h:505,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1Ay7ToAw95ya4cwi8ndAY_9jxL0tmGr_R/view?usp=sharing',event:'res_anat_enriquez'}]},
-  {section:'hobby', title:'Cómo carajo hacen', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
+  {section:'hobby', title:'Cómo carajo hacen', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'200 stories by Schweblin, Russo, Verni and Casciari, compared.',
    for:['writers'], img:'images/hobby-como-carajo-hacen.jpg', w:360, h:504,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/16vzFve-GUPVv3cErqZfnVa6fnnYjLoOk/view?usp=sharing',event:'res_como_carajo'}]},
-  {section:'hobby', title:'Una vida inventada', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
+  {section:'hobby', title:'Una vida inventada', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'How the characters in Nicolás Verni’s Luces are built, read through his own ideas.',
    for:['writers'], img:'images/hobby-una-vida-inventada.jpg', w:360, h:504,
    links:[{label:'PDF',href:'https://drive.google.com/file/d/1BiTtGcXoPCQfUR6UNfnet-N4u9OUWHj3/view?usp=sharing',event:'res_vida_inventada'}]},
-  {section:'hobby', title:'Una playlist de tensión', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · Browser · ES/EN', badge:'New',
+  {section:'hobby', title:'Una playlist de tensión', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · Browser · ES/EN', badge:'New',
    desc:'How Casciari builds tension across the 125 texts of 125. Una playlist de cuentos, with a workshop to draw your own story’s curve.',
    for:['writers'], cover:{style:'plum', k:'A visual essay', t:'Una playlist de tensión', s:'Casciari, 125 textos'},
    links:[{label:'Open',href:'https://jeronimov.org/qr/casciari-tension/playlist',event:'res_tension_playlist'}]},
-  {section:'hobby', title:'Tensión en 100 covers', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · Browser · ES/EN', badge:'New',
+  {section:'hobby', title:'Tensión en 100 covers', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · Browser · ES/EN', badge:'New',
    desc:'How the stories in 100 covers de cuentos clásicos build tension, scene by scene, with a workshop to draw your own story’s curve.',
    for:['writers'], cover:{style:'green', k:'A visual essay', t:'Tensión en 100 covers', s:'Casciari y equipo, 100 cuentos'},
    links:[{label:'Open',href:'https://jeronimov.org/qr/casciari-tension/covers/',event:'res_tension_covers'}]}
@@ -512,7 +516,7 @@ var RESOURCES=[
       var li=h('li',{cls:'card','data-for':(r.for||[]).join(' '),'data-reveal':''},[
         thumb,
         r.meta?h('p',{cls:'meta',text:r.meta}):null,
-        h('h3',null,[h('a',linkAttrs(first,{text:r.title}))]),
+        h('h3',{lang:r.lang||null},[h('a',linkAttrs(first,{text:r.title}))]),
         h('p',{cls:'by',text:r.by||ME}),
         r.desc?h('p',{cls:'desc',text:r.desc}):null,
         tags,links
@@ -572,7 +576,7 @@ var RESOURCES=[
   document.querySelectorAll('[data-split]').forEach(function(el){
     var words=el.textContent.trim().split(/\s+/);
     el.textContent='';
-    el.appendChild(h('span',{cls:'sr-only',text:words.join(' ')}));
+    el.setAttribute('aria-label',words.join(' '));
     words.forEach(function(w,i){
       var o=h('span',{cls:'w','aria-hidden':'true'}), s=h('span',{text:w});
       s.style.setProperty('--i',i);o.appendChild(s);el.appendChild(o);
