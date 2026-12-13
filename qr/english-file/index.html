@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Hood · English File A1 to C1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem('ef-theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+</head>
+<body>
+<style>
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 13px; --cds-font-size-body: 15.5px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 40px;
+  --cds-pad-sm: 8px; --cds-pad-md: 14px; --cds-pad-lg: 20px; --cds-pad-xl: 32px; --cds-radius: 6px;
+  --color-bg: #faf9f6; --color-fg: #1b1a18; --color-fg-muted: #6b6862; --color-panel: #ffffff; --color-border-line: #e3e0d9;
+  --cds-text-secondary: #6b6862; --cds-chart-axis: #c9c5bc; --cds-chart-grid: #ebe8e1; --cds-chart-reference: #8f8b82;
+  --cds-surface-popover: #ffffff; --cds-border: #d8d4cb; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.12);
+  --c0: #2c64a8; --c1: #17806f; --c2: #c2861a; --c3: #c0502b; --c4: #74489f; --c5: #8a8433; --c6: #8f8b82;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #151514; --color-fg: #ecebe6; --color-fg-muted: #a19e96; --color-panel: #1e1d1b; --color-border-line: #34322e;
+  --cds-text-secondary: #a19e96; --cds-chart-axis: #4a4843; --cds-chart-grid: #2b2a27; --cds-chart-reference: #8f8b82;
+  --cds-surface-popover: #262522; --cds-border: #3d3b37; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.5);
+  --c0: #6ea2e6; --c1: #4cc0a8; --c2: #e5ad45; --c3: #ec7d58; --c4: #ac86d8; --c5: #c1bb62; --c6: #8f8b82;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #151514; --color-fg: #ecebe6; --color-fg-muted: #a19e96; --color-panel: #1e1d1b; --color-border-line: #34322e;
+    --cds-text-secondary: #a19e96; --cds-chart-axis: #4a4843; --cds-chart-grid: #2b2a27; --cds-chart-reference: #8f8b82;
+    --cds-surface-popover: #262522; --cds-border: #3d3b37; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.5);
+    --c0: #6ea2e6; --c1: #4cc0a8; --c2: #e5ad45; --c3: #ec7d58; --c4: #ac86d8; --c5: #c1bb62; --c6: #8f8b82;
+  }
+}
+html, body { overflow-x: clip; margin: 0; background: var(--color-bg); color: var(--color-fg); }
+body { padding: 28px 22px 60px; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); -webkit-font-smoothing: antialiased; }
+.dash-skeleton { min-height: 40px; }
+.ef-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+.ef-theme { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px; background: var(--color-panel); }
+.ef-theme button { border: 0; background: transparent; color: var(--color-fg-muted); font: inherit; font-size: 12px; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.ef-theme button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+.ef-heat td:first-child { min-width: 190px; font-size: 14px; }
+.ef-heat td small { white-space: nowrap; color: inherit !important; opacity: .72; }
+.ef-howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.ef-howto > div { border-left: 3px solid var(--color-fg); padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 1.55; }
+.ef-howto h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: 600; }
+.ef { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1120px; margin: 0 auto; }
+.ef p { line-height: 1.6; }
+.ef-kicker { font-size: var(--cds-font-size-caption); letter-spacing: .14em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.ef-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; margin: 0 0 var(--cds-gap-md); letter-spacing: -.01em; }
+.ef-dek { font-family: var(--font-anthropic-serif); font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.5; max-width: 62ch; margin: 0 0 var(--cds-gap-lg); }
+.ef-dek b, .ef-prose b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ef-byline { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-top: 1px solid var(--color-fg); padding-top: var(--cds-pad-sm); margin-bottom: var(--cds-gap-xl); }
+.ef-sec { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-xl); margin-top: var(--cds-gap-xl); }
+.ef-sec-head { display: grid; grid-template-columns: auto 1fr; gap: var(--cds-gap-md); align-items: baseline; margin-bottom: var(--cds-gap-sm); }
+.ef-num { font-family: var(--font-anthropic-serif); font-size: 2rem; color: var(--color-fg-muted); line-height: 1; }
+.ef-h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin: 0; }
+.ef-prose { max-width: 66ch; margin: 0 0 var(--cds-gap-lg); color: var(--color-fg); }
+.ef-prose + .ef-prose { margin-top: calc(-1 * var(--cds-gap-sm)); }
+.ef-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
+.ef-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; line-height: 1.5; }
+.ef-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.ef-chart { position: relative; min-height: 260px; width: 100%; }
+.ef-chart.ef-tall { min-height: 340px; }
+.ef-chart svg { display: block; overflow: visible; }
+.ef-chart text { font-family: var(--font-anthropic-sans); }
+.ef-axis text { fill: var(--cds-text-secondary); font-size: 11px; }
+.ef-axis path, .ef-axis line { stroke: var(--cds-chart-axis); }
+.ef-grid line { stroke: var(--cds-chart-grid); }
+.ef-grid path { display: none; }
+.ef-tip { position: absolute; display: none; pointer-events: none; z-index: 5; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); max-width: 260px; line-height: 1.4; }
+.ef-tip-h { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+.ef-tip div + div { color: var(--cds-text-secondary); }
+.ef-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+
+/* level strip */
+.ef-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-sm); }
+.ef-lv { border-top: 4px solid var(--color-fg); padding: var(--cds-pad-sm) 0 0; }
+.ef-lv-code { font-family: var(--font-anthropic-serif); font-size: 2.4rem; line-height: 1; }
+.ef-lv-book { font-weight: var(--cds-font-weight-medium); margin: 4px 0 2px; }
+.ef-lv-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ef-lv-one { font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; line-height: 1.45; }
+
+/* heatmap + tables */
+.ef-scroll { overflow-x: auto; }
+.ef-heat { border-collapse: collapse; width: 100%; min-width: 560px; font-variant-numeric: tabular-nums; }
+.ef-heat th, .ef-heat td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--color-border-line); }
+.ef-heat th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.ef-heat td:first-child, .ef-heat th:first-child { text-align: left; }
+.ef-heat td.ef-cell { font-weight: var(--cds-font-weight-medium); }
+.ef-heat td small { display: block; font-weight: 400; color: var(--cds-text-secondary); font-size: 10.5px; }
+.ef-table { border-collapse: collapse; width: 100%; min-width: 760px; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); }
+.ef-table th, .ef-table td { padding: 8px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; }
+.ef-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); vertical-align: bottom; }
+.ef-table th:nth-child(-n+3), .ef-table td:nth-child(-n+3) { text-align: left; }
+.ef-table .ef-grp { text-align: center; border-bottom: 1px solid var(--color-fg-muted); }
+.ef-table td.ef-tot { color: var(--color-fg-muted); }
+
+/* grammar matrix */
+.ef-matrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 820px; table-layout: fixed; }
+.ef-matrix th { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); text-align: left; padding: 4px 6px; vertical-align: bottom; }
+.ef-matrix th.ef-rowh { width: 150px; vertical-align: top; padding-top: 8px; }
+.ef-matrix td { vertical-align: top; padding: 6px 7px; border-radius: 4px; font-size: 11.5px; line-height: 1.35; }
+.ef-matrix td ul { margin: 0; padding: 0; list-style: none; }
+.ef-matrix td li + li { margin-top: 4px; }
+.ef-matrix .ef-u { color: var(--cds-text-secondary); font-size: 10px; margin-left: 3px; }
+.ef-matrix th small { display: block; font-weight: 400; color: var(--color-fg-muted); }
+
+/* chip columns */
+.ef-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cds-gap-md); }
+.ef-col h4 { margin: 0 0 var(--cds-gap-xs); font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.25rem; }
+.ef-col h4 small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-left: 6px; }
+.ef-list { list-style: none; margin: 0; padding: 0; font-size: var(--cds-font-size-caption); }
+.ef-list li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dotted var(--color-border-line); line-height: 1.35; }
+.ef-list li span:last-child { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ef-pill { flex: none; align-self: flex-start; white-space: nowrap; display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 10.5px; border: 1px solid var(--color-border-line); }
+.ef-pill.ef-on { border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); color: var(--color-fg) !important; }
+
+/* small multiples */
+.ef-sm { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+.ef-sm-item { position: relative; }
+.ef-sm-item h5 { margin: 0 0 4px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+
+.ef-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin-bottom: var(--cds-gap-sm); }
+.ef-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ef-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.ef-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+
+/* level guide */
+.ef-guide { display: grid; gap: var(--cds-gap-md); }
+.ef-g { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: var(--cds-gap-lg); }
+.ef-g-head .ef-lv-code { font-size: 3rem; }
+.ef-g-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-md); }
+.ef-stat { border-left: 2px solid var(--color-border-line); padding-left: 8px; }
+.ef-stat b { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.55rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ef-stat span { font-size: 11px; color: var(--color-fg-muted); line-height: 1.3; display: block; }
+.ef-g ul { margin: 0; padding-left: 1.1em; font-size: var(--cds-font-size-body); line-height: 1.55; }
+.ef-g li + li { margin-top: 4px; }
+.ef-g-limit { margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); border-top: 1px dashed var(--color-border-line); padding-top: var(--cds-pad-sm); }
+@media (max-width: 640px) { .ef-g { grid-template-columns: 1fr; gap: var(--cds-gap-sm); } }
+
+.ef details { margin-top: var(--cds-gap-xl); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ef details summary { cursor: pointer; color: var(--color-fg); }
+.ef details li { margin-top: 4px; line-height: 1.5; }
+@media print { .ef-sec { break-before: auto; } .ef-tip { display: none !important; } }
+
+.ef-banner { position: relative; margin: 0 calc(50% - 50vw) var(--cds-gap-xl); width: 100vw; max-width: none; }
+.ef-banner-img { display: block; width: 100%; height: auto; }
+.ef-banner-dark { display: none; }
+:root[data-theme="dark"] .ef-banner-light { display: none; }
+:root[data-theme="dark"] .ef-banner-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ef-banner-light { display: none; }
+  :root:not([data-theme="light"]) .ef-banner-dark { display: block; }
+}
+.ef-banner-text { position: absolute; left: 6.5%; top: 50%; transform: translateY(-50%); width: 36%; color: var(--color-fg); }
+.ef-banner-kicker { margin: 0 0 .6em; font-size: clamp(10px, 1vw, 14px); letter-spacing: .22em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: 600; }
+.ef-banner-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(2rem, 7.2vw, 7.5rem); line-height: .92; letter-spacing: -.02em; }
+.ef-banner-tag { margin: .9em 0 0; font-family: var(--font-anthropic-serif); font-style: italic; font-size: clamp(.95rem, 1.6vw, 1.55rem); line-height: 1.35; max-width: 28ch; }
+@media (max-width: 700px) {
+  .ef-banner-text { position: static; transform: none; width: auto; padding: var(--cds-gap-md) 22px 0; }
+  .ef-banner-title { font-size: 3rem; }
+}
+.ef-topbar { margin-bottom: 18px; }
+</style>
+
+<article class="ef" lang="en">
+  <header id="top">
+    <div class="ef-topbar"><span></span><div class="ef-theme" role="group" aria-label="Colour theme"><button type="button" data-mode="auto" aria-pressed="true">Auto</button><button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div></div>
+    <div class="ef-banner">
+      <img class="ef-banner-img ef-banner-light" src="assets/banner-light.jpg" alt="Halftone collage of a car engine surrounded by charts on aged cream paper">
+      <img class="ef-banner-img ef-banner-dark" src="assets/banner-dark.jpg" alt="Halftone collage of a car engine surrounded by charts on aged dark paper">
+      <div class="ef-banner-text">
+        <p class="ef-banner-kicker">English File · A1 → C1</p>
+        <h1 class="ef-banner-title">Under the Hood</h1>
+        <p class="ef-banner-tag">What English File really asks of each level, from A1 to C1</p>
+      </div>
+    </div>
+    <p class="ef-dek">Across five books, reading per unit grows from <b data-draw="v" data-source="levels" data-field="reading_words_avg" data-where="cefr=A1">—</b> words at A1 to <b data-draw="v" data-source="levels" data-field="reading_words_avg" data-where="cefr=B2">—</b> at B2, then stops growing. At C1 the extra load moves into listening (<b data-draw="v" data-source="levels" data-field="audio_words_avg" data-where="cefr=C1">—</b> words of audioscript per unit) and vocabulary (<b data-draw="v" data-source="levels" data-field="vocab_total_avg" data-where="cefr=C1">—</b> items per unit). Grammar goes the other way: fewer points per unit, each one more nuanced.</p>
+    <p class="ef-byline">A guide for teachers: what each level contains, where the steps between levels are, and how to pitch your own material at each one. Figures are averages per unit unless marked as book totals.</p>
+  </header>
+
+  <section class="ef-sec" id="books">
+    <div class="ef-sec-head"><span class="ef-num">01</span><h2 class="ef-h2">Five books, one staircase</h2></div>
+    <p class="ef-prose">Each book maps to a CEFR band. Not every unit was analysed, so this guide compares levels by the <b>average per unit</b>. Book totals appear next to the averages and only count the analysed units.</p>
+    <div class="ef-strip">
+      <div class="ef-lv" id="lv-a1"><div class="ef-lv-code">A1</div><div class="ef-lv-book">Elementary</div><div class="ef-lv-meta"><span data-draw="v" data-source="levels" data-field="units_analysed" data-where="cefr=A1">—</span> of <span data-draw="v" data-source="levels" data-field="units_in_book" data-where="cefr=A1">—</span> units analysed</div><p class="ef-lv-one">Survival English: be, present and past simple, everyday topics, plenty of drilling.</p></div>
+      <div class="ef-lv" id="lv-a2"><div class="ef-lv-code">A2</div><div class="ef-lv-book">Pre-intermediate</div><div class="ef-lv-meta"><span data-draw="v" data-source="levels" data-field="units_analysed" data-where="cefr=A2">—</span> of <span data-draw="v" data-source="levels" data-field="units_in_book" data-where="cefr=A2">—</span> units analysed</div><p class="ef-lv-one">First look at the big systems: conditionals, passive, reported speech, past perfect.</p></div>
+      <div class="ef-lv" id="lv-b1"><div class="ef-lv-code">B1</div><div class="ef-lv-book">Intermediate</div><div class="ef-lv-meta"><span data-draw="v" data-source="levels" data-field="units_analysed" data-where="cefr=B1">—</span> of <span data-draw="v" data-source="levels" data-field="units_in_book" data-where="cefr=B1">—</span> units analysed</div><p class="ef-lv-one">Choosing between forms. Reading per unit jumps by half and discussion takes over.</p></div>
+      <div class="ef-lv" id="lv-b2"><div class="ef-lv-code">B2</div><div class="ef-lv-book">Upper-intermediate</div><div class="ef-lv-meta"><span data-draw="v" data-source="levels" data-field="units_analysed" data-where="cefr=B2">—</span> of <span data-draw="v" data-source="levels" data-field="units_in_book" data-where="cefr=B2">—</span> units analysed</div><p class="ef-lv-one">Nuance: narrative tenses, wishes, past modals. Writing gets word targets.</p></div>
+      <div class="ef-lv" id="lv-c1"><div class="ef-lv-code">C1</div><div class="ef-lv-book">Advanced</div><div class="ef-lv-meta"><span data-draw="v" data-source="levels" data-field="units_analysed" data-where="cefr=C1">—</span> of <span data-draw="v" data-source="levels" data-field="units_in_book" data-where="cefr=C1">—</span> units analysed</div><p class="ef-lv-one">Discourse and word-craft: inversion, cleft sentences, collocations, idioms.</p></div>
+    </div>
+  </section>
+
+  <section class="ef-sec" id="steps">
+    <div class="ef-sec-head"><span class="ef-num">02</span><h2 class="ef-h2">Where the steps between levels are</h2></div>
+    <p class="ef-prose">Each cell compares the <b>average unit</b> of one book with the average unit of the next. The big number is the change in per cent; the small line under it is the actual value <b>from → to</b>. Blue cells grow, orange cells shrink, and stronger colour means a bigger change.</p>
+    <div class="ef-howto">
+      <div><h4>Worked example</h4>An average A1 unit has <b data-draw="v" data-source="levels" data-field="reading_words_avg" data-where="cefr=A1">—</b> words of reading in total. An average A2 unit has <b data-draw="v" data-source="levels" data-field="reading_words_avg" data-where="cefr=A2">—</b>. That is the <b>+32%</b> in the first row.</div>
+      <div><h4>Why can a text get shorter?</h4>The typical single text barely changes: <b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=A1">—</b> words at A1, <b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=A2">—</b> at A2. The extra reading comes from <b>more texts per unit</b> (<b data-draw="v" data-source="levels" data-field="reading_texts_avg" data-where="cefr=A1">—</b> → <b data-draw="v" data-source="levels" data-field="reading_texts_avg" data-where="cefr=A2">—</b>), not longer ones.</div>
+      <div><h4>Rule of thumb</h4>"Per unit" rows measure <b>how much</b> students get. "Typical length" rows measure <b>how long one piece</b> is. A level can raise one without the other.</div>
+    </div>
+    <div class="ef-card" id="steps-card">
+      <div class="ef-legend"><span><i style="background: var(--c0)"></i>▲ grows</span><span><i style="background: var(--c3)"></i>▼ shrinks</span><span>Stronger colour = bigger change</span></div>
+      <div class="ef-scroll"><div class="ef-chart dash-skeleton" data-draw="heat" data-source="jumps" style="min-height: 300px"></div></div>
+      <p class="ef-note">"Typical length" is the median: half the texts in that book are shorter, half are longer. A1 listenings are mostly very short dialogues, which is why the typical listening script more than doubles at A2.</p>
+    </div>
+    <div class="ef-two" style="margin-top: var(--cds-gap-lg)">
+      <div><h3 class="ef-h3">A1 → A2: more texts, not longer ones</h3><p class="ef-note">Reading texts stay about the same length. The step is the number of texts and the length of the listenings.</p></div>
+      <div><h3 class="ef-h3">A2 → B1: the big reading jump</h3><p class="ef-note">This is the biggest single increase in reading per unit. Grammar points per unit fall as forms start being compared rather than introduced.</p></div>
+      <div><h3 class="ef-h3">B1 → B2: longer texts, more vocabulary</h3><p class="ef-note">Texts get longer and vocabulary per unit rises. Functional phrases keep shrinking.</p></div>
+      <div><h3 class="ef-h3">B2 → C1: input moves to listening</h3><p class="ef-note">Reading levels off. Listening and vocabulary grow sharply, and functional phrases are roughly halved.</p></div>
+    </div>
+  </section>
+
+  <section class="ef-sec" id="input">
+    <div class="ef-sec-head"><span class="ef-num">03</span><h2 class="ef-h2">How much students read and hear per unit</h2></div>
+    <p class="ef-prose">Reading and listening grow together up to B1. After that they split: reading plateaus at around <b data-draw="v" data-source="levels" data-field="reading_words_avg" data-where="cefr=C1">—</b> words per unit, while listening keeps climbing.</p>
+    <div class="ef-card" id="input-card">
+      <h3 class="ef-h3" style="margin-top:0">Words per unit: reading texts vs printed audioscripts</h3>
+      <div class="ef-chart dash-skeleton" data-draw="input" data-source="levels" style="min-height: 300px"></div>
+      <p class="ef-note">Audioscript words only count listenings whose script is printed in the book. Videos and many short tracks have no printed script, so real listening time is higher.</p>
+    </div>
+    <h3 class="ef-h3" id="totals-h">Per unit and book totals, side by side</h3>
+    <div class="ef-scroll" id="totals">
+      <table class="ef-table" data-source="levels" data-row-key="cefr">
+        <thead>
+          <tr><th rowspan="2" data-field="cefr">Level</th><th rowspan="2" data-field="book">Book</th><th rowspan="2" data-field="units_analysed">Units analysed</th><th colspan="2" class="ef-grp">Reading words</th><th colspan="2" class="ef-grp">Audioscript words</th><th colspan="2" class="ef-grp">Vocabulary items</th><th colspan="2" class="ef-grp">Exercises</th></tr>
+          <tr><th data-field="reading_words_avg">per unit</th><th data-field="reading_words_total">book total</th><th data-field="audio_words_avg">per unit</th><th data-field="audio_words_total">book total</th><th data-field="vocab_total_avg">per unit</th><th data-field="vocab_total_total">book total</th><th data-field="exercises_avg">per unit</th><th data-field="exercises_total">book total</th></tr>
+        </thead>
+        <tbody data-draw="totals"></tbody>
+      </table>
+    </div>
+    <p class="ef-note">Book totals only count the analysed units: 9 of 12 at A1, 10 of 12 at A2, 9 of 10 at B1. Use the per unit column when you compare levels.</p>
+  </section>
+
+  <section class="ef-sec" id="length">
+    <div class="ef-sec-head"><span class="ef-num">04</span><h2 class="ef-h2">Text length is the clearest ceiling</h2></div>
+    <p class="ef-prose">Each dot is one text from the book. The thick vertical line marks the median (the typical text). The longest reading text grows from <b data-draw="v" data-source="textStats" data-field="read_max" data-where="cefr=A1">—</b> words at A1 to <b data-draw="v" data-source="textStats" data-field="read_max" data-where="cefr=C1">—</b> at C1, but the typical text grows much less. Most texts at every level stay under about 500 words. What changes is how long the longest ones are, and how dense they are.</p>
+    <div class="ef-card" id="reading-card">
+      <h3 class="ef-h3" style="margin-top:0">Every reading text, by length in words</h3>
+      <div class="ef-chart ef-tall dash-skeleton" data-draw="stripRead" data-source="readings textStats"></div>
+    </div>
+    <div class="ef-card" id="listening-card" style="margin-top: var(--cds-gap-md)">
+      <h3 class="ef-h3" style="margin-top:0">Every listening with a printed script, by length in words</h3>
+      <div class="ef-chart ef-tall dash-skeleton" data-draw="stripListen" data-source="listenings textStats"></div>
+      <p class="ef-note">Listenings jump earlier than reading. The median script almost doubles from A1 (<span data-draw="v" data-source="textStats" data-field="listen_median" data-where="cefr=A1">—</span> words) to A2 (<span data-draw="v" data-source="textStats" data-field="listen_median" data-where="cefr=A2">—</span>), and C1 adds long radio discussions and interviews (median <span data-draw="v" data-source="textStats" data-field="listen_median" data-where="cefr=C1">—</span>).</p>
+    </div>
+  </section>
+
+  <section class="ef-sec" id="grammar">
+    <div class="ef-sec-head"><span class="ef-num">05</span><h2 class="ef-h2">Grammar spirals: fewer points, each one deeper</h2></div>
+    <p class="ef-prose">A1 and A2 each cover about <b data-draw="v" data-source="levels" data-field="grammar_avg" data-where="cefr=A1">—</b> grammar points per unit. From B1 that drops to about <b data-draw="v" data-source="levels" data-field="grammar_avg" data-where="cefr=B1">—</b>. The same areas come back at each level: first the form, then choosing between forms, then nuance and style. Read across a row to follow one area up the series.</p>
+    <div class="ef-scroll" id="matrix-wrap">
+      <div class="ef-chart dash-skeleton" data-draw="matrix" data-source="grammar levels" style="min-height: 420px"></div>
+    </div>
+    <p class="ef-note">The grammar areas are this guide's own grouping of the book's grammar points. Darker cells have more points in that area. Unit numbers are in small grey text.</p>
+  </section>
+
+  <section class="ef-sec" id="vocab">
+    <div class="ef-sec-head"><span class="ef-num">06</span><h2 class="ef-h2">Vocabulary: from topics to word-craft</h2></div>
+    <p class="ef-prose">Lower levels teach vocabulary in topic sets (food, the house, jobs). Higher levels add tools for building words: prefixes, abstract nouns, collocations, idioms. Vocabulary per unit dips at A2 and then climbs steadily to C1, where most new items appear on the unit pages instead of the Vocabulary Bank.</p>
+    <div class="ef-card" id="vocab-card">
+      <h3 class="ef-h3" style="margin-top:0">Vocabulary items per unit, by where they appear</h3>
+      <div class="ef-chart dash-skeleton" data-draw="vocab" data-source="levels" style="min-height: 250px"></div>
+      <p class="ef-note">The number at the end of each bar counts each item once per unit, even if it appears both on the unit pages and in the Vocabulary Bank.</p>
+    </div>
+    <h3 class="ef-h3" id="vsets-h">The six largest vocabulary sets in each book</h3>
+    <div class="ef-cols dash-skeleton" data-draw="vsets" data-source="vocab_sets" id="vsets" style="min-height: 200px"></div>
+  </section>
+
+  <section class="ef-sec" id="functional">
+    <div class="ef-sec-head"><span class="ef-num">07</span><h2 class="ef-h2">Functional language fades as the levels rise</h2></div>
+    <p class="ef-prose">Ready-made phrases carry beginners through real situations. By C1 there are <b data-draw="v" data-source="levels" data-field="functional_avg" data-where="cefr=C1">—</b> phrases per unit, against <b data-draw="v" data-source="levels" data-field="functional_avg" data-where="cefr=A1">—</b> at A1. The situations change too: from hotels and cafés to arguing, proposing and complaining formally.</p>
+    <div class="ef-two">
+      <div class="ef-card" id="func-card">
+        <h3 class="ef-h3" style="margin-top:0">Functional phrases per unit</h3>
+        <div class="ef-chart dash-skeleton" data-draw="func" data-source="levels" style="min-height: 240px"></div>
+      </div>
+      <div>
+        <h3 class="ef-h3" style="margin-top:0">Typical functions at each level</h3>
+        <div class="dash-skeleton" data-draw="funcs" data-source="functions" style="min-height: 200px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ef-sec" id="tasks">
+    <div class="ef-sec-head"><span class="ef-num">08</span><h2 class="ef-h2">What students do: the mix stays, the tasks change</h2></div>
+    <p class="ef-prose">Every level has about 80 exercises per unit, and the mix of skills barely moves: roughly a quarter listening, a quarter controlled practice, a fifth speaking. The change is inside each skill. Repetition and scripted role plays give way to open discussion.</p>
+    <div class="ef-card" id="mix-card">
+      <h3 class="ef-h3" style="margin-top:0">Share of exercises by type of activity</h3>
+      <div class="ef-chart dash-skeleton" data-draw="mix" data-source="exMix" style="min-height: 280px"></div>
+      <p class="ef-note">Controlled practice includes gap-fills, matching, multiple choice, rewriting, charts, true/false and ordering tasks.</p>
+    </div>
+    <h3 class="ef-h3" id="types-h">Four exercise types that tell the story (exercises per unit)</h3>
+    <div class="ef-sm dash-skeleton" data-draw="types" data-source="exTypes" id="types" style="min-height: 180px"></div>
+  </section>
+
+  <section class="ef-sec" id="writing">
+    <div class="ef-sec-head"><span class="ef-num">09</span><h2 class="ef-h2">Writing: word counts arrive at B2</h2></div>
+    <p class="ef-prose">Up to B1, writing tasks state no length. From B2, most tasks set a word target: <b data-draw="v" data-source="writingReq" data-field="longest_target" data-where="cefr=B2">—</b> words at B2 and <b data-draw="v" data-source="writingReq" data-field="longest_target" data-where="cefr=C1">—</b> at C1, which matches the length expected in exams at those levels. The genres also move from personal (forms, profiles, informal emails) to public and formal (reports, proposals, discursive essays).</p>
+    <div class="ef-cols dash-skeleton" data-draw="writing" data-source="writing" id="writing-cols" style="min-height: 200px"></div>
+  </section>
+
+  <section class="ef-sec" id="guide">
+    <div class="ef-sec-head"><span class="ef-num">10</span><h2 class="ef-h2">How to pitch your own material at each level</h2></div>
+    <p class="ef-prose">Use these as benchmarks when you choose authentic material (a news piece, a podcast clip, a video) or write your own tasks. If a text sits far outside the book's range for a level, cut it, support it, or move it to another level.</p>
+    <div class="ef-guide">
+      <div class="ef-card ef-g" id="guide-a1">
+        <div class="ef-g-head"><div class="ef-lv-code">A1</div><div class="ef-lv-book">Elementary</div></div>
+        <div>
+          <div class="ef-g-nums">
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=A1">—</b><span>words in a typical reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_max" data-where="cefr=A1">—</b><span>words in the longest reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="listen_median" data-where="cefr=A1">—</b><span>words in a typical listening script</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="vocab_total_avg" data-where="cefr=A1">—</b><span>vocabulary items per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="functional_avg" data-where="cefr=A1">—</b><span>functional phrases per unit</span></div>
+          </div>
+          <ul>
+            <li>Short, predictable texts: interviews, profiles, simple stories. Short dialogues for listening.</li>
+            <li>Grammar: be, present simple, past simple, can, going to. Present perfect only appears at the very end.</li>
+            <li>Teach vocabulary in concrete topic sets (numbers, food, jobs, the house) and drill it. Listen-and-repeat is still frequent.</li>
+            <li>Give survival phrases as fixed chunks: greetings, the hotel, ordering coffee, asking the way.</li>
+            <li>Writing: forms, profiles, short emails, with no word count.</li>
+          </ul>
+          <p class="ef-g-limit"><b>Above this level:</b> conditionals, the passive, reported speech, the past perfect, and listening scripts much over 300 words.</p>
+        </div>
+      </div>
+      <div class="ef-card ef-g" id="guide-a2">
+        <div class="ef-g-head"><div class="ef-lv-code">A2</div><div class="ef-lv-book">Pre-intermediate</div></div>
+        <div>
+          <div class="ef-g-nums">
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=A2">—</b><span>words in a typical reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_max" data-where="cefr=A2">—</b><span>words in the longest reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="listen_median" data-where="cefr=A2">—</b><span>words in a typical listening script</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="reading_texts_avg" data-where="cefr=A2">—</b><span>reading texts per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="functional_avg" data-where="cefr=A2">—</b><span>functional phrases per unit</span></div>
+          </div>
+          <ul>
+            <li>Same text length as A1, but more texts per unit. Add quizzes, short news stories, social posts and simple articles.</li>
+            <li>Listenings get much longer: radio phone-ins, interviews, short talks.</li>
+            <li>Grammar: the first, simple version of the big systems (first and second conditional, passive, reported speech, past perfect, defining relative clauses).</li>
+            <li>Functional language becomes transactional: shops, returns, the pharmacy, the phone.</li>
+            <li>Writing: emails, a description of a town, a simple biography. Still no word count.</li>
+          </ul>
+          <p class="ef-g-limit"><b>Above this level:</b> the third conditional, non-defining relative clauses, modals of deduction, reading texts over about 470 words.</p>
+        </div>
+      </div>
+      <div class="ef-card ef-g" id="guide-b1">
+        <div class="ef-g-head"><div class="ef-lv-code">B1</div><div class="ef-lv-book">Intermediate</div></div>
+        <div>
+          <div class="ef-g-nums">
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=B1">—</b><span>words in a typical reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_max" data-where="cefr=B1">—</b><span>words in the longest reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="reading_words_avg" data-where="cefr=B1">—</b><span>reading words per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="grammar_avg" data-where="cefr=B1">—</b><span>grammar points per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="vocab_total_avg" data-where="cefr=B1">—</b><span>vocabulary items per unit</span></div>
+          </div>
+          <ul>
+            <li>Reading volume jumps by about half. Use real articles, blogs and forum threads of up to about 600 words.</li>
+            <li>Grammar is about choosing between forms: comparatives or superlatives, gerund or infinitive, which conditional. Adds the third conditional, the passive in all tenses and modals of deduction.</li>
+            <li>Discussion overtakes role play. Ask for opinions, not only information.</li>
+            <li>Writing genres: a story, a film review, a formal email of complaint, an advantages-and-disadvantages article.</li>
+          </ul>
+          <p class="ef-g-limit"><b>Above this level:</b> wish and regrets, past modals (must have), narrative tenses with past perfect continuous, writing to a word target.</p>
+        </div>
+      </div>
+      <div class="ef-card ef-g" id="guide-b2">
+        <div class="ef-g-head"><div class="ef-lv-code">B2</div><div class="ef-lv-book">Upper-intermediate</div></div>
+        <div>
+          <div class="ef-g-nums">
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=B2">—</b><span>words in a typical reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_max" data-where="cefr=B2">—</b><span>words in the longest reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="listen_max" data-where="cefr=B2">—</b><span>words in the longest listening script</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="vocab_total_avg" data-where="cefr=B2">—</b><span>vocabulary items per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="writingReq" data-field="longest_target" data-where="cefr=B2">—</b><span>word target for most writing tasks</span></div>
+          </div>
+          <ul>
+            <li>Reading volume peaks. Long features, short stories and news are fine, up to about 750 words.</li>
+            <li>Grammar is about nuance: narrative tenses, unreal conditionals and wish, past modals, have something done, it is said that…</li>
+            <li>Vocabulary grows through large topic sets (crime, health, clothes) and the first word-building work.</li>
+            <li>Role play almost disappears. Discussion and personalised questions dominate the speaking.</li>
+            <li>Writing has exam-style targets of about 190 words: informal email, story, blog post, report, opinion article.</li>
+          </ul>
+          <p class="ef-g-limit"><b>Above this level:</b> inversion, cleft sentences, ellipsis, distancing language, 260-word formal essays and proposals.</p>
+        </div>
+      </div>
+      <div class="ef-card ef-g" id="guide-c1">
+        <div class="ef-g-head"><div class="ef-lv-code">C1</div><div class="ef-lv-book">Advanced</div></div>
+        <div>
+          <div class="ef-g-nums">
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="read_median" data-where="cefr=C1">—</b><span>words in a typical reading text</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="textStats" data-field="listen_median" data-where="cefr=C1">—</b><span>words in a typical listening script</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="audio_words_avg" data-where="cefr=C1">—</b><span>audioscript words per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="vocab_total_avg" data-where="cefr=C1">—</b><span>vocabulary items per unit</span></div>
+            <div class="ef-stat"><b data-draw="v" data-source="levels" data-field="functional_avg" data-where="cefr=C1">—</b><span>functional phrases per unit</span></div>
+          </div>
+          <ul>
+            <li>Reading volume no longer grows. Listening carries the load: long radio discussions, interviews and documentaries.</li>
+            <li>Grammar is discourse and style: discourse markers, inversion, cleft sentences, participle clauses, ellipsis, distancing.</li>
+            <li>Vocabulary means word-craft: abstract nouns, prefixes, collocations, idioms, words that are often confused.</li>
+            <li>Very few fixed phrases. Teach language for arguing, weighing up and refuting, in a formal register.</li>
+            <li>Writing at 260 words: covering email, article, review, proposal, discursive essay, formal complaint.</li>
+          </ul>
+          <p class="ef-g-limit"><b>What to bring in:</b> long, unscripted native-speaker audio and opinion writing with dense collocations. That is where the book's own growth is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How these figures were made</summary>
+    <ul>
+      <li>Source: per-unit analyses of English File 4th edition Student's Books (Elementary, Pre-intermediate, Intermediate, Upper-intermediate, Advanced), made from OCR text of each unit.</li>
+      <li>Units without an analysis are left out: Elementary units 2, 4 and 5; Pre-intermediate units 1 and 2; Intermediate unit 1. Averages per unit use only the analysed units.</li>
+      <li>Reading and audioscript word counts come from texts printed in the book. Videos and tracks without a printed script have no word count.</li>
+      <li>The Intermediate book lists many short answer-check and pronunciation tracks as separate listenings, so its count of listenings is not comparable with the other books.</li>
+      <li>Grammar areas and exercise groups are this guide's own grouping of the book's labels.</li>
+    </ul>
+  </details>
+</article>
+<script src="assets/data.js"></script>
+<script src="assets/d3.min.js"></script>
+<script src="assets/runtime.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>
