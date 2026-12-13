@@ -1,6 +1,6 @@
 const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const BOOK = {A1: 'Elementary', A2: 'Pre-intermediate', B1: 'Intermediate', B2: 'Upper-intermediate', C1: 'Advanced'};
-const THEMES = ['Core verbs & patterns', 'Questions', 'Nouns, pronouns & quantity', 'Comparison', 'Past forms', 'Present perfect', 'Future forms', 'Modals', 'Gerunds & infinitives', 'Conditionals & wishes', 'Passive', 'Reported speech', 'Relative clauses', 'Linking, adverbs & emphasis'];
+const THEMES = ['Core verbs & patterns', 'Questions', 'Nouns, pronouns & quantity', 'Prepositions', 'Comparison', 'Past forms', 'Present perfect', 'Future forms', 'Modals', 'Gerunds & infinitives', 'Conditionals & wishes', 'Passive', 'Reported speech', 'Relative clauses', 'Linking, adverbs & emphasis'];
 const GROUPS = ['Listening', 'Speaking', 'Reading', 'Writing', 'Controlled practice', 'Memorise & recall', 'Other'];
 const TYPES = ['listen and repeat', 'speaking: role play', 'speaking: personalised questions', 'speaking: discussion'];
 const TYPE_LABEL = {'listen and repeat': 'Listen and repeat', 'speaking: role play': 'Role play', 'speaking: personalised questions': 'Personalised questions', 'speaking: discussion': 'Discussion'};
