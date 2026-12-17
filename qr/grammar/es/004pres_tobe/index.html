@@ -34,6 +34,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0}
 .ib{width:46px;height:46px;border-radius:50%;border:0;background:none;color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}
 .ib svg{width:26px;height:26px;fill:currentColor}
+.ib:disabled{opacity:.3;cursor:default;pointer-events:none}
 .ib.play{width:68px;height:68px;background:var(--ac);color:var(--acx)}
 .ib.play svg{width:32px;height:32px}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
@@ -155,7 +156,17 @@ $('langBtn').onclick=()=>{lang=lang==='en'?'es':'en';store('mp-lang',lang);apply
 $('themeBtn').onclick=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];store('mp-theme',theme);paintTheme()};
 
 /* file detection: a page can't list its folder, so it tries known names */
-function probe(src,tag){return new Promise(res=>{
+/* ask the server first (fast, works on iPhones that delay media loading);
+   fall back to loading the media itself only when fetch isn't possible (opened from disk) */
+async function probe(src,tag){
+  const ok=r=>r.ok&&!/text\/html/i.test(r.headers.get('content-type')||'');
+  try{
+    let r=await fetch(src,{method:'HEAD',cache:'no-cache'});
+    if(r.status===405||r.status===501){r=await fetch(src,{headers:{Range:'bytes=0-0'},cache:'no-cache'});try{r.body&&r.body.cancel()}catch(e){}}
+    return ok(r)?src:null;
+  }catch(e){return probeEl(src,tag)}
+}
+function probeEl(src,tag){return new Promise(res=>{
   const el=document.createElement(tag);let d=0;
   const end=ok=>{if(d)return;d=1;el.removeAttribute('src');try{el.load()}catch(e){}res(ok?src:null)};
   el.preload='metadata';el.muted=true;
@@ -222,6 +233,8 @@ $('next').onclick=()=>ai<audios.length-1&&loadTrack(ai+1,!A.paused);
 const seek=$('seek');
 seek.oninput=()=>{drag=true;seek.style.setProperty('--p',seek.value/10+'%');$('cur').textContent=fmt(seek.value/1000*(A.duration||0))};
 seek.onchange=()=>{if(A.duration)A.currentTime=seek.value/1000*A.duration;drag=false;upd()};
+const endDrag=()=>{if(drag){drag=false;upd()}};
+['pointerup','pointercancel','touchend','blur'].forEach(ev=>seek.addEventListener(ev,()=>setTimeout(endDrag,0)));
 if('mediaSession' in navigator){
   const ms=navigator.mediaSession,h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
   h('play',()=>A.play());h('pause',()=>A.pause());
@@ -261,7 +274,9 @@ function parseLinks(txt){
     if(/^#\s/.test(l)&&!info.title){info.title=l.replace(/^#\s+/,'');return}
     const m=l.match(/https?:\/\/\S+/);
     if(!m){info.desc.push(l.replace(/^#+\s*/,''));return}
-    const url=m[0],label=l.replace(url,'').replace(/^[\s|:\-–—]+|[\s|:\-–—]+$/g,'');
+    let url=m[0];
+    while(/[.,;:!?'"\]>]$/.test(url)||(url.endsWith(')')&&(url.match(/\(/g)||[]).length<(url.match(/\)/g)||[]).length))url=url.slice(0,-1);
+    const label=l.replace(m[0],'').replace(/^\[([^\]]*)\]\($/,'$1').replace(/^[\s|:\-–—]+|[\s|:\-–—.,;]+$/g,'');
     const y=ytInfo(url);
     if(y)info.yt.push({...y,label});else info.links.push({url,label});
   });
