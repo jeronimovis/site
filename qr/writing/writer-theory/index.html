@@ -110,6 +110,7 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
 [hidden]{display:none!important}
 .vbot button{max-width:46%}
 .vbot span{white-space:pre}
+#vn{display:none;min-width:0;font:400 .75rem/1.3 var(--sans);color:var(--muted);text-align:center}
 .stage:focus-visible{outline:0}
 /* image on its own */
 .stage{overflow:auto;overscroll-behavior:contain;position:relative}
@@ -161,12 +162,33 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
   .card.wide{grid-column:1/-1}
   .card h3{font-size:1.02rem}
   .page{padding:.8rem .8rem 0}.page b{font-size:1.08rem}.page span{font-size:.9rem}
-  .vbot span{display:none}
-  .vtop{flex-wrap:wrap;gap:0 1rem;padding-bottom:.3rem}
-  .vtop>div:first-child{flex:0 0 100%;margin-bottom:.35rem}
-  .vtop #close{margin-left:auto}
-  .vtop .mode{order:3;flex:0 0 100%;margin:.2rem 0 .4rem}
-  .vtop .mode button{flex:1;justify-content:center;min-height:40px}
+  /* viewer in a narrow window: title, theme and close / mode, zoom and file. The count sits in the bottom bar */
+  .vbot span,.vtop #vc{display:none}
+  .vbot #vn{display:block}
+  .vtop{flex-wrap:wrap;gap:0 .9rem;padding-block:.2rem .3rem}
+  .vtop::after{content:"";order:2;flex:0 0 100%}
+  .vtop>div:first-child{flex:1 1 0;order:1}
+  .vtop .theme,.vtop #close{order:1}
+  .vtop .mode,.vtop #zoom,.vtop #orig{order:3}
+  .vtop #orig{margin-left:auto}
+  .vtop h2{font-size:1rem;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .vtop button,.vtop a,.vbot button{font-size:.8rem;min-height:40px}
+  .vtop .mode button{padding:0 .55rem;min-height:36px}
+  .vbot{padding-block:0;gap:.8rem}
+}
+@media (max-width:430px){
+  .vtop{column-gap:.5rem}
+  .vtop button,.vtop a,.vbot button{font-size:.75rem}
+  .vtop .mode button{padding:0 .35rem}
+}
+/* with a mouse the same controls can be smaller still */
+@media (max-width:560px) and (hover:hover) and (pointer:fine){
+  .vtop h2{display:block;white-space:nowrap}
+  .vtop button,.vtop a,.vbot button{min-height:30px}
+  .vtop .mode button{min-height:25px}
+  .vtop .theme i{width:28px;height:16px}
+  .vtop .theme i::after{top:2.5px;left:2.5px;width:8px;height:8px}
+  [data-theme="dark"] .vtop .theme i::after{transform:translateX(12px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -200,7 +222,7 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
     <button type="button" id="close">Close</button>
   </div>
   <div class="stage" tabindex="0"></div>
-  <div class="vbot"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+  <div class="vbot"><button type="button" id="prev"></button><p id="vn"></p><button type="button" id="next"></button></div>
 </dialog>
 
 <script>
@@ -347,8 +369,8 @@ function label(b,w,t){b.textContent=w;b.appendChild(el('span',0,': '+t));b.setAt
 function show(r,m){
   cur=r;mode=!r.text?'img':!r.image?'txt':m;track();
   var n=ALL.length,solo=mode==='img',im;
-  $('#vt').textContent=r.title;$('#vt').lang=r.lang||'en';
-  $('#vc').textContent=r.pos+' of '+r.cat.items.length+' in '+r.cat.name;
+  $('#vt').textContent=$('#vt').title=r.title;$('#vt').lang=r.lang||'en';
+  $('#vc').textContent=$('#vn').textContent=r.pos+' of '+r.cat.items.length+' in '+r.cat.name;
   $('.mode').hidden=!(r.image&&r.text);
   $('#m-img').setAttribute('aria-pressed',solo);$('#m-txt').setAttribute('aria-pressed',!solo);
   zoomBtn.hidden=!solo;zoomBtn.textContent='Zoom in';
