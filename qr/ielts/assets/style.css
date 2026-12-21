@@ -337,3 +337,7 @@ html[data-theme="dark"] .qi.ok .opts input:checked + span,html[data-theme="dark"
   .cover-img{left:auto;right:0;width:50%;object-position:center bottom}
   .cover-text{margin:0;padding-left:max(2rem,calc((100vw - 76rem)/2));max-width:50%;padding-right:2.5rem;display:flex;flex-direction:column;justify-content:center}
 }
+
+/* figures keep a light background in the dark theme, so their dark text stays readable */
+html[data-theme="dark"] figure svg{background:#FBF7EE}
+html[data-theme="dark"] .fig:not(.small) svg{padding:.6rem}
