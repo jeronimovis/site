@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writer Tools | Jerónimo Visñovezky</title>
+<meta name="description" content="Cheat sheets and readings on short stories, plot, characters, scenes and tension.">
+<script>
+/* Theme: light by default. Shares the 'jv-theme' choice with the rest of jeronimov.org. */
+(function(){var p='light';try{p=localStorage.getItem('jv-theme')||'light'}catch(e){}
+var d=p==='dark'||(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',d?'dark':'light');})();
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org" data-exclude-hash="true"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Same editorial system as jeronimov.org */
+:root{
+  --bg:#e9dfcb; --surface:#f4eee2; --tint:#dfd3bb; --sheet:#ffffff;
+  --ink:#121212; --ink-2:#36322c; --muted:#5c5549;
+  --rule:#c9bca2; --accent:#a11d1d; --on-accent:#ffffff;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Libre Franklin','Franklin Gothic Medium','Helvetica Neue',Arial,sans-serif;
+  --row:300px;            /* target height of a row of sheets */
+  --bar:58px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#131313; --surface:#1a1a19; --tint:#262422; --sheet:#1c1b1a;
+  --ink:#eceae5; --ink-2:#c9c6bf; --muted:#a19d95;
+  --rule:#383531; --accent:#f08b7d; --on-accent:#131313;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:20;background:var(--ink);color:var(--bg);padding:.5rem .8rem;font:500 .9rem var(--sans)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:0 1.6rem;min-height:var(--bar)}
+.home{font:600 1.2rem/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.cats{display:flex;gap:0 1.35rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{font:500 .875rem/1 var(--sans);text-decoration:none;white-space:nowrap;color:var(--ink-2);padding:calc((var(--bar) - .875rem)/2) 0;box-shadow:inset 0 0 0 var(--accent)}
+.cats a:hover{color:var(--accent)}
+.cats a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.cats a:focus-visible{outline-offset:-3px}
+.theme{flex:none;display:flex;align-items:center;gap:.5rem;font:500 .875rem/1 var(--sans);color:var(--ink-2);min-height:44px}
+.theme i{width:34px;height:20px;border-radius:10px;border:1.5px solid currentColor;position:relative}
+.theme i::after{content:"";position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:currentColor;transition:transform .2s}
+[data-theme="dark"] .theme i::after{transform:translateX(14px)}
+
+/* opening */
+.top{padding-block:clamp(2.2rem,6vw,4.5rem) clamp(1.6rem,4vw,3rem)}
+.top h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.95;letter-spacing:-.035em}
+.top p{margin-top:1.1rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;color:var(--ink-2);max-width:36em}
+
+/* sections: every row of sheets shares one height, widths follow each sheet's own shape */
+section{border-top:4px solid var(--ink);padding-block:1rem clamp(2.6rem,6vw,4.5rem)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
+.head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.1}
+.head span{font:400 .9rem/1.3 var(--sans);color:var(--muted);white-space:nowrap}
+.wall{display:flex;flex-wrap:wrap;gap:2rem 1.25rem}
+.wall::after{content:"";flex:1000 1 0}
+.card{--ar:.7;flex:var(--ar) 1 calc(var(--ar)*var(--row));max-width:100%;text-decoration:none;display:block}
+.sheet{display:block;aspect-ratio:var(--ar);background:var(--sheet);border:1px solid var(--rule);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.sheet img{display:block;width:100%;height:100%;object-fit:contain}
+[data-theme="dark"] .sheet img,[data-theme="dark"] .stage img{filter:invert(.89) hue-rotate(180deg)}
+.card:hover .sheet,.card:focus-visible .sheet{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.card:focus-visible{outline:0}
+.card h3{font-size:1.12rem;line-height:1.22;margin-top:.7rem;letter-spacing:-.005em}
+.card:hover h3{color:var(--accent)}
+.card p{font:400 .84rem/1.42 var(--sans);color:var(--muted);margin-top:.25rem}
+/* texts have no picture, so the tile shows how the text begins */
+.page{padding:1.1rem 1.1rem 0;color:var(--ink);position:relative}
+.page b{display:block;font:500 1.32rem/1.12 var(--serif);letter-spacing:-.015em;padding-bottom:.65rem;border-bottom:1px solid var(--rule)}
+.page span{display:block;font:400 1rem/1.45 var(--serif);color:var(--ink-2);margin-top:.65rem}
+.page::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--sheet) 85%)}
+
+footer{border-top:1px solid var(--rule);padding-block:1.4rem 2.4rem;font:400 .9rem/1.5 var(--sans);color:var(--muted)}
+footer a{color:var(--ink);text-underline-offset:3px}
+
+/* viewer */
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.vtop,.vbot{display:flex;align-items:center;gap:.6rem 1.4rem;padding:.6rem max(16px,2vw);border-bottom:1px solid var(--rule)}
+.vbot{border-bottom:0;border-top:1px solid var(--rule);justify-content:space-between}
+.vtop div{min-width:0;margin-right:auto}
+.vtop h2{font-size:1.25rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtop p{font:400 .82rem/1.35 var(--sans);color:var(--muted)}
+.vtop button,.vtop a,.vbot button{font:500 .9rem/1 var(--sans);min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-underline-offset:4px;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+.vtop button:hover,.vtop a:hover,.vbot button:hover{color:var(--accent);text-decoration-color:currentColor}
+.vbot button{max-width:46%}
+.vbot span{white-space:pre}
+.stage:focus-visible{outline:0}
+.stage{overflow:auto;display:flex;overscroll-behavior:contain}
+.stage img{margin:auto;display:block;background:#fff;cursor:zoom-in;max-width:calc(100% - 24px);max-height:calc(100% - 24px);width:auto;height:auto}
+.stage img.fit-h{height:calc(100% - 24px)}
+.stage img.fit-w{width:calc(100% - 24px)}
+.stage.big{display:block}
+.stage.big img{max-width:none;max-height:none;height:auto;width:var(--zoom);cursor:zoom-out;margin:12px auto}
+.stage iframe{width:100%;border:0;background:#fff}
+.read{width:100%;max-width:41rem;margin:0 auto;padding:clamp(1.5rem,5vw,3.5rem) 20px 5rem;font-size:1.2rem;line-height:1.62}
+.read h2{font-size:clamp(2rem,5vw,2.9rem);line-height:1.06;margin-bottom:1.6rem}
+.read h3{font-size:1.45rem;line-height:1.2;margin:2.2rem 0 .6rem}
+.read p{margin:0 0 1rem}
+.read ul,.read ol{margin:0 0 1.2rem;padding-left:1.4rem}
+.read li{margin-bottom:.3rem}
+.read hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+
+@media (max-width:900px){
+  :root{--row:235px;--bar:96px}
+  .bar .wrap{flex-wrap:wrap;min-height:0}
+  .home{padding-block:.2rem}
+  .theme{margin-left:auto}
+  .cats{order:3;flex:0 0 100%;margin:0 calc(-1*max(16px,3vw));flex-basis:calc(100% + 2*max(16px,3vw));padding-inline:max(16px,3vw)}
+  .cats a{padding:.95rem 0 1rem}
+}
+@media (max-width:560px){
+  .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:1.6rem .9rem}
+  .wall::after{content:none}
+  .card.wide{grid-column:1/-1}
+  .card h3{font-size:1.02rem}
+  .page{padding:.8rem .8rem 0}.page b{font-size:1.08rem}.page span{font-size:.9rem}
+  .vbot span{display:none}
+  .vtop{flex-wrap:wrap;gap:0 1.2rem;padding-bottom:0}
+  .vtop div{flex:0 0 100%}
+  .vtop #close{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the resources</a>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="https://jeronimov.org/">Jerónimo Visñovezky</a>
+  <nav class="cats" aria-label="Categories"></nav>
+  <button class="theme" type="button" role="switch" aria-checked="false">Dark <i></i></button>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="top">
+    <h1>Writer Tools</h1>
+    <p>Cheat sheets and readings for planning a story, building its characters and fixing its scenes. Pick one to open it large.</p>
+  </div>
+  <noscript><p>This page needs JavaScript to show the resources.</p></noscript>
+</main>
+
+<footer><div class="wrap"><a href="https://jeronimov.org/">jeronimov.org</a></div></footer>
+
+<dialog aria-labelledby="vt">
+  <div class="vtop">
+    <div><h2 id="vt"></h2><p id="vc"></p></div>
+    <button type="button" id="zoom">Zoom in</button>
+    <a id="orig" target="_blank" rel="noopener">Original file</a>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="stage" tabindex="0"></div>
+  <div class="vbot"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+</dialog>
+
+<script>
+/* ------------------------------------------------------------------
+   TO ADD A RESOURCE: put the file next to this page and add one line
+   to its category.
+     file   exact file name (images or .txt)
+     title  what people read under the thumbnail
+     note   one short line
+     size   [width, height] of the image (optional, avoids a small jump)
+   For a .txt add  start:'first words of the text'  and, if it is in
+   Spanish,  lang:'es'.
+   To add a category, copy a whole { id, name, items } block. The top
+   bar and the counts update by themselves.
+------------------------------------------------------------------- */
+var CATEGORIES=[
+{id:'ideas',name:'Ideas & Short Stories',items:[
+  {file:'Think a short story.png',title:'How to Think a Short Story',note:'The seven-step method, the story circle and nine essentials.',size:[480,683]},
+  {file:'7 short story tips.jpeg',title:'7 Short Story Tips',note:'From a solid concept to a past that shows in the present.',size:[480,480]},
+  {file:'How to Structure a Short Story.txt',title:'How to Structure a Short Story',note:'Abbie Emmons, video transcript. The seven beats explained.',start:'Have you ever been told to write a short story, and somehow ended up outlining a trilogy instead?'},
+  {file:'6 storytelling hacks.jpe',title:'6 Storytelling Hacks',note:'Finding ideas in what the brain already pays attention to.',size:[480,684]},
+  {file:'viable story.jpe',title:'The Seven Elements of a Viable Story Idea',note:'The PROBLEM acronym on one sheet.',size:[854,466]},
+  {file:'The Seven Elements of a Viable Story Idea.txt',title:'The Seven Elements of a Viable Story Idea: the article',note:'Erik Bork on testing an idea before you write it.',start:'As a professional writer, my agents and managers have tried to talk me out of most of my ideas.'},
+  {file:'el_arte_del_cuento.txt',title:'El arte del cuento',note:'Flannery O’Connor. In Spanish, translated by Leopoldo Brizuela.',lang:'es',start:'Siempre he oído decir que el cuento es uno de los géneros literarios más difíciles.'}
+]},
+{id:'plot',name:'Plot & Structure',items:[
+  {file:'7 beat structure.jpe',title:'7-Beat Short Story Structure',note:'A short story as one decision under pressure.',size:[854,466]},
+  {file:'plot structures 3.jpe',title:'The Complete Plot Structures Reference',note:'Eight classic shapes, from the plot pyramid to Save the Cat.',size:[480,684]},
+  {file:'plot structures 1.jpe',title:'Plot Structure Reference, Part 1',note:'Booker, Vonnegut, three acts, five acts and more.',size:[480,684]},
+  {file:'plot structures 2.jpe',title:'Plot Structure Reference, Part 2',note:'Mirrors, ensembles, kishōtenketsu, parallel timelines.',size:[480,684]},
+  {file:'Promises, Progress, and Payoffs.jpe',title:'Promises, Progress and Payoffs',note:'Brandon Sanderson’s philosophy on plot.',size:[480,684]},
+  {file:'build story backwards.jpe',title:'Build the Story Backwards',note:'Start at the ending and trace each cause back to the opening.',size:[854,466]},
+  {file:'Peter Rusell BMOC.jpe',title:'Peter Russell’s Writer’s Toolkit',note:'The wounded hero and the beginning, middle, obstacle, climax frame.',size:[480,684]},
+  {file:'the MICE quotient.jpe',title:'The MICE Quotient',note:'Milieu, inquiry, character, event: where each story begins and ends.',size:[854,466]},
+  {file:'The Mice quotient.txt',title:'The MICE Quotient: notes',note:'What to do with each type, and how to nest them.',start:'MILIEU story. Begins when the character enters a place. Ends when characters exit a space.'}
+]},
+{id:'characters',name:'Characters',items:[
+  {file:'building characters backwards.jpe',title:'Building Characters from the Inside Out',note:'Core beliefs first, surface details last.',size:[854,466]},
+  {file:'Character building Sanderson.jpe',title:'Comprehensive Character Building',note:'Sanderson’s three scales: proactive, relatable, capable.',size:[480,684]},
+  {file:'memorable character building a4.jpe',title:'Build Memorable Characters',note:'Contradictions, possessions, strange habits, foils.',size:[480,684]},
+  {file:'character manerisms.jpe',title:'Mannerisms',note:'Eight ways to make a gesture mean something.',size:[854,466]},
+  {file:'character motivation.jpe',title:'Character Drive and Narrative Progression',note:'How an inner need turns into a chase after a goal.',size:[854,466]},
+  {file:'character motivation paths.jpe',title:'Motivation Paths',note:'Straight, curving, changing, different and impossible.',size:[854,459]},
+  {file:'character goals questions.jpe',title:'Critiquing a Character’s Goal',note:'Three questions to test whether it works.',size:[480,654]},
+  {file:'character goals as story catalysts.jpe',title:'The Story Catalyst',note:'Six things a strong goal has to do.',size:[480,654]},
+  {file:'character needs 2.jpe',title:'Maslow’s Hierarchy of Needs',note:'What people want, from food to self-actualization.',size:[854,466]},
+  {file:'character needs 1.jpe',title:'Maslow’s Needs as Motivation Themes',note:'Four of those needs, plotted by weight in a story.',size:[854,466]},
+  {file:'character cheat sheet 1.jpeg',title:'Character Creation Template',note:'Two pages to fill in: the sacred flaw, from wound to growth.',size:[684,480]},
+  {file:'character cheat sheet 2.jpeg',title:'Goal Direction Worksheet',note:'A page to fill in: a goal, its steps and its obstacles.',size:[477,854]}
+]},
+{id:'scenes',name:'Scenes',items:[
+  {file:'Scene tips 00.jpeg',title:'What Is a Scene?',note:'The definition, and the screenwriter’s formula.',size:[896,1200]},
+  {file:'HOW TO WRITE A SCENE.jpeg',title:'How to Write a Scene',note:'Scene or summary, building blocks and a checklist.',size:[480,643]},
+  {file:'Fix a scene.jpeg',title:'How to Fix a Bad Scene',note:'A yes-or-no flowchart: keep it, change it or delete it.',size:[640,480]},
+  {file:'scene cheat sheet.jpeg',title:'Narrative Causality',note:'“Therefore” and “but” instead of “and then”.',size:[480,480]},
+  {file:"show don't tell.jpeg",title:'How to Show, Not Tell',note:'When to do each, with six guiding principles.',size:[480,644]},
+  {file:'Scene tips.jpeg',title:'The Screenwriter’s Scene',note:'Scene structure through examples from famous films.',size:[480,643]},
+  {file:'Scene tips 2 process.jpeg',title:'The Anatomy of Scene Crafting',note:'Four steps, with the questions to ask at each one.',size:[480,643]},
+  {file:'Scene attack 01.jpeg',title:'How to Attack a Screenplay Scene',note:'In late, out early, and show it before you say it.',size:[480,643]},
+  {file:'Scene attack 02.jpeg',title:'Scene-Crafting Workflow',note:'From concept to final draft, step by step.',size:[480,643]}
+]},
+{id:'tension',name:'Tension & Conflict',items:[
+  {file:'Tension.jpeg',title:'Tension, Stakes & Ambiguity',note:'What tension is made of, and its three types.',size:[480,643]},
+  {file:'Emotional stakes.jpeg',title:'Emotional Stakes in Writing',note:'Reason, risk and sacrifice, without melodrama.',size:[480,643]},
+  {file:'write better conflict.jpeg',title:'Writing Better Conflict',note:'Obstacles, corners, rising stakes and coincidences.',size:[480,643]},
+  {file:'keep readers reading.jpe',title:'How to Keep Your Readers Reading',note:'Raise questions, delay the answers, make them care.',size:[480,643]}
+]}
+];
+
+(function(){
+var $=function(s){return document.querySelector(s)},root=document.documentElement;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function slug(f){return f.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(/\.txt$/i.test(f)?'-text':'-sheet')}
+var url=function(f){return f.split('/').map(encodeURIComponent).join('/')};
+
+/* build the page */
+var ALL=[],main=$('#main'),cats=$('.cats');
+CATEGORIES.forEach(function(c){
+  var link=el('a',0,c.name);link.href='#'+c.id;cats.appendChild(link);
+  var s=el('section');s.id=c.id;s.setAttribute('aria-labelledby',c.id+'-h');
+  var h=el('div','head'),h2=el('h2',0,c.name);h2.id=c.id+'-h';
+  h.appendChild(h2);h.appendChild(el('span',0,c.items.length+(c.items.length===1?' resource':' resources')));s.appendChild(h);
+  var wall=el('div','wall');s.appendChild(wall);
+  c.items.forEach(function(r,i){
+    r.cat=c;r.pos=i+1;r.slug=slug(r.file);r.text=/\.txt$/i.test(r.file);r.index=ALL.length;ALL.push(r);
+    var a=el('a','card');a.href=url(r.file);r.card=a;
+    if(r.text){
+      a.style.setProperty('--ar',.703);
+      var p=el('span','sheet page');p.setAttribute('aria-hidden','true');if(r.lang)p.lang=r.lang;
+      p.appendChild(el('b',0,r.title.replace(/: (the article|notes)$/,'')));p.appendChild(el('span',0,r.start||''));a.appendChild(p);
+    }else{
+      var shape=function(x){a.style.setProperty('--ar',x.toFixed(3));a.classList.toggle('wide',x>.95)};
+      if(r.size)shape(r.size[0]/r.size[1]);
+      var sh=el('span','sheet'),im=el('img');im.alt='';im.loading='lazy';im.decoding='async';
+      if(!r.size)im.onload=function(){shape(im.naturalWidth/im.naturalHeight)};
+      im.src=url(r.file);sh.appendChild(im);a.appendChild(sh);
+    }
+    var t=el('h3',0,r.title);if(r.lang)t.lang=r.lang;a.appendChild(t);a.appendChild(el('p',0,r.note));
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dlg.showModal)return;   /* let the browser open a new tab */
+      e.preventDefault();open(r,true);
+    });
+    wall.appendChild(a);
+  });
+  main.appendChild(s);
+});
+
+/* viewer */
+var dlg=$('dialog'),stage=$('.stage'),zoomBtn=$('#zoom'),cur=null,pushed=false;
+function track(r){try{if(window.umami)umami.track('writer_'+r.slug.replace(/-sheet$/,'').replace(/-/g,'_'))}catch(e){}}
+function open(r,push){
+  if(push){history.pushState({v:1},'','#'+r.slug);pushed=true}
+  show(r);if(!dlg.open)dlg.showModal();document.body.classList.add('locked');stage.focus({preventScroll:true});if(!r.text)fit();
+}
+function show(r){
+  cur=r;track(r);
+  $('#vt').textContent=r.title;$('#vt').lang=r.lang||'en';
+  $('#vc').textContent=r.pos+' of '+r.cat.items.length+' in '+r.cat.name;
+  $('#orig').href=url(r.file);
+  var n=ALL.length;
+  label($('#prev'),'Previous',ALL[(r.index+n-1)%n].title);
+  label($('#next'),'Next',ALL[(r.index+1)%n].title);
+  stage.textContent='';stage.classList.remove('big');zoomBtn.hidden=r.text;zoomBtn.style.display=r.text?'none':'';zoomBtn.textContent='Zoom in';stage.scrollTop=0;
+  if(r.text)return text(r);
+  var im=el('img');im.alt=r.title+'. '+r.note;im.onload=fit;im.src=url(r.file);im.onclick=zoom;stage.appendChild(im);
+}
+function label(b,w,t){b.textContent=w;b.appendChild(el('span',0,': '+t));b.setAttribute('aria-label',w+': '+t)}
+function step(d){var n=ALL.length,r=ALL[(cur.index+d+n)%n];history.replaceState(history.state,'','#'+r.slug);show(r)}
+function fit(){
+  var im=stage.querySelector('img');if(!im||!im.naturalWidth)return;
+  var tall=im.naturalWidth/im.naturalHeight<(stage.clientWidth-24)/(stage.clientHeight-24);
+  im.className=tall?'fit-h':'fit-w';
+}
+function zoom(e){
+  var im=stage.querySelector('img');if(!im)return;
+  var big=!stage.classList.contains('big'),b=im.getBoundingClientRect(),fx=.5,fy=0;
+  if(big){
+    if(e&&e.type==='click'&&e.currentTarget===im){fx=(e.clientX-b.left)/b.width;fy=(e.clientY-b.top)/b.height}
+    im.style.setProperty('--zoom',Math.round(Math.max(b.width*1.9,Math.min(stage.clientWidth-24,980)))+'px');
+  }
+  stage.classList.toggle('big',big);zoomBtn.textContent=big?'Zoom out':'Zoom in';
+  if(big){stage.scrollLeft=im.offsetWidth*fx-stage.clientWidth/2;stage.scrollTop=im.offsetHeight*fy-stage.clientHeight/2}
+}
+function shut(){
+  if(!dlg.open)return;dlg.close();document.body.classList.remove('locked');stage.textContent='';
+  if(cur){cur.card.focus({preventScroll:true});cur.card.scrollIntoView({block:'nearest'})}
+}
+function close(){if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);shut()}}
+$('#close').onclick=close;$('#prev').onclick=function(){step(-1)};$('#next').onclick=function(){step(1)};zoomBtn.onclick=zoom;
+dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
+dlg.addEventListener('keydown',function(e){
+  if(stage.classList.contains('big')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+});
+addEventListener('resize',fit);
+function fromHash(){
+  var h=location.hash.slice(1),r=ALL.filter(function(x){return x.slug===h})[0];
+  if(r)open(r,false);else{pushed=false;shut()}
+}
+addEventListener('popstate',fromHash);
+
+/* .txt files: typeset them when online; opened straight from a folder, browsers only allow the plain file */
+function text(r){
+  function plain(){if(cur!==r)return;stage.textContent='';var f=el('iframe');f.title=r.title;f.src=url(r.file);stage.appendChild(f)}
+  if(location.protocol==='file:'||!window.fetch)return plain();
+  fetch(url(r.file)).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(t){
+    if(cur!==r)return;stage.textContent='';stage.appendChild(typeset(t,r))
+  }).catch(plain);
+}
+function typeset(t,r){
+  var box=el('article','read');if(r.lang)box.lang=r.lang;
+  var lines=t.replace(/^\uFEFF/,'').replace(/\$\\rightarrow\$/g,'→').split(/\r?\n/).map(function(l){return l.trim()})
+    .filter(function(l){return l&&!/^\d{3}$/.test(l)&&!/\S\s{4,}\d+$/.test(l)});   /* blank lines, page numbers, contents list */
+  box.appendChild(el('h2',0,lines.shift()));
+  var list=null,last=null,open='';
+  lines.forEach(function(l){
+    var m;
+    if(/^_{4,}$/.test(l)){box.appendChild(el('hr'));list=last=null;open='';return}
+    if(m=l.match(/^(\*|\d+\.)\s+(.*)/)){
+      var tag=m[1]==='*'?'ul':'ol';
+      if(!list||list.localName!==tag){list=el(tag);box.appendChild(list)}
+      list.appendChild(el('li',0,m[2]));last=null;open='';return;
+    }
+    list=null;
+    if(l.length<=60&&l.length>3&&/^[A-ZÁÉÍÓÚÑ0-9]/.test(l)&&!/[.,:;?!…”"]$/.test(l)&&(/^\d+\)/.test(l)||!/:$/.test(open))&&!(last&&/[^.:?!”")—]$/.test(open))){
+      box.appendChild(el('h3',0,l));last=null;open='';return;
+    }
+    if(last&&open.length>60&&/[^.:?!”")]$/.test(open)){last.textContent+=' '+l}   /* sentence cut by a page or line break */
+    else{last=el('p',0,l);box.appendChild(last)}
+    open=l;
+  });
+  return box;
+}
+
+/* theme switch */
+var sw=$('.theme');
+function sync(){sw.setAttribute('aria-checked',root.getAttribute('data-theme')==='dark')}
+sw.onclick=function(){var d=root.getAttribute('data-theme')!=='dark'?'dark':'light';root.setAttribute('data-theme',d);try{localStorage.setItem('jv-theme',d)}catch(e){}sync()};
+sync();
+
+/* mark the category being read */
+var links=[].slice.call(cats.children),secs=links.map(function(a){return $(a.getAttribute('href'))}),on=null,wait=false;
+function spy(){
+  wait=false;var y=$('.bar').offsetHeight+80,k=-1;
+  secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)k=i});
+  if(innerHeight+scrollY>=root.scrollHeight-4)k=secs.length-1;
+  if(k===on)return;on=k;
+  links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  if(k>=0)cats.scrollLeft=links[k].offsetLeft-cats.offsetLeft-16;
+}
+addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(spy)}},{passive:true});
+spy();
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else fromHash()}
+})();
+</script>
+</body>
+</html>
