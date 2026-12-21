@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Writer Tools | Jerónimo Visñovezky</title>
-<meta name="description" content="Cheat sheets and readings on short stories, plot, characters, scenes and tension.">
+<title>Writer Theory | Jerónimo Visñovezky</title>
+<meta name="description" content="Cheat sheets and readings on short stories, plot, characters, scenes, tension and the writing life.">
 <script>
 /* Theme: light by default. Shares the 'jv-theme' choice with the rest of jeronimov.org. */
 (function(){var p='light';try{p=localStorage.getItem('jv-theme')||'light'}catch(e){}
@@ -73,15 +73,17 @@ section{border-top:4px solid var(--ink);padding-block:1rem clamp(2.6rem,6vw,4.5r
 .head span{font:400 .9rem/1.3 var(--sans);color:var(--muted);white-space:nowrap}
 .wall{display:flex;flex-wrap:wrap;gap:2rem 1.25rem}
 .wall::after{content:"";flex:1000 1 0}
-.card{--ar:.7;flex:var(--ar) 1 calc(var(--ar)*var(--row));max-width:100%;text-decoration:none;display:block}
+.card{--ar:.7;flex:var(--ar) 1 calc(var(--ar)*var(--row));max-width:100%}
+.card a{text-decoration:none}
 .sheet{display:block;aspect-ratio:var(--ar);background:var(--sheet);border:1px solid var(--rule);overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .sheet img{display:block;width:100%;height:100%;object-fit:contain}
-[data-theme="dark"] .sheet img,[data-theme="dark"] .stage img{filter:invert(.89) hue-rotate(180deg)}
-.card:hover .sheet,.card:focus-visible .sheet{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.card:focus-visible{outline:0}
+[data-theme="dark"] .sheet img,[data-theme="dark"] .stage img.ink{filter:invert(.89) hue-rotate(180deg)}
+.sheet:hover,.sheet:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);outline:0}
 .card h3{font-size:1.12rem;line-height:1.22;margin-top:.7rem;letter-spacing:-.005em}
-.card:hover h3{color:var(--accent)}
 .card p{font:400 .84rem/1.42 var(--sans);color:var(--muted);margin-top:.25rem}
+.ways{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.2rem}
+.ways a{font:500 .84rem/1 var(--sans);padding:.5rem 0;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.ways a:hover{color:var(--accent)}
 /* texts have no picture, so the tile shows how the text begins */
 .page{padding:1.1rem 1.1rem 0;color:var(--ink);position:relative}
 .page b{display:block;font:500 1.32rem/1.12 var(--serif);letter-spacing:-.015em;padding-bottom:.65rem;border-bottom:1px solid var(--rule)}
@@ -101,25 +103,51 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
 .vtop p{font:400 .82rem/1.35 var(--sans);color:var(--muted)}
 .vtop button,.vtop a,.vbot button{font:500 .9rem/1 var(--sans);min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-underline-offset:4px;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px}
 .vtop button:hover,.vtop a:hover,.vbot button:hover{color:var(--accent);text-decoration-color:currentColor}
+.vtop .mode{display:flex;margin-right:0;border:1px solid var(--ink)}
+.vtop .mode button{text-decoration:none;padding:0 .8rem;min-height:36px}
+.vtop .mode button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.vtop .theme{text-decoration:none}
+[hidden]{display:none!important}
 .vbot button{max-width:46%}
 .vbot span{white-space:pre}
 .stage:focus-visible{outline:0}
-.stage{overflow:auto;display:flex;overscroll-behavior:contain}
-.stage img{margin:auto;display:block;background:#fff;cursor:zoom-in;max-width:calc(100% - 24px);max-height:calc(100% - 24px);width:auto;height:auto}
-.stage img.fit-h{height:calc(100% - 24px)}
-.stage img.fit-w{width:calc(100% - 24px)}
-.stage.big{display:block}
-.stage.big img{max-width:none;max-height:none;height:auto;width:var(--zoom);cursor:zoom-out;margin:12px auto}
-.stage iframe{width:100%;border:0;background:#fff}
+/* image on its own */
+.stage{overflow:auto;overscroll-behavior:contain;position:relative}
+.stage.solo{display:flex}
+.solo img{margin:auto;display:block;background:#fff;cursor:zoom-in;max-width:calc(100% - 24px);max-height:calc(100% - 24px);width:auto;height:auto}
+.solo img.fit-h{height:calc(100% - 24px)}
+.solo img.fit-w{width:calc(100% - 24px)}
+.solo.big{display:block}
+.solo.big img{max-width:none;max-height:none;height:auto;width:var(--zoom);cursor:zoom-out;margin:12px auto}
+/* image at the top, text below */
+.lead{display:block;margin:24px auto 0;padding:0;width:min(var(--w),100% - 24px,1000px);cursor:zoom-in}
+.lead img{display:block;width:100%;height:auto;background:#fff}
+.wait{font:400 1rem/1.5 var(--sans);color:var(--muted);padding:3rem 20px;text-align:center}
 .read{width:100%;max-width:41rem;margin:0 auto;padding:clamp(1.5rem,5vw,3.5rem) 20px 5rem;font-size:1.2rem;line-height:1.62}
 .read h2{font-size:clamp(2rem,5vw,2.9rem);line-height:1.06;margin-bottom:1.6rem}
-.read h3{font-size:1.45rem;line-height:1.2;margin:2.2rem 0 .6rem}
+.read h3{font-size:1.7rem;line-height:1.18;margin:2.6rem 0 .7rem}
+.read h4{font:600 1.28rem/1.25 var(--serif);margin:1.9rem 0 .5rem}
+.read h5,.read h6{font:600 1.08rem/1.35 var(--serif);margin:1.5rem 0 .4rem}
 .read p{margin:0 0 1rem}
-.read ul,.read ol{margin:0 0 1.2rem;padding-left:1.4rem}
-.read li{margin-bottom:.3rem}
+.read ul,.read ol{margin:0 0 1.2rem;padding-left:1.5rem}
+.read li{margin-bottom:.35rem}
+.read li>ul,.read li>ol{margin:.35rem 0 .5rem}
+.read li>p{margin-bottom:.5rem}
 .read hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.read a{text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.read a.ts{font:400 .72em/1 var(--sans);color:var(--muted);text-decoration:none}
+.read a.ts:hover{color:var(--accent);text-decoration:underline}
+.read img{display:block;max-width:100%;height:auto;margin:1.6rem auto;background:#fff}
+.read img.ink{width:100%}
+.read sup{font:400 .62em/0 var(--sans);color:var(--muted)}
+.read code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--tint);padding:.1em .35em}
+.read .tw{overflow-x:auto;margin:0 0 1.4rem}
+.read table{border-collapse:collapse;width:100%;font:400 .9rem/1.45 var(--sans)}
+.read th,.read td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--rule);min-width:8.5rem}
+.read th{font-weight:600;border-bottom:2px solid var(--ink)}
 
-@media (max-width:900px){
+
+@media (max-width:1100px){
   :root{--row:235px;--bar:96px}
   .bar .wrap{flex-wrap:wrap;min-height:0}
   .home{padding-block:.2rem}
@@ -134,9 +162,11 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
   .card h3{font-size:1.02rem}
   .page{padding:.8rem .8rem 0}.page b{font-size:1.08rem}.page span{font-size:.9rem}
   .vbot span{display:none}
-  .vtop{flex-wrap:wrap;gap:0 1.2rem;padding-bottom:0}
-  .vtop div{flex:0 0 100%}
+  .vtop{flex-wrap:wrap;gap:0 1rem;padding-bottom:.3rem}
+  .vtop>div:first-child{flex:0 0 100%;margin-bottom:.35rem}
   .vtop #close{margin-left:auto}
+  .vtop .mode{order:3;flex:0 0 100%;margin:.2rem 0 .4rem}
+  .vtop .mode button{flex:1;justify-content:center;min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -152,8 +182,8 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
 
 <main id="main" class="wrap">
   <div class="top">
-    <h1>Writer Tools</h1>
-    <p>Cheat sheets and readings for planning a story, building its characters and fixing its scenes. Pick one to open it large.</p>
+    <h1>Writer Theory</h1>
+    <p>Cheat sheets and readings for planning a story, building its characters and fixing its scenes. Open a sheet by itself, or together with the text that goes with it.</p>
   </div>
   <noscript><p>This page needs JavaScript to show the resources.</p></noscript>
 </main>
@@ -163,8 +193,10 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
 <dialog aria-labelledby="vt">
   <div class="vtop">
     <div><h2 id="vt"></h2><p id="vc"></p></div>
+    <div class="mode" role="group" aria-label="What to show"><button type="button" id="m-img">Image only</button><button type="button" id="m-txt">Image and text</button></div>
     <button type="button" id="zoom">Zoom in</button>
-    <a id="orig" target="_blank" rel="noopener">Original file</a>
+    <a id="orig" target="_blank" rel="noopener"></a>
+    <button class="theme" type="button" role="switch" aria-checked="false">Dark <i></i></button>
     <button type="button" id="close">Close</button>
   </div>
   <div class="stage" tabindex="0"></div>
@@ -173,79 +205,102 @@ dialog[open]{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,
 
 <script>
 /* ------------------------------------------------------------------
-   TO ADD A RESOURCE: put the file next to this page and add one line
-   to its category.
-     file   exact file name (images or .txt)
+   TO ADD A RESOURCE: add one line to its category.
      title  what people read under the thumbnail
      note   one short line
+     image  file name inside  images/   (leave out if there is only text)
      size   [width, height] of the image (optional, avoids a small jump)
-   For a .txt add  start:'first words of the text'  and, if it is in
-   Spanish,  lang:'es'.
+     text   file name inside  texts/    (leave out if there is only an image)
+   With both image and text, people can open the image alone or both.
+   For a text without image add  start:"first words of the text"  and,
+   if it is in Spanish,  lang:"es".
    To add a category, copy a whole { id, name, items } block. The top
    bar and the counts update by themselves.
 ------------------------------------------------------------------- */
 var CATEGORIES=[
-{id:'ideas',name:'Ideas & Short Stories',items:[
-  {file:'Think a short story.png',title:'How to Think a Short Story',note:'The seven-step method, the story circle and nine essentials.',size:[480,683]},
-  {file:'7 short story tips.jpeg',title:'7 Short Story Tips',note:'From a solid concept to a past that shows in the present.',size:[480,480]},
-  {file:'How to Structure a Short Story.txt',title:'How to Structure a Short Story',note:'Abbie Emmons, video transcript. The seven beats explained.',start:'Have you ever been told to write a short story, and somehow ended up outlining a trilogy instead?'},
-  {file:'6 storytelling hacks.jpe',title:'6 Storytelling Hacks',note:'Finding ideas in what the brain already pays attention to.',size:[480,684]},
-  {file:'viable story.jpe',title:'The Seven Elements of a Viable Story Idea',note:'The PROBLEM acronym on one sheet.',size:[854,466]},
-  {file:'The Seven Elements of a Viable Story Idea.txt',title:'The Seven Elements of a Viable Story Idea: the article',note:'Erik Bork on testing an idea before you write it.',start:'As a professional writer, my agents and managers have tried to talk me out of most of my ideas.'},
-  {file:'el_arte_del_cuento.txt',title:'El arte del cuento',note:'Flannery O’Connor. In Spanish, translated by Leopoldo Brizuela.',lang:'es',start:'Siempre he oído decir que el cuento es uno de los géneros literarios más difíciles.'}
+{id:"ideas",name:"Ideas & Short Stories",items:[
+  {title:"How to Think a Short Story",note:"The seven-step method, the story circle and nine essentials.",image:"how-to-think-a-short-story.png",size:[768,1093]},
+  {title:"7 Short Story Tips",note:"From a solid concept to a past that shows in the present.",image:"short-story-tips.png",size:[1015,1015],text:"short-story-tips.md"},
+  {title:"6 Storytelling Hacks",note:"Will Storr on what the brain already pays attention to.",image:"storytelling-hacks.jpg",size:[768,1095],text:"storytelling-hacks.md"},
+  {title:"The Seven Elements of a Viable Story Idea",note:"Erik Bork’s PROBLEM acronym for testing an idea before you write it.",image:"viable-story-idea.jpg",size:[1366,745],text:"viable-story-idea.md"},
+  {title:"How to Write a Short Story with an Outline",note:"Benji Russell. What a short story is made of, with templates.",text:"short-story-with-an-outline.md",start:"Because short stories take less time to write, they’re ideal for targeting and honing specific skills."},
+  {title:"Doctor, mis cuentos son una porquería",note:"Una nota sobre las dos lógicas del cuento. In Spanish.",text:"cuentos-porqueria.md",start:"Una anécdota es una secuencia de acciones con un final sorprendente.",lang:"es"},
+  {title:"Doctor, mis cuentos son inverosímiles",note:"Verosimilitud, causalidad y necesidad, con citas. In Spanish.",text:"cuentos-inverosimiles.md",start:"La verosimilitud en la secuencia de acciones no depende de la verdad histórica o veracidad de los hechos.",lang:"es"},
+  {title:"Ejemplo de lógica secreta",note:"Cuentos conocidos y sus dos lógicas. In Spanish.",text:"logica-secreta.md",start:"“The Monkey’s Paw” (La pata de mono), W.W. Jacobs.",lang:"es"},
+  {title:"Idear lógicas",note:"Tres vías para idear un cuento: escena, tema o imagen. In Spanish.",text:"idear-logicas.md",start:"El secreto del sistema no está en el punto de partida, sino en cómo construyes el puente.",lang:"es"}
 ]},
-{id:'plot',name:'Plot & Structure',items:[
-  {file:'7 beat structure.jpe',title:'7-Beat Short Story Structure',note:'A short story as one decision under pressure.',size:[854,466]},
-  {file:'plot structures 3.jpe',title:'The Complete Plot Structures Reference',note:'Eight classic shapes, from the plot pyramid to Save the Cat.',size:[480,684]},
-  {file:'plot structures 1.jpe',title:'Plot Structure Reference, Part 1',note:'Booker, Vonnegut, three acts, five acts and more.',size:[480,684]},
-  {file:'plot structures 2.jpe',title:'Plot Structure Reference, Part 2',note:'Mirrors, ensembles, kishōtenketsu, parallel timelines.',size:[480,684]},
-  {file:'Promises, Progress, and Payoffs.jpe',title:'Promises, Progress and Payoffs',note:'Brandon Sanderson’s philosophy on plot.',size:[480,684]},
-  {file:'build story backwards.jpe',title:'Build the Story Backwards',note:'Start at the ending and trace each cause back to the opening.',size:[854,466]},
-  {file:'Peter Rusell BMOC.jpe',title:'Peter Russell’s Writer’s Toolkit',note:'The wounded hero and the beginning, middle, obstacle, climax frame.',size:[480,684]},
-  {file:'the MICE quotient.jpe',title:'The MICE Quotient',note:'Milieu, inquiry, character, event: where each story begins and ends.',size:[854,466]},
-  {file:'The Mice quotient.txt',title:'The MICE Quotient: notes',note:'What to do with each type, and how to nest them.',start:'MILIEU story. Begins when the character enters a place. Ends when characters exit a space.'}
+{id:"plot",name:"Plot & Structure",items:[
+  {title:"7-Beat Short Story Structure",note:"A short story as one decision under pressure. Text: Abbie Emmons.",image:"seven-beat-structure.jpg",size:[1366,745],text:"seven-beat-structure.md"},
+  {title:"The Complete Plot Structures Reference",note:"Eight classic shapes, with the Bookfox article on nine structures.",image:"plot-structures-complete.jpg",size:[768,1095],text:"nine-story-structures.md"},
+  {title:"Plot Structure Reference, Part 1",note:"Booker, Vonnegut, three acts, five acts and more.",image:"plot-structures-part-1.jpg",size:[768,1095]},
+  {title:"Plot Structure Reference, Part 2",note:"Mirrors, ensembles, kishōtenketsu, parallel timelines.",image:"plot-structures-part-2.jpg",size:[768,1095]},
+  {title:"Promises, Progress and Payoffs",note:"Brandon Sanderson’s philosophy on plot.",image:"promises-progress-payoffs.jpg",size:[768,1095],text:"promises-progress-payoffs.md"},
+  {title:"Build the Story Backwards",note:"Start at the ending and trace each cause back to the opening.",image:"build-a-story-backwards.jpg",size:[1366,745]},
+  {title:"Sanderson on Plot, 1: Promises, Progress and Payoffs",note:"From his 2025 lecture #4.",image:"sanderson-plot-1-promises.png",size:[718,1024],text:"sanderson-plot-lecture.md"},
+  {title:"Sanderson on Plot, 2: Unoriginal Plots and Twists",note:"From his 2025 lecture #4.",image:"sanderson-plot-2-twists.png",size:[718,1024],text:"sanderson-plot-lecture.md"},
+  {title:"Sanderson on Plot, 3: Exposition",note:"From his 2025 lecture #4.",image:"sanderson-plot-3-exposition.png",size:[718,1024],text:"sanderson-plot-lecture.md"},
+  {title:"Sanderson on Plot, 4: The Outlining Method",note:"From his 2025 lecture #4.",image:"sanderson-plot-4-outlining.png",size:[718,1024],text:"sanderson-plot-lecture.md"},
+  {title:"Sanderson on Plot, 5: Foreshadowing and Memory Loss",note:"From his 2025 lecture #4.",image:"sanderson-plot-5-foreshadowing.png",size:[718,1024],text:"sanderson-plot-lecture.md"},
+  {title:"Peter Russell’s Writer’s Toolkit",note:"The wounded hero and the beginning, middle, obstacle, climax frame.",image:"peter-russell-toolkit.jpg",size:[768,1095],text:"peter-russell-toolkit.md"},
+  {title:"The MICE Quotient",note:"Milieu, inquiry, character, event: where each story begins and ends.",image:"mice-quotient.jpg",size:[1366,746],text:"mice-quotient.md"},
+  {title:"Discovery Writing Guide",note:"Writing a book without outlining it. From ShaelinWrites.",image:"discovery-writing-guide.png",size:[718,1024],text:"discovery-writing-guide.md"},
+  {title:"Build a Novel Quarter by Quarter",note:"Four zones: set-up, response, attack, resolution.",text:"novel-quarter-by-quarter.md",start:"Writing a novel is like hiking up a mountain with a backpack loaded with rocks."}
 ]},
-{id:'characters',name:'Characters',items:[
-  {file:'building characters backwards.jpe',title:'Building Characters from the Inside Out',note:'Core beliefs first, surface details last.',size:[854,466]},
-  {file:'Character building Sanderson.jpe',title:'Comprehensive Character Building',note:'Sanderson’s three scales: proactive, relatable, capable.',size:[480,684]},
-  {file:'memorable character building a4.jpe',title:'Build Memorable Characters',note:'Contradictions, possessions, strange habits, foils.',size:[480,684]},
-  {file:'character manerisms.jpe',title:'Mannerisms',note:'Eight ways to make a gesture mean something.',size:[854,466]},
-  {file:'character motivation.jpe',title:'Character Drive and Narrative Progression',note:'How an inner need turns into a chase after a goal.',size:[854,466]},
-  {file:'character motivation paths.jpe',title:'Motivation Paths',note:'Straight, curving, changing, different and impossible.',size:[854,459]},
-  {file:'character goals questions.jpe',title:'Critiquing a Character’s Goal',note:'Three questions to test whether it works.',size:[480,654]},
-  {file:'character goals as story catalysts.jpe',title:'The Story Catalyst',note:'Six things a strong goal has to do.',size:[480,654]},
-  {file:'character needs 2.jpe',title:'Maslow’s Hierarchy of Needs',note:'What people want, from food to self-actualization.',size:[854,466]},
-  {file:'character needs 1.jpe',title:'Maslow’s Needs as Motivation Themes',note:'Four of those needs, plotted by weight in a story.',size:[854,466]},
-  {file:'character cheat sheet 1.jpeg',title:'Character Creation Template',note:'Two pages to fill in: the sacred flaw, from wound to growth.',size:[684,480]},
-  {file:'character cheat sheet 2.jpeg',title:'Goal Direction Worksheet',note:'A page to fill in: a goal, its steps and its obstacles.',size:[477,854]}
+{id:"characters",name:"Characters",items:[
+  {title:"Building Characters from the Inside Out",note:"Core beliefs first, surface details last.",image:"characters-from-the-inside-out.jpg",size:[1366,745],text:"characters-from-the-inside-out.md"},
+  {title:"Comprehensive Character Building",note:"Sanderson’s three scales: proactive, relatable, capable.",image:"sanderson-character-building.jpg",size:[768,1095],text:"sanderson-character-building.md"},
+  {title:"Build Memorable Characters",note:"Contradictions, possessions, strange habits, foils.",image:"memorable-characters.jpg",size:[768,1095],text:"memorable-characters.md"},
+  {title:"Mannerisms",note:"Eight ways to make a gesture mean something, from Bookfox.",image:"character-mannerisms.jpg",size:[1366,745],text:"character-mannerisms.md"},
+  {title:"Character Drive and Narrative Progression",note:"How an inner need turns into a chase after a goal.",image:"character-drive.jpg",size:[1366,745],text:"character-motivation.md"},
+  {title:"Motivation Paths",note:"Straight, curving, changing, different and impossible.",image:"character-motivation-paths.jpg",size:[1366,735],text:"character-motivation.md"},
+  {title:"Maslow’s Hierarchy of Needs",note:"What people want, from food to self-actualization.",image:"maslow-hierarchy-of-needs.jpg",size:[1366,745],text:"character-motivation.md"},
+  {title:"Maslow’s Needs as Motivation Themes",note:"Four of those needs, plotted by weight in a story.",image:"maslow-motivation-themes.jpg",size:[1366,745],text:"character-motivation.md"},
+  {title:"Character Goal: Story Engine",note:"What a clear goal does for the plot, the conflict and the cast.",image:"character-goal-story-engine.png",size:[1024,559],text:"character-goal.md"},
+  {title:"Critiquing a Character’s Goal",note:"Three questions to test whether it works.",image:"character-goal-questions.jpg",size:[768,1047],text:"character-goal.md"},
+  {title:"The Story Catalyst",note:"Six things a strong goal has to do.",image:"character-goal-catalysts.jpg",size:[768,1047],text:"character-goal.md"},
+  {title:"Character Creation Template",note:"Two pages to fill in: the sacred flaw, from wound to growth.",image:"character-creation-template.jpg",size:[1095,768]},
+  {title:"Goal Direction Worksheet",note:"A page to fill in: a goal, its steps and its obstacles.",image:"goal-direction-worksheet.jpg",size:[762,1366]},
+  {title:"Character: Want vs. Need",note:"Five differences between the two, with film examples.",text:"want-vs-need.md",start:"The interplay between a character’s “want” and their “need” is a fundamental device in memorable storytelling."},
+  {title:"Architecture of Desire",note:"Want and need in film, the short story and Latin American fiction.",text:"architecture-of-desire.md",start:"Narrative construction in screenwriting and short fiction relies on distinct mechanics of character motivation."},
+  {title:"El Motor Narrativo",note:"Want, need and how they pull a story along. In English.",text:"motor-narrativo.md",start:"The relationship between a character’s want and need is the fundamental engine of a story."},
+  {title:"Arquitectura del Personaje",note:"Three-dimensional characters and the questions to ask them. In English.",text:"arquitectura-del-personaje.md",start:"To create three-dimensional characters, you must move beyond stereotypes and functional “masks.”"}
 ]},
-{id:'scenes',name:'Scenes',items:[
-  {file:'Scene tips 00.jpeg',title:'What Is a Scene?',note:'The definition, and the screenwriter’s formula.',size:[896,1200]},
-  {file:'HOW TO WRITE A SCENE.jpeg',title:'How to Write a Scene',note:'Scene or summary, building blocks and a checklist.',size:[480,643]},
-  {file:'Fix a scene.jpeg',title:'How to Fix a Bad Scene',note:'A yes-or-no flowchart: keep it, change it or delete it.',size:[640,480]},
-  {file:'scene cheat sheet.jpeg',title:'Narrative Causality',note:'“Therefore” and “but” instead of “and then”.',size:[480,480]},
-  {file:"show don't tell.jpeg",title:'How to Show, Not Tell',note:'When to do each, with six guiding principles.',size:[480,644]},
-  {file:'Scene tips.jpeg',title:'The Screenwriter’s Scene',note:'Scene structure through examples from famous films.',size:[480,643]},
-  {file:'Scene tips 2 process.jpeg',title:'The Anatomy of Scene Crafting',note:'Four steps, with the questions to ask at each one.',size:[480,643]},
-  {file:'Scene attack 01.jpeg',title:'How to Attack a Screenplay Scene',note:'In late, out early, and show it before you say it.',size:[480,643]},
-  {file:'Scene attack 02.jpeg',title:'Scene-Crafting Workflow',note:'From concept to final draft, step by step.',size:[480,643]}
+{id:"scenes",name:"Scenes",items:[
+  {title:"What Is a Scene?",note:"The definition, and the screenwriter’s formula.",image:"what-is-a-scene.jpg",size:[896,1200],text:"what-is-a-scene.md"},
+  {title:"The Screenwriter’s Scene",note:"Scene structure through examples from famous films.",image:"the-screenwriters-scene.jpg",size:[896,1200],text:"what-is-a-scene.md"},
+  {title:"The Anatomy of Scene Crafting",note:"Four steps, with the questions to ask at each one.",image:"anatomy-of-scene-crafting.jpg",size:[896,1200],text:"what-is-a-scene.md"},
+  {title:"How to Attack a Screenplay Scene",note:"In late, out early, and show it before you say it.",image:"how-to-attack-a-scene.jpg",size:[896,1200],text:"how-to-attack-a-scene.md"},
+  {title:"Scene-Crafting Workflow",note:"From concept to final draft, step by step.",image:"scene-crafting-workflow.jpg",size:[896,1200],text:"how-to-attack-a-scene.md"},
+  {title:"How to Write a Scene",note:"Scene or summary, building blocks and a checklist.",image:"how-to-write-a-scene.jpg",size:[768,1028],text:"how-to-write-a-scene.md"},
+  {title:"How to Fix a Bad Scene",note:"Ellen Brock’s flowchart: keep it, change it or delete it.",image:"how-to-fix-a-bad-scene.png",size:[1024,768],text:"how-to-fix-a-bad-scene.md"},
+  {title:"How to Show, Not Tell",note:"When to do each, with six guiding principles.",image:"show-not-tell.jpg",size:[768,1030],text:"show-not-tell.md"},
+  {title:"Narrative Causality",note:"“Therefore” and “but” instead of “and then”.",image:"narrative-causality.jpg",size:[768,768]}
 ]},
-{id:'tension',name:'Tension & Conflict',items:[
-  {file:'Tension.jpeg',title:'Tension, Stakes & Ambiguity',note:'What tension is made of, and its three types.',size:[480,643]},
-  {file:'Emotional stakes.jpeg',title:'Emotional Stakes in Writing',note:'Reason, risk and sacrifice, without melodrama.',size:[480,643]},
-  {file:'write better conflict.jpeg',title:'Writing Better Conflict',note:'Obstacles, corners, rising stakes and coincidences.',size:[480,643]},
-  {file:'keep readers reading.jpe',title:'How to Keep Your Readers Reading',note:'Raise questions, delay the answers, make them care.',size:[480,643]}
+{id:"tension",name:"Tension & Conflict",items:[
+  {title:"Tension, Stakes & Ambiguity",note:"What tension is made of, and its three types.",image:"tension-stakes-ambiguity.jpg",size:[1433,1920],text:"tension-stakes-ambiguity.md"},
+  {title:"Emotional Stakes in Writing",note:"Reason, risk and sacrifice, without melodrama.",image:"emotional-stakes.jpg",size:[768,1029],text:"emotional-stakes.md"},
+  {title:"Writing Better Conflict",note:"Obstacles, corners, rising stakes and coincidences.",image:"writing-better-conflict.jpg",size:[768,1028],text:"writing-better-conflict.md"},
+  {title:"How to Keep Your Readers Reading",note:"Raise questions, delay the answers, make them care.",image:"keep-your-readers-reading.jpg",size:[768,1028],text:"keep-your-readers-reading.md"},
+  {title:"Narrative Drive and Page-Turning Suspense",note:"The information gap, “yes, but” and “no, and”.",text:"narrative-drive-and-suspense.md",start:"Maintaining momentum and keeping a reader turning pages is a deeply studied aspect of craft."}
+]},
+{id:"writing",name:"On Writing",items:[
+  {title:"El arte del cuento",note:"Flannery O’Connor. In Spanish, translated by Leopoldo Brizuela.",text:"el-arte-del-cuento.md",start:"Siempre he oído decir que el cuento es uno de los géneros literarios más difíciles.",lang:"es"},
+  {title:"Las ganas de escribir vienen escribiendo",note:"Liliana Heker, entrevistada por Nacho Damiano. In Spanish.",text:"liliana-heker.md",start:"La autora argentina y maestra de escritores se refiere a La trastienda de la escritura.",lang:"es"},
+  {title:"Cánones y Maestros del Arte Narrativo",note:"El autor y los libros más citados sobre el oficio. In Spanish.",text:"canones-y-maestros.md",start:"Anton Chéjov es, sin duda, la figura de referencia más recurrente.",lang:"es"},
+  {title:"Los Mandamientos de la Virtud Literaria",note:"Los consejos que más se repiten entre escritores. In Spanish.",text:"mandamientos-de-la-virtud-literaria.md",start:"No hay una única frase que se mencione de forma exclusiva, pero sí existen varios “mandamientos”.",lang:"es"},
+  {title:"Writing: The Modern Leverage Skill",note:"Dan Koe on what writing every day does to your thinking.",text:"writing-leverage-skill.md",start:"Writing acts as a mental gym that restructures how your mind operates."},
+  {title:"Master Human Nature for Success",note:"Dan Koe on three tensions that make people pay attention.",text:"human-nature.md",start:"The core message centers on mastering the ultimate meta-skill: Human Nature."}
 ]}
 ];
 
 (function(){
 var $=function(s){return document.querySelector(s)},root=document.documentElement;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function slug(f){return f.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(/\.txt$/i.test(f)?'-text':'-sheet')}
-var url=function(f){return f.split('/').map(encodeURIComponent).join('/')};
+function slug(r){return (r.image||r.text).replace(/\.[^.]+$/,'')}
+var pic=function(f){return 'images/'+encodeURIComponent(f)},doc=function(f){return 'texts/'+encodeURIComponent(f)};
 
 /* build the page */
-var ALL=[],main=$('#main'),cats=$('.cats');
+var ALL=[],SHEETS={},main=$('#main'),cats=$('.cats');
 CATEGORIES.forEach(function(c){
   var link=el('a',0,c.name);link.href='#'+c.id;cats.appendChild(link);
   var s=el('section');s.id=c.id;s.setAttribute('aria-labelledby',c.id+'-h');
@@ -253,54 +308,70 @@ CATEGORIES.forEach(function(c){
   h.appendChild(h2);h.appendChild(el('span',0,c.items.length+(c.items.length===1?' resource':' resources')));s.appendChild(h);
   var wall=el('div','wall');s.appendChild(wall);
   c.items.forEach(function(r,i){
-    r.cat=c;r.pos=i+1;r.slug=slug(r.file);r.text=/\.txt$/i.test(r.file);r.index=ALL.length;ALL.push(r);
-    var a=el('a','card');a.href=url(r.file);r.card=a;
-    if(r.text){
-      a.style.setProperty('--ar',.703);
-      var p=el('span','sheet page');p.setAttribute('aria-hidden','true');if(r.lang)p.lang=r.lang;
-      p.appendChild(el('b',0,r.title.replace(/: (the article|notes)$/,'')));p.appendChild(el('span',0,r.start||''));a.appendChild(p);
+    r.cat=c;r.pos=i+1;r.slug=slug(r);r.index=ALL.length;ALL.push(r);if(r.image)SHEETS[r.image]=1;
+    var d=el('div','card'),a=el('a','sheet');r.card=a;
+    a.href=r.image?pic(r.image):doc(r.text);a.setAttribute('aria-label',r.title);on(a,r,r.image?'img':'txt');
+    if(r.image){
+      var shape=function(x){d.style.setProperty('--ar',x.toFixed(3));d.classList.toggle('wide',x>.95)},im=el('img');
+      if(r.size)shape(r.size[0]/r.size[1]);else im.onload=function(){shape(im.naturalWidth/im.naturalHeight)};
+      im.alt='';im.loading='lazy';im.decoding='async';im.src=pic(r.image);a.appendChild(im);
     }else{
-      var shape=function(x){a.style.setProperty('--ar',x.toFixed(3));a.classList.toggle('wide',x>.95)};
-      if(r.size)shape(r.size[0]/r.size[1]);
-      var sh=el('span','sheet'),im=el('img');im.alt='';im.loading='lazy';im.decoding='async';
-      if(!r.size)im.onload=function(){shape(im.naturalWidth/im.naturalHeight)};
-      im.src=url(r.file);sh.appendChild(im);a.appendChild(sh);
+      d.style.setProperty('--ar',.703);a.classList.add('page');if(r.lang)a.lang=r.lang;
+      a.appendChild(el('b',0,r.title));a.appendChild(el('span',0,r.start||''));
     }
-    var t=el('h3',0,r.title);if(r.lang)t.lang=r.lang;a.appendChild(t);a.appendChild(el('p',0,r.note));
-    a.addEventListener('click',function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dlg.showModal)return;   /* let the browser open a new tab */
-      e.preventDefault();open(r,true);
-    });
-    wall.appendChild(a);
+    d.appendChild(a);
+    var t=el('h3',0,r.title);if(r.lang)t.lang=r.lang;d.appendChild(t);d.appendChild(el('p',0,r.note));
+    if(r.image&&r.text){
+      var w=el('div','ways');[['Image','img'],['Image and text','txt']].forEach(function(m){
+        var b=el('a',0,m[0]);b.href=m[1]==='img'?pic(r.image):doc(r.text);b.setAttribute('aria-label',m[0]+': '+r.title);on(b,r,m[1]);w.appendChild(b)});
+      d.appendChild(w);
+    }
+    wall.appendChild(d);
   });
   main.appendChild(s);
 });
+function on(a,r,m){a.addEventListener('click',function(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dlg.showModal)return;   /* let the browser open a new tab */
+  e.preventDefault();from=a;open(r,m,true);
+})}
 
-/* viewer */
-var dlg=$('dialog'),stage=$('.stage'),zoomBtn=$('#zoom'),cur=null,pushed=false;
-function track(r){try{if(window.umami)umami.track('writer_'+r.slug.replace(/-sheet$/,'').replace(/-/g,'_'))}catch(e){}}
-function open(r,push){
-  if(push){history.pushState({v:1},'','#'+r.slug);pushed=true}
-  show(r);if(!dlg.open)dlg.showModal();document.body.classList.add('locked');stage.focus({preventScroll:true});if(!r.text)fit();
-}
-function show(r){
-  cur=r;track(r);
-  $('#vt').textContent=r.title;$('#vt').lang=r.lang||'en';
-  $('#vc').textContent=r.pos+' of '+r.cat.items.length+' in '+r.cat.name;
-  $('#orig').href=url(r.file);
-  var n=ALL.length;
-  label($('#prev'),'Previous',ALL[(r.index+n-1)%n].title);
-  label($('#next'),'Next',ALL[(r.index+1)%n].title);
-  stage.textContent='';stage.classList.remove('big');zoomBtn.hidden=r.text;zoomBtn.style.display=r.text?'none':'';zoomBtn.textContent='Zoom in';stage.scrollTop=0;
-  if(r.text)return text(r);
-  var im=el('img');im.alt=r.title+'. '+r.note;im.onload=fit;im.src=url(r.file);im.onclick=zoom;stage.appendChild(im);
+/* viewer. Addresses: #see-name is the image alone, #read-name includes the text */
+var dlg=$('dialog'),stage=$('.stage'),zoomBtn=$('#zoom'),orig=$('#orig'),cur=null,mode='img',pushed=false,from=null;
+function hash(){return '#'+(mode==='txt'?'read-':'see-')+cur.slug}
+function track(){try{if(window.umami)umami.track('writer_'+cur.slug.replace(/-/g,'_')+(mode==='txt'&&cur.image?'_text':''))}catch(e){}}
+function open(r,m,push){
+  show(r,m);if(push){history.pushState({v:1},'',hash());pushed=true}
+  if(!dlg.open)dlg.showModal();document.body.classList.add('locked');stage.focus({preventScroll:true});fit();
 }
 function label(b,w,t){b.textContent=w;b.appendChild(el('span',0,': '+t));b.setAttribute('aria-label',w+': '+t)}
-function step(d){var n=ALL.length,r=ALL[(cur.index+d+n)%n];history.replaceState(history.state,'','#'+r.slug);show(r)}
+function show(r,m){
+  cur=r;mode=!r.text?'img':!r.image?'txt':m;track();
+  var n=ALL.length,solo=mode==='img',im;
+  $('#vt').textContent=r.title;$('#vt').lang=r.lang||'en';
+  $('#vc').textContent=r.pos+' of '+r.cat.items.length+' in '+r.cat.name;
+  $('.mode').hidden=!(r.image&&r.text);
+  $('#m-img').setAttribute('aria-pressed',solo);$('#m-txt').setAttribute('aria-pressed',!solo);
+  zoomBtn.hidden=!solo;zoomBtn.textContent='Zoom in';
+  orig.href=solo?pic(r.image):doc(r.text);orig.textContent=solo?'Original image':'Text file';orig.removeAttribute('download');
+  label($('#prev'),'Previous',ALL[(r.index+n-1)%n].title);label($('#next'),'Next',ALL[(r.index+1)%n].title);
+  stage.textContent='';stage.className=solo?'stage solo':'stage';stage.scrollTop=stage.scrollLeft=0;
+  if(r.image){
+    im=el('img','ink');im.alt=r.title+'. '+r.note;
+    if(solo){im.onload=fit;im.onclick=zoom;stage.appendChild(im)}
+    else{
+      var b=el('button','lead');b.type='button';b.setAttribute('aria-label','Show the image only');b.onclick=function(){swap('img')};
+      if(r.size){im.width=r.size[0];im.height=r.size[1];b.style.setProperty('--w',r.size[0]+'px')}else im.onload=function(){b.style.setProperty('--w',im.naturalWidth+'px')};
+      b.appendChild(im);stage.appendChild(b);
+    }
+    im.src=pic(r.image);
+  }
+  if(!solo)text(r);
+}
+function swap(m){if(m===mode)return;show(cur,m);history.replaceState(history.state,'',hash());fit()}
+function step(d){var n=ALL.length;show(ALL[(cur.index+d+n)%n],mode);history.replaceState(history.state,'',hash());fit()}
 function fit(){
-  var im=stage.querySelector('img');if(!im||!im.naturalWidth)return;
-  var tall=im.naturalWidth/im.naturalHeight<(stage.clientWidth-24)/(stage.clientHeight-24);
-  im.className=tall?'fit-h':'fit-w';
+  var im=stage.querySelector('img');if(mode!=='img'||!im||!im.naturalWidth)return;
+  im.className='ink '+(im.naturalWidth/im.naturalHeight<(stage.clientWidth-24)/(stage.clientHeight-24)?'fit-h':'fit-w');
 }
 function zoom(e){
   var im=stage.querySelector('img');if(!im)return;
@@ -314,10 +385,11 @@ function zoom(e){
 }
 function shut(){
   if(!dlg.open)return;dlg.close();document.body.classList.remove('locked');stage.textContent='';
-  if(cur){cur.card.focus({preventScroll:true});cur.card.scrollIntoView({block:'nearest'})}
+  var f=from&&from.closest('.card')===cur.card.parentNode?from:cur.card;f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'});
 }
 function close(){if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);shut()}}
 $('#close').onclick=close;$('#prev').onclick=function(){step(-1)};$('#next').onclick=function(){step(1)};zoomBtn.onclick=zoom;
+$('#m-img').onclick=function(){swap('img')};$('#m-txt').onclick=function(){swap('txt')};
 dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
 dlg.addEventListener('keydown',function(e){
   if(stage.classList.contains('big')||e.altKey||e.metaKey||e.ctrlKey)return;
@@ -326,57 +398,101 @@ dlg.addEventListener('keydown',function(e){
 });
 addEventListener('resize',fit);
 function fromHash(){
-  var h=location.hash.slice(1),r=ALL.filter(function(x){return x.slug===h})[0];
-  if(r)open(r,false);else{pushed=false;shut()}
+  var h=location.hash.match(/^#(see|read)-(.+)$/),r=h&&ALL.filter(function(x){return x.slug===h[2]})[0];
+  if(r)open(r,h[1]==='read'?'txt':'img',false);else{pushed=false;shut()}
 }
 addEventListener('popstate',fromHash);
 
-/* .txt files: typeset them when online; opened straight from a folder, browsers only allow the plain file */
-function text(r){
-  function plain(){if(cur!==r)return;stage.textContent='';var f=el('iframe');f.title=r.title;f.src=url(r.file);stage.appendChild(f)}
-  if(location.protocol==='file:'||!window.fetch)return plain();
-  fetch(url(r.file)).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(t){
-    if(cur!==r)return;stage.textContent='';stage.appendChild(typeset(t,r))
-  }).catch(plain);
+/* texts: read the .md file; if the browser or the host will not hand it over, use the copy in all-texts.js */
+var cache={};
+function load(f,done,fail){
+  if(cache[f])return done(cache[f]);
+  function copy(){
+    if(window.TEXTS)return window.TEXTS[f]?done(cache[f]=window.TEXTS[f]):fail();
+    var s=el('script');s.src='texts/all-texts.js';s.onload=function(){window.TEXTS?copy():fail()};s.onerror=fail;document.head.appendChild(s);
+  }
+  if(location.protocol==='file:'||!window.fetch)return copy();
+  fetch(doc(f)).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(t){done(cache[f]=t)},copy);
 }
-function typeset(t,r){
-  var box=el('article','read');if(r.lang)box.lang=r.lang;
-  var lines=t.replace(/^\uFEFF/,'').replace(/\$\\rightarrow\$/g,'→').split(/\r?\n/).map(function(l){return l.trim()})
-    .filter(function(l){return l&&!/^\d{3}$/.test(l)&&!/\S\s{4,}\d+$/.test(l)});   /* blank lines, page numbers, contents list */
-  box.appendChild(el('h2',0,lines.shift()));
-  var list=null,last=null,open='';
-  lines.forEach(function(l){
-    var m;
-    if(/^_{4,}$/.test(l)){box.appendChild(el('hr'));list=last=null;open='';return}
-    if(m=l.match(/^(\*|\d+\.)\s+(.*)/)){
-      var tag=m[1]==='*'?'ul':'ol';
-      if(!list||list.localName!==tag){list=el(tag);box.appendChild(list)}
-      list.appendChild(el('li',0,m[2]));last=null;open='';return;
-    }
-    list=null;
-    if(l.length<=60&&l.length>3&&/^[A-ZÁÉÍÓÚÑ0-9]/.test(l)&&!/[.,:;?!…”"]$/.test(l)&&(/^\d+\)/.test(l)||!/:$/.test(open))&&!(last&&/[^.:?!”")—]$/.test(open))){
-      box.appendChild(el('h3',0,l));last=null;open='';return;
-    }
-    if(last&&open.length>60&&/[^.:?!”")]$/.test(open)){last.textContent+=' '+l}   /* sentence cut by a page or line break */
-    else{last=el('p',0,l);box.appendChild(last)}
-    open=l;
-  });
-  return box;
+function text(r){
+  var w=el('p','wait','Loading the text');stage.appendChild(w);
+  var live=function(){return cur===r&&mode==='txt'&&w.parentNode};
+  load(r.text,function(t){
+    if(!live())return;
+    var a=el('article','read');a.lang=r.lang||'en';a.innerHTML=markdown(t);
+    [].forEach.call(a.querySelectorAll('img'),function(i){
+      var f=i.getAttribute('src').split('/').pop();
+      if(f===r.image){var p=i.parentNode;p.removeChild(i);if(p.localName==='p'&&!p.textContent.trim())p.parentNode.removeChild(p);return}
+      if(SHEETS[f])i.className='ink';
+    });
+    stage.replaceChild(a,w);
+    try{orig.href=URL.createObjectURL(new Blob([t],{type:'text/markdown;charset=utf-8'}));orig.setAttribute('download',r.text)}catch(e){}
+  },function(){if(live())w.textContent='The text could not be loaded. Check that '+r.text+' is in the texts folder.'});
 }
 
-/* theme switch */
-var sw=$('.theme');
-function sync(){sw.setAttribute('aria-checked',root.getAttribute('data-theme')==='dark')}
-sw.onclick=function(){var d=root.getAttribute('data-theme')!=='dark'?'dark':'light';root.setAttribute('data-theme',d);try{localStorage.setItem('jv-theme',d)}catch(e){}sync()};
+/* Markdown to HTML: headings, lists, tables, images, links, bold, italics */
+function markdown(t){return blocks(t.replace(/\r/g,'').split('\n'))}
+function blocks(L){
+  var o='',i=0,m,p;
+  while(i<L.length){
+    var l=L[i];
+    if(!l.trim()){i++;continue}
+    if(m=l.match(/^(#{1,5}) (.*)$/)){o+='<h'+(m[1].length+1)+'>'+inline(m[2])+'</h'+(m[1].length+1)+'>';i++;continue}
+    if(/^(-{3,}|\*{3,})$/.test(l.trim())){o+='<hr>';i++;continue}
+    if(l.charAt(0)==='|'){
+      var rows=[];while(i<L.length&&L[i].charAt(0)==='|')rows.push(L[i++]);
+      o+='<div class="tw"><table>'+rows.map(function(x,k){
+        if(k===1)return'';var g=k?'td':'th';
+        return'<tr>'+x.trim().slice(1,-1).replace(/\\\|/g,'\u0003').split('|').map(function(c){return'<'+g+'>'+inline(c.replace(/\u0003/g,'|').trim())+'</'+g+'>'}).join('')+'</tr>'
+      }).join('')+'</table></div>';continue;
+    }
+    if(m=l.match(/^(- |\d+\. +)/)){
+      var num=m[1].charAt(0)!=='-',items=[],first=parseInt(m[1],10);
+      while(i<L.length&&(m=L[i].match(num?/^(\d+\. +)/:/^(- +)/))){
+        var w=m[1].length,b=[L[i].slice(w)];i++;
+        while(i<L.length&&(/^ {2,}\S/.test(L[i])||(!L[i].trim()&&i+1<L.length&&/^ {2,}\S/.test(L[i+1])))){b.push(L[i].replace(new RegExp('^ {0,'+w+'}'),''));i++}
+        items.push(b);
+        var j=i;while(j<L.length&&!L[j].trim())j++;
+        if(j<L.length&&(num?/^\d+\. /:/^- /).test(L[j]))i=j;
+      }
+      o+=(num?'<ol'+(first>1?' start="'+first+'"':'')+'>':'<ul>')+items.map(function(b){
+        var h=blocks(b);return'<li>'+h.replace(/^<p>([\s\S]*?)<\/p>/,b.some(function(x){return !x.trim()})?'$&':'$1')+'</li>'}).join('')+(num?'</ol>':'</ul>');
+      continue;
+    }
+    p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,5} |\||- |\d+\. )/.test(L[i]))p.push(L[i++].trim());
+    if(!p.length)p.push(L[i++].trim());
+    o+='<p>'+inline(p.join(' '))+'</p>';
+  }
+  return o;
+}
+function inline(s){
+  var k=[],keep=function(h){k.push(h);return'\u0001'+(k.length-1)+'\u0002'};
+  var esc=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+  var link=function(u,t){var ts=/^\d[\d:]*$/.test(t);return keep('<a'+(ts?' class="ts"':'')+' href="'+esc(u.replace(/\\(.)/g,'$1'))+'" target="_blank" rel="noopener">')+t+keep('</a>')};
+  s=s.replace(/`([^`]+)`/g,function(_,c){return keep('<code>'+esc(c)+'</code>')})
+   .replace(/\\([!-\/:-@\[-`{-~])/g,function(_,c){return keep(esc(c))})
+   .replace(/<sup>(\d+)<\/sup>/g,function(_,c){return keep('<sup>'+c+'</sup>')})
+   .replace(/<(https?:[^>\s]+)>/g,function(_,u){return link(u,u.replace(/^https?:\/\/(www\.)?/,''))})
+   .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,function(_,a,u){return keep('<img alt="'+esc(a)+'" loading="lazy" src="images/'+esc(u.split('/').pop())+'">')})
+   .replace(/\[([^\]]+)\]\(((?:https?:|mailto:)(?:[^()\s]|\([^()\s]*\))*)\)/g,function(_,t,u){return link(u.replace(/\u0001(\d+)\u0002/g,function(_,n){return k[n].replace(/&amp;/g,'&')}),t)});
+  s=esc(s).replace(/\*\*\*(\S(?:.*?\S)?)\*\*\*/g,'<strong><em>$1</em></strong>').replace(/\*\*(\S(?:.*?\S)?)\*\*/g,'<strong>$1</strong>').replace(/\*(\S(?:.*?\S)?)\*/g,'<em>$1</em>');
+  while(/\u0001\d+\u0002/.test(s))s=s.replace(/\u0001(\d+)\u0002/g,function(_,n){return k[n]});
+  return s;
+}
+
+/* light and dark, from the top bar or inside the viewer */
+var sw=[].slice.call(document.querySelectorAll('.theme'));
+function sync(){sw.forEach(function(b){b.setAttribute('aria-checked',root.getAttribute('data-theme')==='dark')})}
+sw.forEach(function(b){b.onclick=function(){var d=root.getAttribute('data-theme')!=='dark'?'dark':'light';root.setAttribute('data-theme',d);try{localStorage.setItem('jv-theme',d)}catch(e){}sync()}});
 sync();
 
 /* mark the category being read */
-var links=[].slice.call(cats.children),secs=links.map(function(a){return $(a.getAttribute('href'))}),on=null,wait=false;
+var links=[].slice.call(cats.children),secs=links.map(function(a){return $(a.getAttribute('href'))}),here=null,wait=false;
 function spy(){
   wait=false;var y=$('.bar').offsetHeight+80,k=-1;
   secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)k=i});
   if(innerHeight+scrollY>=root.scrollHeight-4)k=secs.length-1;
-  if(k===on)return;on=k;
+  if(k===here)return;here=k;
   links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   if(k>=0)cats.scrollLeft=links[k].offsetLeft-cats.offsetLeft-16;
 }
