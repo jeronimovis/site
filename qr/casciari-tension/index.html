@@ -755,6 +755,61 @@ svg { display: block; width: 100%; height: auto; }
   .sp-meta-strip { margin-left: 0; width: 100%; }
 }
 
+
+/* COLLAPSIBLE PANELS */
+.panel.is-collapsed {
+  margin-bottom: 1.15rem;
+}
+.panel-header {
+  cursor: pointer;
+  user-select: none;
+  padding: 0.45rem 0.5rem 0.55rem 0.25rem;
+  border-radius: 6px 6px 0 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.panel-header:hover {
+  background: var(--paper-alt);
+}
+.panel-header:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.panel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.panel-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.15s, border-color 0.15s;
+}
+.panel-header:hover .panel-chevron {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.panel.is-collapsed .panel-chevron {
+  transform: rotate(-90deg);
+}
+.panel.is-collapsed .panel-header {
+  margin-bottom: 0;
+  border-bottom-color: var(--border);
+}
+.panel.is-collapsed .panel-body {
+  display: none;
+}
+
 </style>
 </head>
 <body>
@@ -820,10 +875,14 @@ svg { display: block; width: 100%; height: auto; }
 <main>
   <!-- PANEL 1 -->
   <section id="p1" class="panel">
-    <div class="panel-header">
-      <h2>1. Curva v3/v4 (0–5) y Escenas</h2>
+    <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
+      <div class="panel-header-left">
+        <span class="panel-chevron" aria-hidden="true">▾</span>
+        <h2>1. Curva v3/v4 (0–5) y Escenas</h2>
+      </div>
       <span class="panel-sub" id="p1-sub">Comparativa de 73 curvas superpuestas + foco por cuento</span>
     </div>
+    <div class="panel-body">
     <div class="story-picker panel-mode" data-picker="p1" data-has-compare="1"></div>
     <div class="kpi-grid" id="p1-kpis"></div>
 
@@ -846,14 +905,19 @@ svg { display: block; width: 100%; height: auto; }
       <h3 id="scenes-grid-title">Escenas del cuento seleccionado</h3>
       <div class="grid-3" id="scenes-grid"></div>
     </div>
+      </div>
   </section>
 
   <!-- PANEL 2 -->
-  <section id="p2" class="panel">
-    <div class="panel-header">
-      <h2>2. Preguntas, Siembras e Historia Secreta</h2>
+  <section id="p2" class="panel is-collapsed">
+    <div class="panel-header" role="button" tabindex="0" aria-expanded="false">
+      <div class="panel-header-left">
+        <span class="panel-chevron" aria-hidden="true">▾</span>
+        <h2>2. Preguntas, Siembras e Historia Secreta</h2>
+      </div>
       <span class="panel-sub">Gantt de apertura/cierre, hitos estructurales y tabla de siembras/pagos</span>
     </div>
+    <div class="panel-body">
     <div class="story-picker panel-mode" data-picker="p2"></div>
     <div class="box">
       <h3>Mapa comparativo de hitos estructurales (PSR · Historia Secreta · Clímax)</h3>
@@ -866,48 +930,68 @@ svg { display: block; width: 100%; height: auto; }
     <div class="table-wrap" id="questions-table-wrap"></div>
     <div class="grid-2" id="secret-apuesta-wrap"></div>
     <div class="table-wrap" id="siembras-table-wrap"></div>
+      </div>
   </section>
 
   <!-- PANEL 3 -->
-  <section id="p3" class="panel">
-    <div class="panel-header">
-      <h2>3. Ficha Estructural (cch-4)</h2>
+  <section id="p3" class="panel is-collapsed">
+    <div class="panel-header" role="button" tabindex="0" aria-expanded="false">
+      <div class="panel-header-left">
+        <span class="panel-chevron" aria-hidden="true">▾</span>
+        <h2>3. Ficha Estructural (cch-4)</h2>
+      </div>
       <span class="panel-sub">Matriz comparativa ordenable de los 73 cuentos + ficha completa del cuento activo</span>
     </div>
+    <div class="panel-body">
     <div class="story-picker panel-mode" data-picker="p3"></div>
     <div class="table-wrap" id="matrix-table-wrap"></div>
     <div class="grid-3" id="ficha-cards-wrap"></div>
+      </div>
   </section>
 
   <!-- PANEL 4 -->
-  <section id="p4" class="panel">
-    <div class="panel-header">
-      <h2>4. Laboratorio de Auditoría</h2>
+  <section id="p4" class="panel is-collapsed">
+    <div class="panel-header" role="button" tabindex="0" aria-expanded="false">
+      <div class="panel-header-left">
+        <span class="panel-chevron" aria-hidden="true">▾</span>
+        <h2>4. Laboratorio de Auditoría</h2>
+      </div>
       <span class="panel-sub">Reglas descubiertas y trípticos literales de siembra → pago</span>
     </div>
+    <div class="panel-body">
     <div class="story-picker panel-mode" data-picker="p4"></div>
     <div class="grid-2" id="audit-rules-wrap"></div>
     <div class="controls-bar" id="audit-filters"></div>
     <div class="grid-2" id="audit-cases-wrap"></div>
+      </div>
   </section>
 
   <!-- PANEL 5 -->
   <section id="p5" class="panel">
-    <div class="panel-header">
-      <h2>5. Mapa de Repetición Léxica</h2>
+    <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
+      <div class="panel-header-left">
+        <span class="panel-chevron" aria-hidden="true">▾</span>
+        <h2>5. Mapa de Repetición Léxica</h2>
+      </div>
       <span class="panel-sub">Heatmap escena/párrafo × familia léxica + arco funcional de palabras</span>
     </div>
+    <div class="panel-body">
     <div class="story-picker panel-mode" data-picker="p5"></div>
     <div class="table-wrap" id="heatmap-wrap"></div>
     <div class="grid-3" id="families-cards-wrap"></div>
+      </div>
   </section>
 
   <!-- PANEL 6 -->
-  <section id="p6" class="panel">
-    <div class="panel-header">
-      <h2>6. Mapa Granular (Sección → Escena → Párrafo → Oración)</h2>
+  <section id="p6" class="panel is-collapsed">
+    <div class="panel-header" role="button" tabindex="0" aria-expanded="false">
+      <div class="panel-header-left">
+        <span class="panel-chevron" aria-hidden="true">▾</span>
+        <h2>6. Mapa Granular (Sección → Escena → Párrafo → Oración)</h2>
+      </div>
       <span class="panel-sub" id="p6-sub">Exploración detallada con resaltado cromático y modo auditoría</span>
     </div>
+    <div class="panel-body">
     <div class="story-picker panel-mode" data-picker="p6"></div>
     <div class="controls-bar">
       <label>Sección: <select id="g-sec"></select></label>
@@ -917,6 +1001,7 @@ svg { display: block; width: 100%; height: auto; }
       <input type="search" id="g-search" placeholder="Buscar texto o ID..." style="flex:1;min-width:160px;">
     </div>
     <div id="granular-wrap"></div>
+      </div>
   </section>
 </main>
 
@@ -1421,6 +1506,7 @@ window.focusStory = function(idx) {
 };
 
 window.jumpScene = function(n) {
+  setPanelOpen(document.getElementById("p1"), true);
   const el = document.getElementById("scene-card-" + n);
   if (!el) return;
   document.querySelectorAll(".scene-card").forEach(x => x.classList.remove("highlight"));
@@ -1911,6 +1997,47 @@ function renderAll() {
   renderPanel6();
 }
 
+
+/* COLLAPSIBLE PANELS */
+function setPanelOpen(panel, open) {
+  if (!panel) return;
+  panel.classList.toggle("is-collapsed", !open);
+  const hdr = panel.querySelector(":scope > .panel-header");
+  if (hdr) hdr.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function initCollapsiblePanels() {
+  document.querySelectorAll("section.panel").forEach(panel => {
+    const hdr = panel.querySelector(":scope > .panel-header");
+    if (!hdr) return;
+    const toggle = () => setPanelOpen(panel, panel.classList.contains("is-collapsed"));
+    hdr.addEventListener("click", toggle);
+    hdr.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  document.querySelectorAll('.sticky-nav .nav-links a[href^="#p"]').forEach(link => {
+    link.addEventListener("click", () => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (target) setPanelOpen(target, true);
+    });
+  });
+
+  const openFromHash = () => {
+    if (location.hash && /^#p[1-6]$/.test(location.hash)) {
+      const target = document.querySelector(location.hash);
+      if (target) setPanelOpen(target, true);
+    }
+  };
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+}
+
+initCollapsiblePanels();
 initSelectors();
 renderAll();
 </script>
