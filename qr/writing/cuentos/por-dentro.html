@@ -50,6 +50,21 @@ ul,ol{list-style:none;padding:0}
 .barra nav a.on{box-shadow:inset 0 -2px var(--ink)}
 .tema{width:44px;height:44px;flex:none;display:grid;place-items:center;margin-right:-.7rem}
 .tema svg{width:20px;height:20px}
+.barra.buscando{z-index:8}
+.barra.buscando>div>:not(#busca){display:none}
+#busca{flex:1;min-width:0;display:flex;align-items:center;height:48px;position:relative}
+#busca input{flex:1;min-width:0;height:48px;outline:0;-webkit-appearance:none;appearance:none;box-shadow:inset 0 -2px var(--ink)}
+#busca input::placeholder{color:var(--soft);opacity:1}
+#busca input::-webkit-search-cancel-button{display:none}
+#b-res{position:absolute;top:100%;left:-1.15rem;right:-1.15rem;max-width:34rem;max-height:min(25rem,var(--alto,60vh));overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:solid var(--rule);border-width:1px 0}
+#b-res a,#b-res p{display:block;padding:.6rem 1.15rem;min-height:44px;line-height:1.25;white-space:normal}
+#b-res a+a{border-top:1px solid var(--rule)}
+#b-res b{font-weight:600;margin-right:.35rem}
+#b-res span,#b-res p{color:var(--soft)}
+#b-res span{display:inline-block}
+#b-res a.on{background:var(--wash)}
+#b-res a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+@media(min-width:48rem){#b-res{border-width:1px}}
 
 #general>section,footer,#radio{max-width:80rem;margin:0 auto;padding:4.5rem 1.15rem 0}
 h1,h2,h3,h4{font-family:var(--index);font-weight:600;line-height:1.05;text-wrap:balance}
@@ -302,7 +317,13 @@ footer p:first-child{border-top:1px solid var(--ink);padding-top:1rem;max-width:
     <nav aria-label="Secciones" id="nav">
       <a href="#momentos">Momentos</a><a href="#tension">Tensión</a><a href="#siembra">Siembra y pago</a><a href="#preguntas">Preguntas</a><a href="#secreta">Historia secreta</a><a href="#extremos">Comienzos y finales</a><a href="#cuarenta">Los 40</a><a href="#tucuento">Tu cuento</a>
     </nav>
+    <button class="tema" id="lupa" aria-label="Buscar un cuento"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.7"/><path d="M12.7 12.7l5 5"/></svg></button>
     <button class="tema" id="tema"></button>
+    <form id="busca" role="search" hidden>
+      <input id="b-q" type="search" placeholder="Título, autor o género" aria-label="Buscar un cuento por título, autor o género" role="combobox" aria-expanded="false" aria-controls="b-res" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button class="tema" id="b-x" type="button" aria-label="Cerrar la búsqueda"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <div id="b-res" role="listbox" aria-label="Cuentos encontrados" hidden></div>
+    </form>
   </div>
 </header>
 
@@ -1057,6 +1078,39 @@ $('#archivo').onchange = e => { cargar(e.target.files[0]); e.target.value = '' }
 { const z = $('#suelta'); z.ondragover = e => { e.preventDefault(); z.classList.add('on') }; z.ondragleave = () => z.classList.remove('on'); z.ondrop = e => { e.preventDefault(); z.classList.remove('on'); cargar(e.dataTransfer.files[0]) } }
 $('#c-lista').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; MIOS.splice(+b.dataset.q, 1); guardar('mios', MIOS); pintarMios(); const d = dibujos.find(d => d.el.id === 'g-reloj'); if (d) { d.w = 0; pintar(d) } };
 pintarMios();
+
+/* =====================================================================
+   BUSCADOR de la barra: título, autor o género
+===================================================================== */
+{
+  const barra = $('.barra'), form = $('#busca'), q = $('#b-q'), res = $('#b-res'), nav = $('#nav'); let L = [], sel = 0, corrido = 0;
+  const limpio = s => plano(s == null ? '' : s).replace(/[^a-z0-9]+/g, ' ').trim();
+  const campos = c => { const a = limpio(c.a); return [limpio(c.t), a + ' ' + a.replace(/\b([a-z]) (?=[a-z]\b)/g, '$1'), limpio([c.g, c.gen].join(' '))] }; // «H. P.» también se encuentra como «hp»
+  // 0: empieza una palabra del título; 1: está en el título; 2: autor; 3: género; 9: no está
+  const puesto = ([t, a, g], p) => (' ' + t).includes(' ' + p) ? 0 : t.includes(p) ? 1 : a.includes(p) ? 2 : g.includes(p) ? 3 : 9;
+  const buscar = v => { const P = limpio(v).split(' ').filter(Boolean); return P.length ? [...DATA, ...MIOS].map(c => { const f = campos(c); return [Math.max(...P.map(p => puesto(f, p))), c] }).filter(x => x[0] < 9).sort((x, y) => x[0] - y[0] || cmp(orden(x[1]), orden(y[1]))).map(x => x[1]) : [] };
+  const marcar = i => { sel = i; [...res.children].forEach((n, k) => { if (n.tagName !== 'A') return; n.classList.toggle('on', k === i); n.setAttribute('aria-selected', k === i); if (k === i) n.scrollIntoView({ block: 'nearest' }) }); if (L.length) q.setAttribute('aria-activedescendant', 'b-' + i); else q.removeAttribute('aria-activedescendant') };
+  const listar = () => {
+    L = buscar(q.value); const hay = !!limpio(q.value); res.hidden = !hay; q.setAttribute('aria-expanded', hay);
+    res.innerHTML = L.length ? L.map((c, i) => `<a href="${esc(url(c))}" id="b-${i}" role="option" tabindex="-1"><b>${esc(c.t)}</b> <span>${esc(c.a)}</span></a>`).join('') : '<p role="status">Ningún cuento coincide.</p>';
+    res.scrollTop = 0; marcar(0);
+  };
+  const alto = () => { const v = window.visualViewport; res.style.setProperty('--alto', Math.max(120, (v ? v.height + v.offsetTop : innerHeight) - barra.getBoundingClientRect().bottom - 8) + 'px') }; // no queda tapado por el teclado
+  const abrir = () => { ocultarTip(); corrido = nav.scrollLeft; form.hidden = false; barra.classList.add('buscando'); q.value = ''; listar(); alto(); q.focus() };
+  const cerrar = foco => { if (form.hidden) return; form.hidden = true; barra.classList.remove('buscando'); nav.scrollLeft = corrido; if (foco) $('#lupa').focus() };
+  const ir = c => { const u = url(c); cerrar(); if (decodeURIComponent(location.hash) === u) scrollTo(0, 0); else location.hash = u };
+  $('#lupa').onclick = abrir; $('#b-x').onclick = () => cerrar(true); q.oninput = listar;
+  form.onsubmit = e => { e.preventDefault(); if (L[sel]) ir(L[sel]) };
+  form.onkeydown = e => {
+    if (e.key === 'Escape') { e.preventDefault(); cerrar(true) }
+    else if (L.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); marcar((sel + (e.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length) }
+  };
+  res.onclick = e => { const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ir(L[[...res.children].indexOf(a)]) };
+  document.addEventListener('pointerdown', e => { if (!form.contains(e.target)) cerrar() });
+  form.addEventListener('focusout', e => { if (e.relatedTarget && !form.contains(e.relatedTarget)) cerrar() });
+  addEventListener('hashchange', () => cerrar()); addEventListener('resize', () => { if (!form.hidden) alto() });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!form.hidden) alto() });
+}
 
 /* =====================================================================
    NAVEGACIÓN
