@@ -1,28 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Atlas Comparativo cch-4 · 106 Cuentos</title>
 <style>
-:root, [data-theme="light"] {
-  --bg: #f4efe4;
-  --paper: #fbf8f1;
-  --paper-alt: #efe8d8;
-  --ink: #1e1a16;
-  --ink-muted: #5c5347;
-  --border: #d8cebc;
-  --accent: #9b2226;
-  --blue: #264d73;
-  --ochre: #a45a16;
-  --olive: #3b593f;
-  --purple: #6b3b6e;
-  --shadow: 0 2px 10px rgba(30, 26, 22, 0.06);
-  --nav-bg: rgba(244, 239, 228, 0.94);
-  --chip-bg: #ebe3d3;
-  --heat-0: #f3ede0;
-}
-[data-theme="dark"] {
+:root, [data-theme="dark"] {
   --bg: #13110f;
   --paper: #1c1916;
   --paper-alt: #26221e;
@@ -38,6 +21,23 @@
   --nav-bg: rgba(19, 17, 15, 0.94);
   --chip-bg: #2a2520;
   --heat-0: #221e1a;
+}
+[data-theme="light"] {
+  --bg: #f4efe4;
+  --paper: #fbf8f1;
+  --paper-alt: #efe8d8;
+  --ink: #1e1a16;
+  --ink-muted: #5c5347;
+  --border: #d8cebc;
+  --accent: #9b2226;
+  --blue: #264d73;
+  --ochre: #a45a16;
+  --olive: #3b593f;
+  --purple: #6b3b6e;
+  --shadow: 0 2px 10px rgba(30, 26, 22, 0.06);
+  --nav-bg: rgba(244, 239, 228, 0.94);
+  --chip-bg: #ebe3d3;
+  --heat-0: #f3ede0;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -1041,7 +1041,7 @@ svg { display: block; width: 100%; height: auto; }
     </div>
     <div class="nav-controls">
       <div class="story-picker nav-mode" data-picker="nav"></div>
-      <button id="theme-toggle" type="button">Tema oscuro</button>
+      <button id="theme-toggle" type="button">Tema claro</button>
     </div>
   </div>
 </nav>
@@ -1223,7 +1223,7 @@ function fmtNum(v, suffix="") {
 /* INIT THEME */
 (function initTheme() {
   const saved = localStorage.getItem("cch4_theme");
-  const theme = saved === "dark" ? "dark" : "light";
+  const theme = saved === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", theme);
   updateThemeBtn();
 })();
