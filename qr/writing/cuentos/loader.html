@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<title>Cuentos</title>
+<script>try{if(localStorage.getItem('loader-tema')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+@font-face{font-family:"Libre Caslon Condensed";src:url(casciari-site/estilo/libre-caslon-condensed-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Caslon Condensed";src:url(casciari-site/estilo/libre-caslon-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--paper:#fff;--ink:#191516;--soft:#5e5859;--rule:#dcd8d8;--line:#8d8788;--red:#b3122d;color-scheme:light;
+  --index:"Libre Caslon Condensed","Times New Roman",serif}
+[data-theme=dark]{--paper:#000;--ink:#eceae7;--soft:#a3a09e;--rule:#2b2a2a;--line:#85817f;--red:#f0627a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.3 var(--index);overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+body.leyendo{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+ul{list-style:none;padding:0}
+svg{display:block}
+:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.icono{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.icono svg{width:19px;height:19px}
+
+/* ---- lista ---- */
+#casa{max-width:38rem;margin:0 auto;padding:max(.15rem,env(safe-area-inset-top)) .9rem 3rem}
+.top{display:flex;align-items:center;height:46px}
+h1{font-size:1.6rem;font-weight:600;line-height:1;flex:1}
+.top .icono{margin-right:-.75rem}
+#azar{min-height:44px;padding:0 .5rem}
+.busca{display:flex;align-items:center;border-bottom:1px solid var(--ink)}
+.busca input{flex:1;min-width:0;height:42px;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;outline:0;-webkit-appearance:none;appearance:none}
+.busca:focus-within{box-shadow:0 1px 0 var(--ink)}
+.busca input::placeholder{color:var(--soft);opacity:1}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca .icono{margin-right:-.75rem}.busca .icono svg{width:15px;height:15px}
+.uso{color:var(--soft);font-size:1rem;padding:.45rem 0 .5rem}
+h2,h3{font-size:inherit;font-weight:inherit;background:var(--paper)}
+h2{border-top:1px solid var(--rule)}
+h2 button{font-size:1.4rem;font-weight:600;min-height:52px}
+h3 button{min-height:44px;font-weight:600}
+h2 button,h3 button{width:100%;display:flex;align-items:center;gap:.5rem}
+h2 span,h3 span{color:var(--soft);font-weight:400;font-size:1.0625rem;flex:1}
+h2 svg,h3 svg{width:13px;height:13px;color:var(--soft);margin-right:.1rem}
+[aria-expanded=true]>svg{transform:rotate(180deg)}
+.fija{position:sticky;top:0;z-index:2}
+.libro h3{border-top:1px solid var(--rule)}
+.libro:last-child{margin-bottom:.6rem}
+li{display:flex;align-items:stretch;border-top:1px solid var(--rule)}
+li .t{flex:1;min-width:0;padding:.55rem .7rem .55rem 0;min-height:42px;align-content:center}
+li small{font-size:1rem;color:var(--soft)}
+li .k{flex:none;width:78px;display:grid;place-items:center end}
+.k svg{width:70px;height:26px;overflow:visible}
+.k path{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.k circle{fill:var(--red)}
+@media(hover:hover){li .t:hover b,.todo:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}.k:hover path{stroke:var(--ink)}}
+li b{font-weight:400}
+.todos{display:flex;flex-wrap:wrap;column-gap:1.4rem;border-top:1px solid var(--rule)}
+.todo{display:flex;align-items:center;min-height:42px;color:var(--red)}
+#seguir{display:flex;border-top:1px solid var(--rule)}
+#seguir .t{flex:1;min-width:0;padding:.55rem .7rem .55rem 0}
+#seguir small{display:block;color:var(--soft);font-size:1rem}
+#seguir b{font-weight:600}
+#seguir .k{flex:none;width:78px;display:grid;place-items:center end}
+.nada{padding:1rem 0;color:var(--soft)}
+
+/* ---- lectura ---- */
+#lector{position:fixed;inset:0;z-index:5;background:var(--paper);display:flex;flex-direction:column;visibility:hidden}
+.leyendo #lector{visibility:visible}
+.bar{flex:none;display:flex;align-items:center;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) .15rem 0;border-bottom:1px solid var(--rule)}
+.bar .icono svg{width:17px;height:17px}
+.modos{flex:1;display:flex;justify-content:center;gap:1.5rem;height:100%}
+.modos a{display:flex;align-items:center;color:var(--soft);border-block:2px solid transparent}
+.modos a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--red)}
+.modos a:not([href],[aria-current]){opacity:.45}
+.hojas{flex:1;position:relative;min-height:0}
+.hojas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;background:var(--paper)}
+.leyendo iframe.activa.lista{visibility:visible}
+#espera{padding:1.4rem 1.15rem;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<main id="casa">
+  <div class="top">
+    <h1>Cuentos</h1>
+    <button id="azar">Al azar</button>
+    <button class="icono tema"></button>
+  </div>
+  <div class="busca" role="search">
+    <input id="q" type="search" placeholder="Buscar título, autor o libro" aria-label="Buscar título, autor o libro" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <button class="icono" id="borrar" aria-label="Borrar la búsqueda" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  </div>
+  <p class="uso" id="uso" role="status"></p>
+  <div id="seguir" hidden></div>
+  <div id="lista"></div>
+</main>
+
+<div id="lector" role="region" aria-label="Lectura">
+  <nav class="bar" aria-label="Cuento">
+    <a class="icono" id="volver" href="#" aria-label="Volver a la lista"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10.5 1.5L4 8l6.5 6.5"/></svg></a>
+    <div class="modos" id="modos"></div>
+    <button class="icono tema"></button>
+  </nav>
+  <div class="hojas">
+    <p id="espera">Abriendo…</p>
+    <iframe id="ht" title="Cuento"></iframe>
+    <iframe id="ha" title="Análisis"></iframe>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   COLECCIONES
+   Cada línea es un cuento:
+   [título, dirección, archivo, minutos, clímax en %, curva de tensión, autor]
+   Para agregar uno, copiá una línea y cambiá los datos.
+   «dirección» es lo que va después de #/ en la página de análisis.
+   Si el cuento todavía no tiene análisis, dejá la curva vacía: "".
+------------------------------------------------------------------- */
+const COLECCIONES = [
+{id:"varios", nombre:"Varios autores", pagina:"por-dentro.html", dentro:"Los 40 por dentro", indice:true, libros:[
+  {carpeta:"", cuentos:[
+    ["A la luz de la casta luna electrónica","a-la-luz-de-la-casta-luna-electronica","A la luz de la casta luna electrónica - Angélica Gorodischer.md",25,64,"77779ceefklrzwsonqqml","Angélica Gorodischer"],
+    ["Algo para nosotros, temponautas","algo-para-nosotros-temponautas","Algo para nosotros temponautas - Philip K Dick.md",43,94,"eefkllllllllpssqmqnzz","Philip K. Dick"],
+    ["El amor es una catástrofe natural","el-amor-es-una-catastrofe-natural","El amor es una catástrofe natural - Betina González.md",13,95,"eda8beb8adca7fossssxz","Betina González"],
+    ["Los asesinos","los-asesinos","Los asesinos - Ernest Hemingway.md",12,83,"779cgjmpsssqmllqwvmqs","Ernest Hemingway"],
+    ["Bajo el agua negra","bajo-el-agua-negra","Bajo el agua negra - Mariana Enriquez.md",26,97,"eeeeehklllloqssssvzzz","Mariana Enriquez"],
+    ["Los batracios de fuego","los-batracios-de-fuego","Los batracios de fuego - Raúl Filgueira.md",32,84,"7ekgfiliggmssssnsytke","Raúl Filgueira"],
+    ["La buena gente del campo","la-buena-gente-del-campo","La buena gente del campo - Flannery OConnor.md",38,91,"777778ceeeeejlloswzy7","Flannery O’Connor"],
+    ["Los buques suicidantes","los-buques-suicidantes","Los buques suicidantes - Horacio Quiroga.md",5,77,"779beb89cgjnrwywtqmll","Horacio Quiroga"],
+    ["Caballos desbocados","caballos-desbocados","Caballos desbocados - Yair Magrino.md",13,98,"7d7eagllllj8bgkotxzzz","Yair Magrino"],
+    ["La caja de pesadillas","la-caja-de-pesadillas","La caja de pesadillas - Chuck Palahniuk.md",23,69,"eeif8cfgiknrwyukhmqvz","Chuck Palahniuk"],
+    ["La canción que cantábamos todos los días","la-cancion-que-cantabamos-todos-los-dias","La canción que cantábamos todos los días - Luciano Lamberti.md",11,91,"79ehkjheillossrnjewvs","Luciano Lamberti"],
+    ["La casa de Adela","la-casa-de-adela","La casa de Adela - Mariana Enriquez.md",19,82,"eeaaijfgkllpssvyvqlqs","Mariana Enriquez"],
+    ["Casa tomada","casa-tomada","Casa tomada - Julio Cortázar.md",9,92,"77777777enpjeegjovxrl","Julio Cortázar"],
+    ["Catedral","catedral","Catedral - Raymond Carver.md",26,98,"77ceeeeeeeeeeehloswzz","Raymond Carver"],
+    ["El chico sucio","el-chico-sucio","El chico sucio - Mariana Enriquez.md",34,96,"777aeehlllnrsssomswul","Mariana Enriquez"],
+    ["La cicatriz de Venus","la-cicatriz-de-venus","La cicatriz de Venus - Eduardo Goligorsky.md",15,99,"eeeegkllkhfgjlpsssssz","Eduardo Goligorsky"],
+    ["Circe","circe","Circe - Julio Cortázar.md",25,95,"eeefklkghlllllosstyzz","Julio Cortázar"],
+    ["El color que cayó del cielo","el-color-que-cayo-del-cielo","El color que cayó del cielo - H P Lovecraft.md",56,89,"7beeeeklossvzzuuxwpll","H. P. Lovecraft"],
+    ["Desayuno perfecto","desayuno-perfecto","Desayuno perfecto - Alejandra Kamiya.md",6,96,"77777adgillllllllnryz","Alejandra Kamiya"],
+    ["En las colinas, las ciudades","en-las-colinas-las-ciudades","En las colinas las ciudades - Clive Barker.md",52,96,"7ba9eefltyxusssonsyzz","Clive Barker"],
+    ["La era de Acuario","la-era-de-acuario","La era de Acuario - Carlos Gardini.md",49,79,"eehoekossvxplnrwytpmz","Carlos Gardini"],
+    ["Esa mujer","esa-mujer","Esa mujer - Rodolfo Walsh.md",11,89,"eejlllllnqsssssssvzzz","Rodolfo Walsh"],
+    ["El escuerzo","el-escuerzo","El escuerzo - Leopoldo Lugones.md",6,90,"778bdb8adgjllloqtwzzz","Leopoldo Lugones"],
+    ["La fiesta ajena","la-fiesta-ajena","La fiesta ajena - Liliana Heker.md",9,95,"eeeeeeehkjgfilhfmsvyz","Liliana Heker"],
+    ["La larga risa de todos estos años","la-larga-risa-de-todos-estos-anos","La larga risa de todos estos años - Rodolfo Fogwill.md",25,92,"ea9cc8ckrytlhepsvzwts","Rodolfo Fogwill"],
+    ["El Laucha Benítez","el-laucha-benitez","El Laucha Benítez - Ricardo Piglia.md",18,98,"llgeflrplheegkllrstxz","Ricardo Piglia"],
+    ["El loro que podía adivinar el futuro","el-loro-que-podia-adivinar-el-futuro","El loro que podía adivinar el futuro - Luciano Lamberti.md",16,89,"7778ehklloqllostyzwoe","Luciano Lamberti"],
+    ["La lotería","la-loteria","La lotería - Shirley Jackson.md",17,93,"78ceeeeefklllmssuxzzz","Shirley Jackson"],
+    ["Matar a un perro","matar-a-un-perro","Matar a un perro - Samanta Schweblin.md",8,90,"eehknqrpnllllnqswzwts","Samanta Schweblin"],
+    ["Muchacha punk","muchacha-punk","Muchacha punk - Rodolfo Fogwill.md",41,81,"7777behjlllifeeitvnqs","Rodolfo Fogwill"],
+    ["El mundo ha vivido equivocado","el-mundo-ha-vivido-equivocado","El mundo ha vivido equivocado - Roberto Fontanarrosa.md",26,81,"78ceeegilifiqmfnytnie","Roberto Fontanarrosa"],
+    ["El nadador","el-nadador","El_nadador_-_John_Cheever.md",23,100,"77778dgklnrmpsssswxtz","John Cheever"],
+    ["La noche boca arriba","la-noche-boca-arriba","La noche boca arriba - Julio Cortázar.md",14,96,"eda7ciib7drnhglqtwyzz","Julio Cortázar"],
+    ["La nube","la-nube","La nube - Tomás Downey.md",5,98,"7778acegiklllmpsssvzz","Tomás Downey"],
+    ["El ojo en la garganta","el-ojo-en-la-garganta","El ojo en la garganta - Samanta Schweblin.md",50,98,"emoqieeklossnrhehnsx7","Samanta Schweblin"],
+    ["El puerperio","el-puerperio","El puerperio - Sandra Russo.md",15,70,"78ceee9binrssvyuojgee","Sandra Russo"],
+    ["Los que se alejan de Omelas","los-que-se-alejan-de-omelas","Los que se alejan de Omelas - Ursula K Le Guin.md",13,58,"777779bdeeeiqyzzyuuyz","Ursula K. Le Guin"],
+    ["Razón","razon","Razón - Isaac Asimov.md",30,86,"7eeefjllpssssssuwyrge","Isaac Asimov"],
+    ["Revelación","revelacion","Revelación - Flannery OConnor.md",40,94,"77aeeegikmprygkghmvzz","Flannery O’Connor"],
+    ["Sombras sobre vidrio esmerilado","sombras-sobre-vidrio-esmerilado","Sombras sobre vidrio esmerilado - Juan José Saer.md",33,98,"eekhfjosqomossssstxzz","Juan José Saer"]
+  ]},
+]},
+{id:"casciari", nombre:"Hernán Casciari", pagina:"casciari-site/index.html", dentro:"Casciari por dentro", libros:[
+  {nombre:"Cuentos contrarreloj", corto:"Casciari, Contrarreloj", carpeta:"casciari-site/cuentos-contrarreloj/", cuentos:[
+    ["La valija de Lionel","la-valija-de-lionel","01-la-valija-de-lionel.html",27,94,"028e77777cb77bmqmhkxl"],
+    ["La casa nueva","la-casa-nueva","02-la-casa-nueva.html",5,99,"00025777adeegjnqtwyzz"],
+    ["La segunda cita","la-segunda-cita","03-la-segunda-cita.html",5,96,"777777777adeeeeefiktz"],
+    ["El juego de las diferencias","el-juego-de-las-diferencias","04-el-juego-de-las-diferencias.html",5,98,"0136779eeeegkllmptwyz"],
+    ["Nada que perdonar","nada-que-perdonar","05-nada-que-perdonar.html",5,94,"7beeiorokifeeehpohkvz"],
+    ["Las vueltas de la vida","las-vueltas-de-la-vida","06-las-vueltas-de-la-vida.html",4,99,"777777778beeeefkpuzzz"],
+    ["No te metas","no-te-metas","07-no-te-metas.html",4,96,"eegilllllnoqrssssuwzz"],
+    ["Como por arte de magia","como-por-arte-de-magia","08-como-por-arte-de-magia.html",4,87,"eeeeeeeeb97779fkquwzz"],
+    ["Mamá se equivocó","mama-se-equivoco","09-mama-se-equivoco.html",5,98,"ec7adhlqqoljhegiknrwz"],
+    ["Cuatro dedos","cuatro-dedos","10-cuatro-dedos.html",4,92,"038aceeeeeeeeefkotysl"],
+    ["Palo y astilla","palo-y-astilla","11-palo-y-astilla.html",5,98,"77778bdeeehkosnllqxzz"],
+    ["Aquel abrazo","aquel-abrazo","12-aquel-abrazo.html",5,94,"779cgjjfb7adeefhkotzz"],
+    ["El otro lado de la valla","el-otro-lado-de-la-valla","13-el-otro-lado-de-la-valla.html",5,79,"777777acfikllouzwtqml"],
+    ["El perfume de Agustina","el-perfume-de-agustina","14-el-perfume-de-agustina.html",5,88,"7777778acfhknqsuwyull"],
+    ["Idas y vueltas","idas-y-vueltas","15-idas-y-vueltas.html",5,92,"777777afkjgehjlllmqss"],
+    ["El primer espermatozoide","el-primer-espermatozoide","16-el-primer-espermatozoide.html",4,99,"77778acfgikllllnpsvyz"],
+    ["Hasta mañana","hasta-manana","17-hasta-manana.html",5,96,"7777778bdhljheeefjoyz"],
+    ["Cuidado con lo que deseas","cuidado-con-lo-que-deseas","18-cuidado-con-lo-que-deseas.html",5,94,"7777789bdegikllosssxz"],
+    ["¿Tenés más de esto, gordito?","tenes-mas-de-esto-gordito","19-tenes-mas-de-esto-gordito.html",5,94,"77778aceeeeegkllquxzz"],
+    ["La búsqueda del tesoro","la-busqueda-del-tesoro","20-la-busqueda-del-tesoro.html",5,88,"777779cfilpssssssswzz"],
+    ["Un sueño de hongos","un-sueno-de-hongos","21-un-sueno-de-hongos.html",7,94,"7777778adeeeeegjoswzz"],
+    ["La reconstrucción","la-reconstruccion","22-la-reconstruccion.html",4,96,"779bdeca87779bdeehszz"],
+    ["Toda esta gente","toda-esta-gente","23-toda-esta-gente.html",5,96,"78bfhkllosqolmoqsuxzz"],
+    ["La frutilla del postre","la-frutilla-del-postre","24-la-frutilla-del-postre.html",3,81,"edb97777acfhikpuzxuss"],
+    ["Todos van a darme una lección","todos-van-a-darme-una-leccion","25-todos-van-a-darme-una-leccion.html",3,97,"lljhehlpsqnllllmquxzz"],
+    ["Nunca supe que se llamaba Guzmán","nunca-supe-que-se-llamaba-guzman","26-nunca-supe-que-se-llamaba-guzman.html",3,63,"7777779bcemtytnllllll"],
+    ["Te quedás cuidando lo que yo más quiero","te-quedas-cuidando-lo-que-yo-mas-quiero","27-te-quedas-cuidando-lo-que-yo-mas-quiero.html",3,82,"77778acegiknpsuwzzzzz"],
+    ["Bromas que terminan mal","bromas-que-terminan-mal","28-bromas-que-terminan-mal.html",3,94,"77aeilnprrmhgkosuwyzz"],
+    ["Un hombre grosero","un-hombre-grosero","29-un-hombre-grosero.html",4,91,"777777778bdeeimruwyzz"],
+    ["El hermano de mi amigo fue a la guerra","el-hermano-de-mi-amigo-fue-a-la-guerra","30-el-hermano-de-mi-amigo-fue-a-la-guerra.html",2,94,"7778acegijlnoqrtvxyzz"],
+    ["Un hombre sensato","un-hombre-sensato","31-un-hombre-sensato.html",5,71,"eeeeeeehjlllhenwxvtss"],
+    ["Milo y Malena","milo-y-malena","32-milo-y-malena.html",7,82,"004777aceeegilqvywtol"],
+    ["Papá, ¿estás orgulloso de mí?","papa-estas-orgulloso-de-mi","33-papa-estas-orgulloso-de-mi.html",11,87,"77aegjlpsnggjmoqswzol"]
+  ]},
+  {nombre:"125. Una playlist de cuentos", corto:"Casciari, Playlist", carpeta:"casciari-site/125-una-playlist-de-cuentos/", cuentos:[
+    ["Memorias de un jugador de rugby","memorias-de-un-jugador-de-rugby","001-memorias-de-un-jugador-de-rugby.html",4,92,"77777789bdegiklnpqsss"],
+    ["La luna por veinte dólares","la-luna-por-veinte-dolares","002-la-luna-por-veinte-dolares.html",4,92,"77777789abdedca98afkl"],
+    ["El cajón secreto","el-cajon-secreto","003-el-cajon-secreto.html",4,92,"779bdeeeehlpsuvxywrnl"],
+    ["El celular de Hansel y Gretel","el-celular-de-hansel-y-gretel","004-el-celular-de-hansel-y-gretel.html",3,75,"77777777779abceeeeeee"],
+    ["Tetas","tetas","005-tetas.html",3,74,"777779acdhlqtvxyuqmll"],
+    ["No me importa el fútbol","no-me-importa-el-futbol","006-no-me-importa-el-futbol.html",4,97,"77777777779aceeeeglrs"],
+    ["El abuelo facho","el-abuelo-facho","007-el-abuelo-facho.html",4,58,"77aceeeeegikkifeeeeee"],
+    ["Primera noche en Buenos Aires","primera-noche-en-buenos-aires","008-primera-noche-en-buenos-aires.html",4,97,"778acegjlnprssssuxzzz"],
+    ["A veces es Finlandia","a-veces-es-finlandia","009-a-veces-es-finlandia.html",4,57,"lllnrvzywutqnjgfhjlll"],
+    ["Backstage de un milagro","backstage-de-un-milagro","010-backstage-de-un-milagro.html",3,82,"779ceeefjmpruxxtpkgee"],
+    ["Algo para recordar","algo-para-recordar","011-algo-para-recordar.html",3,81,"77779bdfgikmoqsuvxzzz"],
+    ["La máquina de escribir","la-maquina-de-escribir","012-la-maquina-de-escribir.html",4,74,"77789bceeeeeeeeeeeeee"],
+    ["El aburrido del casamiento","el-aburrido-del-casamiento","013-el-aburrido-del-casamiento.html",3,94,"7777777777779abdeeeee"],
+    ["El intermediario","el-intermediario","014-el-intermediario.html",4,97,"77bgljigefghiklnqtwzz"],
+    ["La edad de los países","la-edad-de-los-paises","015-la-edad-de-los-paises.html",4,98,"777777777778acdeeeeee"],
+    ["Acordarse y olvidarse","acordarse-y-olvidarse","016-acordarse-y-olvidarse.html",3,86,"7777777777777777ekrss"],
+    ["La culpa fue de Dustin Hoffman","la-culpa-fue-de-dustin-hoffman","017-la-culpa-fue-de-dustin-hoffman.html",3,61,"7789bdhkosuwyywtromll"],
+    ["En Europa no se consigue","en-europa-no-se-consigue","018-en-europa-no-se-consigue.html",4,72,"77777777779cehjllllll"],
+    ["La tarántula","la-tarantula","019-la-tarantula.html",3,84,"779bdfgiklnoqstvxyzzz"],
+    ["Messi es un perro","messi-es-un-perro","020-messi-es-un-perro.html",3,93,"777777acdb97acfhkllll"],
+    ["Lejos del dolor y de la fiesta","lejos-del-dolor-y-de-la-fiesta","021-lejos-del-dolor-y-de-la-fiesta.html",3,91,"7779bdeeegjlnqtvyzzzz"],
+    ["Una madre extrovertida","una-madre-extrovertida","022-una-madre-extrovertida.html",3,70,"77777779bdfjmqrpomlll"],
+    ["La leyenda del Negro Sánchez","la-leyenda-del-negro-sanchez","023-la-leyenda-del-negro-sanchez.html",4,78,"eeeefhjlf9bipwxurolll"],
+    ["Sesenta mil pesos argentinos","sesenta-mil-pesos-argentinos","024-sesenta-mil-pesos-argentinos.html",3,86,"7779bddca877777bglqss"],
+    ["Canelones","canelones","025-canelones.html",3,82,"777acfhkmoprtvwyywtss"],
+    ["Pelea por el apellido","pelea-por-el-apellido","026-pelea-por-el-apellido.html",4,88,"777777789bdeilosqomll"],
+    ["Mauro, mi enemigo","mauro-mi-enemigo","027-mauro-mi-enemigo.html",4,97,"7779aceeeeeegijlnprss"],
+    ["Una foto con mi padre","una-foto-con-mi-padre","028-una-foto-con-mi-padre.html",3,75,"eeeeefghjklmnpqrrpnll"],
+    ["Los veinticinco de mayo","los-veinticinco-de-mayo","029-los-veinticinco-de-mayo.html",3,90,"77777777777adfhjkllll"],
+    ["Una década flaca","una-decada-flaca","030-una-decada-flaca.html",3,63,"777779acehlorrpnlllll"],
+    ["La alarma inesperada","la-alarma-inesperada","031-la-alarma-inesperada.html",4,64,"7789bdfhikmrvzwusssss"],
+    ["La foto del presidente Wasmosy","la-foto-del-presidente-wasmosy","032-la-foto-del-presidente-wasmosy.html",3,44,"7778acekprpomlllljgee"],
+    ["Últimas palabras en un ascensor","ultimas-palabras-en-un-ascensor","033-ultimas-palabras-en-un-ascensor.html",3,34,"lllllljhfecb9879abdee"],
+    ["Mi primer asalto","mi-primer-asalto","034-mi-primer-asalto.html",3,79,"778acegijlnoqsssspiee"],
+    ["El hermano de mi amigo fue a la guerra","el-hermano-de-mi-amigo-fue-a-la-guerra-playlist","035-el-hermano-de-mi-amigo-fue-a-la-guerra.html",3,95,"7777778adeghjkmoruxzz"],
+    ["De chico arruinaba las fotos","de-chico-arruinaba-las-fotos","036-de-chico-arruinaba-las-fotos.html",4,90,"779cegiklllllllptxzzz"],
+    ["El colmo de un campesino","el-colmo-de-un-campesino","037-el-colmo-de-un-campesino.html",4,82,"7777777778acegijljhfe"],
+    ["La madre de las desgracias","la-madre-de-las-desgracias","038-la-madre-de-las-desgracias.html",4,99,"eeeeeeeeeegikmpruwyzz"],
+    ["Un belga en casa","un-belga-en-casa","039-un-belga-en-casa.html",3,84,"77777789bdegijlnoqsss"],
+    ["¿Un maté pour moi?","un-mate-pour-moi","040-un-mate-pour-moi.html",4,87,"77778aceeeeeeefhijkll"],
+    ["Una visita a la casa natal","una-visita-a-la-casa-natal","041-una-visita-a-la-casa-natal.html",3,94,"777777779cfilllllllll"],
+    ["La escondida con los padres","la-escondida-con-los-padres","042-la-escondida-con-los-padres.html",3,73,"778aceeeehkmpsrponlll"],
+    ["¿Me agregás como amiga?","me-agregas-como-amiga","043-me-agregas-como-amiga.html",4,67,"eegjloqsokgglprpomlll"],
+    ["Me hago cargo","me-hago-cargo","044-me-hago-cargo.html",3,56,"77777779bddb978abdeee"],
+    ["Teoría de los horóscopos","teoria-de-los-horoscopos","045-teoria-de-los-horoscopos.html",3,72,"777777777778abcddb977"],
+    ["Encuentro con un caradeforme","encuentro-con-un-caradeforme","046-encuentro-con-un-caradeforme.html",3,82,"7777778aceghjkmnpqsss"],
+    ["¿Cuándo voy a ser grande?","cuando-voy-a-ser-grande","047-cuando-voy-a-ser-grande.html",4,100,"777777777779acdfhjlll"],
+    ["A veces creo que soy uruguayo","a-veces-creo-que-soy-uruguayo","048-a-veces-creo-que-soy-uruguayo.html",3,89,"7777777777777777cipss"],
+    ["La guerra para los niños","la-guerra-para-los-ninos","049-la-guerra-para-los-ninos.html",3,96,"7777778aceeeeeefgijll"],
+    ["Una relación padre e hija","una-relacion-padre-e-hija","050-una-relacion-padre-e-hija.html",3,67,"777777779bdeeeeeeeeee"],
+    ["Antes los autos eran gente","antes-los-autos-eran-gente","051-antes-los-autos-eran-gente.html",3,97,"77777777777777777elss"],
+    ["Los consejos de don Marcos","los-consejos-de-don-marcos","052-los-consejos-de-don-marcos.html",4,75,"7779bdfhjlllmoqrpnlll"],
+    ["Ojalá seamos el pianista","ojala-seamos-el-pianista","053-ojala-seamos-el-pianista.html",2,80,"eeeeeeeegkosxywtqolll"],
+    ["Una canción de cuna","una-cancion-de-cuna","054-una-cancion-de-cuna.html",4,70,"777777777777bfkllllll"],
+    ["Carta para Hugo Laurencena","carta-para-hugo-laurencena","055-carta-para-hugo-laurencena.html",4,81,"779ceeeegikmoqrqmjfee"],
+    ["Teoría sobre las encuestas","teoria-sobre-las-encuestas","056-teoria-sobre-las-encuestas.html",2,81,"77789bcddba879abdeeee"],
+    ["El amor de los metalampos","el-amor-de-los-metalampos","057-el-amor-de-los-metalampos.html",3,97,"001469bdfhikmnprsvxzz"],
+    ["Huéspedes y anfitriones","huespedes-y-anfitriones","058-huespedes-y-anfitriones.html",5,42,"eegikmpsvzzzywurlfa77"],
+    ["Buscando la fórmula perfecta","buscando-la-formula-perfecta","059-buscando-la-formula-perfecta.html",3,78,"77777777789abcehlpsss"],
+    ["Dos alemanes quedan para cenar","dos-alemanes-quedan-para-cenar","060-dos-alemanes-quedan-para-cenar.html",3,61,"llkhfeeeegkosxyvrolll"],
+    ["La loca Raquel","la-loca-raquel","061-la-loca-raquel.html",4,94,"eeeeeeca89cfilmoprsss"],
+    ["Todos del mismo lado del mostrador","todos-del-mismo-lado-del-mostrador","062-todos-del-mismo-lado-del-mostrador.html",2,91,"7777789abdefhjlnoqsss"],
+    ["La trampa de McCracken","la-trampa-de-mccracken","063-la-trampa-de-mccracken.html",3,91,"77779abdeeeeeeeeefhkl"],
+    ["Los veranos sin los padres","los-veranos-sin-los-padres","064-los-veranos-sin-los-padres.html",3,96,"7779bdeeeeeghikllllll"],
+    ["Estamos perdiendo los papeles","estamos-perdiendo-los-papeles","065-estamos-perdiendo-los-papeles.html",3,74,"7777777789bceeeeeeeee"],
+    ["Nunca le abras la puerta a un chino","nunca-le-abras-la-puerta-a-un-chino","066-nunca-le-abras-la-puerta-a-un-chino.html",4,86,"779dgkllllnpstvxyxtol"],
+    ["Tarifa plana de porro","tarifa-plana-de-porro","067-tarifa-plana-de-porro.html",4,90,"777779bceeeeeeghjklll"],
+    ["Alguna leyenda nueva","alguna-leyenda-nueva","068-alguna-leyenda-nueva.html",3,75,"7789bceeeeeefgijkllll"],
+    ["La revancha","la-revancha","069-la-revancha.html",4,86,"eca7beilnprqmifiotyzz"],
+    ["El gran secreto de mi vida","el-gran-secreto-de-mi-vida","070-el-gran-secreto-de-mi-vida.html",3,64,"7777789bcdiovyurnllll"],
+    ["Diez punto seis segundos","diez-punto-seis-segundos","071-diez-punto-seis-segundos.html",4,89,"eeeeeeeghjlmopqstvxzz"],
+    ["Pajaritos en jaula gigante","pajaritos-en-jaula-gigante","072-pajaritos-en-jaula-gigante.html",3,67,"7778cgjkigeghjkllllll"],
+    ["Podés estar matando un mundo","podes-estar-matando-un-mundo","073-podes-estar-matando-un-mundo.html",3,81,"7777779bdfilpstvwyzzz"],
+    ["Una metáfora frutal","una-metafora-frutal","074-una-metafora-frutal.html",3,88,"7777777779bcefhikkife"],
+    ["A los jóvenes de ayer","a-los-jovenes-de-ayer","075-a-los-jovenes-de-ayer.html",4,62,"777777777beiljigffikl"],
+    ["Mientras todo el mundo dice «uh»","mientras-todo-el-mundo-dice-uh","076-mientras-todo-el-mundo-dice-uh.html",4,82,"778aceeeeeehjlosvzzzz"],
+    ["Teníamos un juguete","teniamos-un-juguete","077-teniamos-un-juguete.html",3,81,"7779bdfhjllllmpsvyzzz"],
+    ["Un homenaje a mis cuadernos","un-homenaje-a-mis-cuadernos","078-un-homenaje-a-mis-cuadernos.html",4,82,"777777789acdgjnqromll"],
+    ["Las caras en los sueños","las-caras-en-los-suenos","079-las-caras-en-los-suenos.html",4,80,"7777777777777aeilllll"],
+    ["Mundo viejo, mundo nuevo","mundo-viejo-mundo-nuevo","080-mundo-viejo-mundo-nuevo.html",4,74,"7779aceeeeeeeeeeeeeee"],
+    ["Petit alzhéimer","petit-alzheimer","081-petit-alzheimer.html",4,85,"7777777777777bfkpssss"],
+    ["El amor es una goma elástica","el-amor-es-una-goma-elastica","082-el-amor-es-una-goma-elastica.html",4,98,"77777789abcefgijkouzz"],
+    ["La rana hervida en la olla","la-rana-hervida-en-la-olla","083-la-rana-hervida-en-la-olla.html",4,56,"777777beiljigeeeeeeee"],
+    ["El gracioso es una lacra social","el-gracioso-es-una-lacra-social","084-el-gracioso-es-una-lacra-social.html",4,60,"78beeeefghijkkjihfeee"],
+    ["Dos maneras de saltar la banca","dos-maneras-de-saltar-la-banca","085-dos-maneras-de-saltar-la-banca.html",4,94,"77777adeeeeeefikmprss"],
+    ["El uno para el otro","el-uno-para-el-otro","086-el-uno-para-el-otro.html",4,82,"7777777cimnprsuvwyzzz"],
+    ["Los hinchas de Borges","los-hinchas-de-borges","087-los-hinchas-de-borges.html",4,99,"7777777777777778acdee"],
+    ["Mis recuerdos con famosos","mis-recuerdos-con-famosos","088-mis-recuerdos-con-famosos.html",4,97,"7777789bdeeeeeeghjkll"],
+    ["Paranoias del nuevo rico","paranoias-del-nuevo-rico","089-paranoias-del-nuevo-rico.html",3,95,"lllhda89bdeeeeeefhjkl"],
+    ["Charlas con mi hemisferio derecho","charlas-con-mi-hemisferio-derecho","090-charlas-con-mi-hemisferio-derecho.html",3,84,"eeeeeeeeeeeeeilpsssss"],
+    ["Debo caretear paternidad","debo-caretear-paternidad","091-debo-caretear-paternidad.html",3,47,"7779bceghiklkihgfeeee"],
+    ["La sorpresa de Lelé","la-sorpresa-de-lele","092-la-sorpresa-de-lele.html",3,51,"eeeeefhiknruyxvtsssss"],
+    ["Antes me llamaban bloguero","antes-me-llamaban-bloguero","093-antes-me-llamaban-bloguero.html",3,62,"77777777777789bcdeeee"],
+    ["Juguetes","juguetes","094-juguetes.html",3,64,"eedca89dgkosoje9afkll"],
+    ["Fiestas del hemisferio norte","fiestas-del-hemisferio-norte","095-fiestas-del-hemisferio-norte.html",4,95,"7777777777789bdejnrss"],
+    ["La estrategia del banderín","la-estrategia-del-banderin","096-la-estrategia-del-banderin.html",4,94,"eeeeeeeeegjlnprtvxyzz"],
+    ["La noticia no es el perro","la-noticia-no-es-el-perro","097-la-noticia-no-es-el-perro.html",4,89,"7778aceeeeeeeeeegikll"],
+    ["Blanco en la nariz","blanco-en-la-nariz","098-blanco-en-la-nariz.html",3,96,"77777777777779cfhklll"],
+    ["Los justos","los-justos","099-los-justos.html",4,83,"7777777778abcdfimqsss"],
+    ["El alma de las fiestas","el-alma-de-las-fiestas","100-el-alma-de-las-fiestas.html",3,58,"77777777afkkjigfeeeee"],
+    ["La muerte del gemelo","la-muerte-del-gemelo","101-la-muerte-del-gemelo.html",3,66,"777777778bdgilnprssss"],
+    ["Vos no sos el Gordo","vos-no-sos-el-gordo","102-vos-no-sos-el-gordo.html",3,66,"7777777cinssssrqomlll"],
+    ["Los placeres del nieto","los-placeres-del-nieto","103-los-placeres-del-nieto.html",4,0,""],
+    ["Elogio a la punta de la lengua","elogio-a-la-punta-de-la-lengua","104-elogio-a-la-punta-de-la-lengua.html",3,77,"7777778aceeeeeghjllll"],
+    ["La teoría de los guiños","la-teoria-de-los-guinos","105-la-teoria-de-los-guinos.html",3,43,"778abdecb977778acdeee"],
+    ["Papá, ¿estás orgulloso de mí?","papa-estas-orgulloso-de-mi-playlist","106-papa-estas-orgulloso-de-mi.html",4,93,"79dgiknpsssssssuwzwts"],
+    ["Mensaje al chico abajo del pupitre","mensaje-al-chico-abajo-del-pupitre","107-mensaje-al-chico-abajo-del-pupitre.html",3,52,"779ejlllljgeb89cfilll"],
+    ["Chicos muertos","chicos-muertos","108-chicos-muertos.html",3,71,"eeeghjkkjhgefgijkllll"],
+    ["Nunca supe que se llamaba Guzmán","nunca-supe-que-se-llamaba-guzman-playlist","109-nunca-supe-que-se-llamaba-guzman.html",4,68,"7777778abdglrssssssss"],
+    ["Protocolo en el subsuelo","protocolo-en-el-subsuelo","110-protocolo-en-el-subsuelo.html",4,67,"eeefhikkhfgknrplgc877"],
+    ["Bienvenido al club","bienvenido-al-club","111-bienvenido-al-club.html",4,97,"77777779acdeeeehlpsss"],
+    ["Puro cuento","puro-cuento","112-puro-cuento.html",3,43,"7777789bdedcba9877777"],
+    ["Dígame dónde hay un quiosco","digame-donde-hay-un-quiosco","113-digame-donde-hay-un-quiosco.html",3,36,"7777789bcdedca9877777"],
+    ["Las dos promesas","las-dos-promesas","114-las-dos-promesas.html",4,82,"779aceeeeejosuwyzzzzz"],
+    ["Lo mejor es no hacer nada","lo-mejor-es-no-hacer-nada","115-lo-mejor-es-no-hacer-nada.html",3,86,"77777778abdeeeeeeeeee"],
+    ["Un forúnculo","un-forunculo","116-un-forunculo.html",3,86,"77777779abdeeeeeeeeee"],
+    ["Nostalgia del presente","nostalgia-del-presente","117-nostalgia-del-presente.html",4,75,"eeeeeedb98gptvyywusss"],
+    ["Diez consejos para el niño poeta","diez-consejos-para-el-nino-poeta","118-diez-consejos-para-el-nino-poeta.html",3,90,"77777777777779begjlll"],
+    ["Una novela involuntaria","una-novela-involuntaria","119-una-novela-involuntaria.html",3,74,"779dhllllllnoqsokgeee"],
+    ["El milagro de los pueblos","el-milagro-de-los-pueblos","120-el-milagro-de-los-pueblos.html",3,79,"77777777779acdegijlll"],
+    ["Miedo a ser enterrado vivo","miedo-a-ser-enterrado-vivo","121-miedo-a-ser-enterrado-vivo.html",3,82,"eedba87behlostvwxzzzz"],
+    ["Tiempos de perdón escaso","tiempos-de-perdon-escaso","122-tiempos-de-perdon-escaso.html",3,23,"eefjmqssssssrqonmllll"],
+    ["Los dos Rulfos","los-dos-rulfos","123-los-dos-rulfos.html",3,78,"777778acegjmprrpomlll"],
+    ["Un lector se murió de muerte natural","un-lector-se-murio-de-muerte-natural","124-un-lector-se-murio-de-muerte-natural.html",4,58,"77bfjmoqsuwzxvtrpnlll"],
+    ["Basdala","basdala","125-basdala.html",4,99,"lllkigehlprpmlllnrvzz"]
+  ]},
+  {nombre:"100 covers de cuentos clásicos", corto:"Casciari, Covers", carpeta:"casciari-site/100-covers-de-cuentos-clasicos/", cuentos:[
+    ["En el bosque","en-el-bosque","001-en-el-bosque.html",3,99,"778acefhjkmoprtvwyzzz","Ryūnosuke Akutagawa"],
+    ["La mujer alta","la-mujer-alta","002-la-mujer-alta.html",3,97,"77beiljhgehknqtuwxyzz","Pedro Antonio de Alarcón"],
+    ["Una muerte en la familia","una-muerte-en-la-familia","003-una-muerte-en-la-familia.html",4,98,"77779abdefhjknpsuxzzz","Miriam Allen deFord"],
+    ["El conde Drácula","el-conde-dracula","004-el-conde-dracula.html",4,91,"779cegiklnpqstvwyzzzz","Woody Allen"],
+    ["El traje nuevo del emperador","el-traje-nuevo-del-emperador","005-el-traje-nuevo-del-emperador.html",3,80,"77aceghjkmnpqsuvxzzzz","Hans Christian Andersen"],
+    ["Todo movimiento es cacería","todo-movimiento-es-caceria","006-todo-movimiento-es-caceria.html",4,90,"7779bdeeefhjlortwzzzz","María Teresa Andruetto"],
+    ["Del que no se casa","del-que-no-se-casa","007-del-que-no-se-casa.html",3,77,"777778acegikmnoqrssss","Roberto Arlt"],
+    ["El carnero","el-carnero","008-el-carnero.html",3,88,"7779bdfhjllllmortwyzz","Isaac Asimov"],
+    ["Fe de ratas","fe-de-ratas","009-fe-de-ratas.html",3,92,"7778abdeeeegjmqtwzzzz","Jorge Asís"],
+    ["El beso","el-beso","010-el-beso.html",4,92,"77777779acegjmortwyzz","Gustavo Adolfo Bécquer"],
+    ["Enoch Soames","enoch-soames","011-enoch-soames.html",4,87,"77777778acfhjlortwyzz","Max Beerbohm"],
+    ["Los pocillos","los-pocillos","012-los-pocillos.html",3,99,"7779bdfhiklmopqsuwyzz","Mario Benedetti"],
+    ["La noche de los feos","la-noche-de-los-feos","013-la-noche-de-los-feos.html",3,88,"77adeeeefhjkmortwyzzz","Mario Benedetti"],
+    ["La media hora de Sebastián Constantino","la-media-hora-de-sebastian-constantino","014-la-media-hora-de-sebastian-constantino.html",3,98,"778acegilllloqsuwxzzz","Rafael Bernal"],
+    ["El golpe de gracia","el-golpe-de-gracia","015-el-golpe-de-gracia.html",3,82,"77789bcefhjlortvxzzzz","Ambrose Bierce"],
+    ["Margarita o el poder de la farmacopea","margarita-o-el-poder-de-la-farmacopea","016-margarita-o-el-poder-de-la-farmacopea.html",3,91,"7777778acefhiklosvyzz","Adolfo Bioy Casares"],
+    ["El Evangelio según Marcos","el-evangelio-segun-marcos","017-el-evangelio-segun-marcos.html",3,99,"777779befhikmnpruwyzz","Jorge Luis Borges"],
+    ["La forma de la espada","la-forma-de-la-espada","018-la-forma-de-la-espada.html",3,99,"7778acegikjhfgkosvyzz","Jorge Luis Borges"],
+    ["El encuentro","el-encuentro","019-el-encuentro.html",4,61,"7778acegilpuyxwusssss","Jorge Luis Borges"],
+    ["La tercera expedición","la-tercera-expedicion","020-la-tercera-expedicion.html",4,92,"eeeeeeeeeeeca89iqyxus","Ray Bradbury"],
+    ["Vendrán lluvias suaves","vendran-lluvias-suaves","021-vendran-lluvias-suaves.html",3,88,"778acfjnsqomllloswzzz","Ray Bradbury"],
+    ["Esse est percipi","esse-est-percipi","022-esse-est-percipi.html",3,62,"eeeeeeghjloruxywvtsss","Honorio Bustos Domecq (Borges y Bioy Casares)"],
+    ["La capa","la-capa","023-la-capa.html",3,81,"eeeeeeegjllllloruxzzz","Dino Buzzati"],
+    ["Ahora debería reírme, si no estuviera muerto","ahora-deberia-reirme-si-no-estuviera-muerto","024-ahora-deberia-reirme-si-no-estuviera-muerto.html",3,92,"78abdeeeeefhikmnpqsss","Angela Carter (recopiladora)"],
+    ["Parece una pavada","parece-una-pavada","025-parece-una-pavada.html",4,89,"eeca89dgkllllnpruwzzz","Raymond Carver"],
+    ["La madre de Ernesto","la-madre-de-ernesto","026-la-madre-de-ernesto.html",3,96,"eeeeeeefhjllllmqtxzzz","Abelardo Castillo"],
+    ["El candelabro de plata","el-candelabro-de-plata","027-el-candelabro-de-plata.html",4,99,"7779bcefhikllllnqtwzz","Abelardo Castillo"],
+    ["Patrón","patron","028-patron.html",4,98,"eeeeeefilnqsssssuwyzz","Abelardo Castillo"],
+    ["El billete de la lotería","el-billete-de-la-loteria","029-el-billete-de-la-loteria.html",3,78,"779cfgikmnprsvxzxusss","Antón Chéjov"],
+    ["Historia de una hora","historia-de-una-hora","030-historia-de-una-hora.html",3,86,"777adhkllllllllpsvyzz","Kate Chopin"],
+    ["Rubí y el lago danzante","rubi-y-el-lago-danzante","031-rubi-y-el-lago-danzante.html",4,70,"779begjlmnpqrssssssss","Marcelo Cohen"],
+    ["La salud de los enfermos","la-salud-de-los-enfermos","032-la-salud-de-los-enfermos.html",3,96,"eeeeefhjllllllmoqswzz","Julio Cortázar"],
+    ["Carta a una señorita en París","carta-a-una-senorita-en-paris","033-carta-a-una-senorita-en-paris.html",3,97,"778acdfgijllllmpswzzz","Julio Cortázar"],
+    ["La cata de vino","la-cata-de-vino","034-la-cata-de-vino.html",4,88,"779eillllmnprsuvwyzzz","Roald Dahl"],
+    ["Cordero asado","cordero-asado","035-cordero-asado.html",3,96,"779bdhkosqommoqsuwxzz","Roald Dahl"],
+    ["La Virgen de la tosquera","la-virgen-de-la-tosquera","036-la-virgen-de-la-tosquera.html",3,88,"7778acdfgijlmoqsvxzzz","Mariana Enriquez"],
+    ["El pelo de la Virgen","el-pelo-de-la-virgen","037-el-pelo-de-la-virgen.html",3,67,"779bdfhjknrvyxvssssss","Federico Falco"],
+    ["Una rosa para Emilia","una-rosa-para-emilia","038-una-rosa-para-emilia.html",3,94,"78adeeefikkigfjotyzzz","William Faulkner"],
+    ["Dos hilitos de sangre","dos-hilitos-de-sangre","039-dos-hilitos-de-sangre.html",3,70,"eeeeefghjklpswzxvtsss","Rodolfo Enrique Fogwill"],
+    ["Yoli de Bianchetti","yoli-de-bianchetti","040-yoli-de-bianchetti.html",4,66,"eeeeegjmoqsssssrqomll","Roberto Fontanarrosa"],
+    ["Destino de mujer","destino-de-mujer","041-destino-de-mujer.html",3,76,"777779behkmnpqsssssss","Roberto Fontanarrosa"],
+    ["El clac de Sarmiento","el-clac-de-sarmiento","042-el-clac-de-sarmiento.html",3,67,"777777adhknqtwzwtohee","Fray Mocho"],
+    ["El puente del troll","el-puente-del-troll","043-el-puente-del-troll.html",4,88,"eefhjlnoprspmjghntzzz","Neil Gaiman"],
+    ["Un final para Adán y Eva","un-final-para-adan-y-eva","044-un-final-para-adan-y-eva.html",3,97,"778aceeejnrtuvwyzzzzz","Griselda Gambaro"],
+    ["Algo muy grave va a suceder en este pueblo","algo-muy-grave-va-a-suceder-en-este-pueblo","045-algo-muy-grave-va-a-suceder-en-este-pueblo.html",4,89,"777778abdehkmprtvxzzz","Gabriel García Márquez"],
+    ["El rastro de tu sangre en la nieve","el-rastro-de-tu-sangre-en-la-nieve","046-el-rastro-de-tu-sangre-en-la-nieve.html",4,77,"7779acegiklllnqtwzzzz","Gabriel García Márquez"],
+    ["Wakefield","wakefield","047-wakefield.html",4,89,"779cehjkigehlosuwxzzz","Nathaniel Hawthorne"],
+    ["El toque de oro","el-toque-de-oro","048-el-toque-de-oro.html",4,62,"77beeeehmquzwtqnkgc87","Nathaniel Hawthorne"],
+    ["La fiesta ajena","la-fiesta-ajena","049-la-fiesta-ajena.html",4,92,"7779bcegikkigejnswzzz","Liliana Heker"],
+    ["El regalo de los Reyes Magos","el-regalo-de-los-reyes-magos","050-el-regalo-de-los-reyes-magos.html",3,99,"77778abcefhjkmprtwyzz","O. Henry"],
+    ["La última hoja","la-ultima-hoja","051-la-ultima-hoja.html",3,96,"7778acehlprpomnruxzzz","O. Henry"],
+    ["El hombre que escribía libros en su cabeza","el-hombre-que-escribia-libros-en-su-cabeza","052-el-hombre-que-escribia-libros-en-su-cabeza.html",3,96,"77789bdeeeeegijlnprss","Patricia Highsmith"],
+    ["La lotería","la-loteria","053-la-loteria.html",3,87,"7777789bdegiknrvzzzzz","Shirley Jackson"],
+    ["Camilo","camilo","054-camilo.html",3,99,"7789bdeeeeeeeefkotyzz","Shirley Jackson"],
+    ["La pata de mono","la-pata-de-mono","055-la-pata-de-mono.html",3,98,"778abdfhikllllmprtwyz","W. W. Jacobs"],
+    ["Antártida","antartida","056-antartida.html",3,71,"778adeeeeeglqwzzzzzzz","Claire Keegan"],
+    ["Un agujero en la pared","un-agujero-en-la-pared","057-un-agujero-en-la-pared.html",4,86,"7777778acfgiknqsvyzzz","Etgar Keret"],
+    ["La penúltima vez que fui hombre bala","la-penultima-vez-que-fui-hombre-bala","058-la-penultima-vez-que-fui-hombre-bala.html",4,71,"7779bdfhikmpsuxxuqnll","Etgar Keret"],
+    ["El asesino","el-asesino","059-el-asesino.html",3,82,"eeegijlnprsssstwyxuss","Stephen King"],
+    ["Servir al hombre","servir-al-hombre","060-servir-al-hombre.html",3,99,"eeeeeeeeeeeehjmpswzzz","Damon Knight"],
+    ["El falso autoestop","el-falso-autoestop","061-el-falso-autoestop.html",4,90,"777778bdfhikmoqrtwyzz","Milan Kundera"],
+    ["El hambre de los muertos","el-hambre-de-los-muertos","062-el-hambre-de-los-muertos.html",4,98,"eeeeeefhjkmnoqrtvxzzz","Alberto Laiseca"],
+    ["La canción que cantábamos todos los días","la-cancion-que-cantabamos-todos-los-dias","063-la-cancion-que-cantabamos-todos-los-dias.html",3,71,"778cgkllllllnrwyuqmll","Luciano Lamberti"],
+    ["Cómo se salvó el mundo","como-se-salvo-el-mundo","064-como-se-salvo-el-mundo.html",3,62,"778acfhkllloswzxvtsss","Stanislaw Lem"],
+    ["Felicidad clandestina","felicidad-clandestina","065-felicidad-clandestina.html",3,70,"77778bdgjlnprrpnljgee","Clarice Lispector"],
+    ["La lluvia de fuego","la-lluvia-de-fuego","066-la-lluvia-de-fuego.html",3,94,"eeeeeeimpsqommoqsuwzz","Leopoldo Lugones"],
+    ["Amor en Colonia","amor-en-colonia","067-amor-en-colonia.html",4,84,"777777adfhjmpsvzzzzzz","Pedro Mairal"],
+    ["Recuerdo del 2030","recuerdo-del-2030","068-recuerdo-del-2030.html",4,88,"77779bdfjmqrnkhfmszzz","Pedro Mairal"],
+    ["La mujer del almacén","la-mujer-del-almacen","069-la-mujer-del-almacen.html",4,88,"779bdeghjkmnprsuwyzzz","Katherine Mansfield"],
+    ["Domingo de carne","domingo-de-carne","070-domingo-de-carne.html",4,88,"7778abdeeefhjlorvyzzz","Javier Marías"],
+    ["La miopía de Rodríguez","la-miopia-de-rodriguez","071-la-miopia-de-rodriguez.html",3,85,"7777789bcdehjmorrpnll","Leo Maslíah"],
+    ["El collar de diamantes","el-collar-de-diamantes","072-el-collar-de-diamantes.html",4,92,"777777agllllnpsuxzzzz","Guy de Maupassant"],
+    ["Idilio","idilio","073-idilio.html",4,97,"7779aceeeeegiknruyzzz","Guy de Maupassant"],
+    ["La perla","la-perla","074-la-perla.html",3,85,"7779behklllllnoqrpkee","Yukio Mishima"],
+    ["Dejar a Matilde","dejar-a-matilde","075-dejar-a-matilde.html",3,85,"77778abdeeeeehknrvzzz","Alberto Moravia"],
+    ["Sobre encontrarse a la chica cien por ciento perfecta","sobre-encontrarse-a-la-chica-cien-por-ciento-perfecta","076-sobre-encontrarse-a-la-chica-cien-por-ciento-perfecta.html",3,93,"eedb88acegikmoprsokge","Haruki Murakami"],
+    ["El espejo","el-espejo","077-el-espejo.html",4,84,"eeca8adgklllloruyxvts","Haruki Murakami"],
+    ["Un hombre bueno es difícil de encontrar","un-hombre-bueno-es-dificil-de-encontrar","078-un-hombre-bueno-es-dificil-de-encontrar.html",4,88,"777779bdfilpstvwyzzzz","Flannery O’Connor"],
+    ["El francotirador","el-francotirador","079-el-francotirador.html",3,98,"eeefgijllllmoprtuwyzz","Liam O’Flaherty"],
+    ["Las fotografías","las-fotografias","080-las-fotografias.html",3,86,"7778abdfhikmprtvxyzzz","Silvina Ocampo"],
+    ["La máscara de la Muerte Roja","la-mascara-de-la-muerte-roja","081-la-mascara-de-la-muerte-roja.html",3,84,"77779bdfhkmpsvyywvuss","Edgar Allan Poe"],
+    ["El barril de amontillado","el-barril-de-amontillado","082-el-barril-de-amontillado.html",3,86,"eeeeefgijkllllnrvzzzz","Edgar Allan Poe"],
+    ["El almohadón de plumas","el-almohadon-de-plumas","083-el-almohadon-de-plumas.html",3,84,"7779bdfilnqsssstvxzzz","Horacio Quiroga"],
+    ["La gallina degollada","la-gallina-degollada","084-la-gallina-degollada.html",4,96,"77aceeeeeeglrtvwyzzzz","Horacio Quiroga"],
+    ["El banquete","el-banquete","085-el-banquete.html",3,95,"77779acdeeeeeghjlpuyz","Julio Ramón Ribeyro"],
+    ["La fuente de la buena fortuna","la-fuente-de-la-buena-fortuna","086-la-fuente-de-la-buena-fortuna.html",4,74,"77779bdegiklllllkihfe","J. K. Rowling"],
+    ["La ventana abierta","la-ventana-abierta","087-la-ventana-abierta.html",4,75,"778acegikmoqruwyxsnll","Saki"],
+    ["Tobermory","tobermory","088-tobermory.html",3,36,"778adglpssssrqommoqss","Saki"],
+    ["Matar a un perro","matar-a-un-perro","089-matar-a-un-perro.html",4,76,"eefgijllllllptxzzzzzz","Samanta Schweblin"],
+    ["Donde su fuego nunca se apagará","donde-su-fuego-nunca-se-apagara","090-donde-su-fuego-nunca-se-apagara.html",3,89,"777777bfjmoqsuwxzzzzz","May Sinclair"],
+    ["El penal más largo del mundo","el-penal-mas-largo-del-mundo","091-el-penal-mas-largo-del-mundo.html",4,88,"eeeeeeeeeeefjnrvzxvts","Osvaldo Soriano"],
+    ["La ley del talión","la-ley-del-talion","092-la-ley-del-talion.html",3,71,"eeehjlllmprtvwyywvtss","Yasutaka Tsutsui"],
+    ["Creo, vieja, que tu hijo la cagó","creo-vieja-que-tu-hijo-la-cago","093-creo-vieja-que-tu-hijo-la-cago.html",4,90,"77777777adgjlnpqsvxzz","Jorge Valdano"],
+    ["El árbol","el-arbol","094-el-arbol.html",4,79,"779cfhkllllpsvyywusss","José Mauro de Vasconcelos"],
+    ["El hombre que debía adivinarle la edad al Diablo","el-hombre-que-debia-adivinarle-la-edad-al-diablo","095-el-hombre-que-debia-adivinarle-la-edad-al-diablo.html",4,88,"eeeca8aeilllllnoqrsss","Javier Villafañe"],
+    ["La cucaracha","la-cucaracha","096-la-cucaracha.html",4,62,"7777778acdinsxwsompss","Javier Villafañe"],
+    ["Harrison Bergeron","harrison-bergeron","097-harrison-bergeron.html",3,77,"778adfhjlnqsvyyxvusss","Kurt Vonnegut"],
+    ["El ruiseñor y la rosa","el-ruisenor-y-la-rosa","098-el-ruisenor-y-la-rosa.html",4,66,"77778behknqtwzxusssss","Oscar Wilde"],
+    ["El Príncipe Feliz","el-principe-feliz","099-el-principe-feliz.html",4,80,"778bdeghjkmnprtxywtss","Oscar Wilde"],
+    ["El pintor Wang-Fô","el-pintor-wang-fo","100-el-pintor-wang-fo.html",3,91,"779dikigehkortuwxzzzz","Marguerite Yourcenar"]
+  ]},
+]},
+{id:"enriquez", nombre:"Mariana Enriquez", pagina:"mariana-site/index.html", dentro:"Enriquez por dentro", libros:[
+  {nombre:"Los peligros de fumar en la cama", corto:"Enriquez", carpeta:"mariana-site/los-peligros-de-fumar-en-la-cama/", cuentos:[
+    ["El desentierro de la angelita","el-desentierro-de-la-angelita","01-el-desentierro-de-la-angelita.html",11,92,"778beee9ekgeeefikqwzz"],
+    ["La Virgen de la tosquera","la-virgen-de-la-tosquera","02-la-virgen-de-la-tosquera.html",17,95,"eeeeeda8aeilllllptxzz"],
+    ["El carrito","el-carrito","03-el-carrito.html",12,98,"015aeehld9hllllllnrwz"],
+    ["El aljibe","el-aljibe","04-el-aljibe.html",20,94,"eeeeeeeeeb7jllllotzvs"],
+    ["Rambla Triste","rambla-triste","05-rambla-triste.html",21,94,"78deeeb98adeehnrlqxvs"],
+    ["El mirador","el-mirador","06-el-mirador.html",14,94,"eeeeefhjllllllorpmsxz"],
+    ["Dónde estás corazón","donde-estas-corazon","07-donde-estas-corazon.html",13,98,"eec98aceeeehklloqsstz"],
+    ["Carne","carne","08-carne.html",10,64,"eeeehjjb9cipxvpjehjll"],
+    ["Ni cumpleaños ni bautismos","ni-cumpleanos-ni-bautismos","09-ni-cumpleanos-ni-bautismos.html",15,94,"7777bhkhehklllljfnyme"],
+    ["Chicos que faltan","chicos-que-faltan","10-chicos-que-faltan.html",26,98,"777779eehllossrolpuzz"],
+    ["Los peligros de fumar en la cama","los-peligros-de-fumar-en-la-cama","11-los-peligros-de-fumar-en-la-cama.html",7,95,"778aceca89ceeeeeejpss"],
+    ["Cuando hablábamos con los muertos","cuando-hablabamos-con-los-muertos","12-cuando-hablabamos-con-los-muertos.html",16,84,"777779deeeefjllloztss"]
+  ]},
+  {nombre:"Las cosas que perdimos en el fuego", corto:"Enriquez", carpeta:"mariana-site/las-cosas-que-perdimos-en-el-fuego/", cuentos:[
+    ["El chico sucio","el-chico-sucio","01-el-chico-sucio.html",34,96,"777aeegkllorqnlhfluxs"],
+    ["La Hostería","la-hosteria","02-la-hosteria.html",18,78,"777777aceeegilloyohls"],
+    ["Los años intoxicados","los-anos-intoxicados","03-los-anos-intoxicados.html",20,92,"7aeb8djjgeeegklllmtzz"],
+    ["La casa de Adela","la-casa-de-adela","04-la-casa-de-adela.html",19,81,"eeaaijfgkllpssvyvqlqs"],
+    ["Pablito clavó un clavito: una evocación del Petiso Orejudo","pablito-clavo-un-clavito-una-evocacion-del-petiso-orejudo","05-pablito-clavo-un-clavito-una-evocacion-del-petiso-orejudo.html",16,97,"eeeeb8aeeefillllllrzz"],
+    ["Tela de araña","tela-de-arana","06-tela-de-arana.html",34,95,"7aeea8cgnrolllllllszl"],
+    ["Fin de curso","fin-de-curso","07-fin-de-curso.html",8,97,"005bfhjljgeilpssssswz"],
+    ["Nada de carne sobre nosotras","nada-de-carne-sobre-nosotras","08-nada-de-carne-sobre-nosotras.html",7,98,"7778adeeeehjllllptxzz"],
+    ["El patio del vecino","el-patio-del-vecino","09-el-patio-del-vecino.html",32,97,"77gh9flllljhegjmpssvz"],
+    ["Bajo el agua negra","bajo-el-agua-negra","10-bajo-el-agua-negra.html",26,97,"eeeeehklllloqssssvzzz"],
+    ["Verde rojo anaranjado","verde-rojo-anaranjado","11-verde-rojo-anaranjado.html",13,94,"7777778aceb8bgkifeens"],
+    ["Las cosas que perdimos en el fuego","las-cosas-que-perdimos-en-el-fuego","12-las-cosas-que-perdimos-en-el-fuego.html",17,98,"eeeeeeglllllnqrollnxz"]
+  ]},
+  {nombre:"Un lugar soleado para gente sombría", corto:"Enriquez", carpeta:"mariana-site/un-lugar-soleado-para-gente-sombria/", cuentos:[
+    ["Mis muertos tristes","mis-muertos-tristes","01-mis-muertos-tristes.html",32,85,"78ceehnri9adeehpuysie"],
+    ["Los pájaros de la noche","los-pajaros-de-la-noche","02-los-pajaros-de-la-noche.html",25,95,"77ad9aeeeeelsle7admxz"],
+    ["La desgracia en la cara","la-desgracia-en-la-cara","03-la-desgracia-en-la-cara.html",34,78,"7afkifeegjllpsswwoouz"],
+    ["Julie","julie","04-julie.html",18,98,"7779eimrplhehklllnsxz"],
+    ["Metamorfosis","metamorfosis","05-metamorfosis.html",16,93,"77779cfjllljhehjllmwz"],
+    ["Un lugar soleado para gente sombría","un-lugar-soleado-para-gente-sombria","06-un-lugar-soleado-para-gente-sombria.html",29,98,"eeeeeefiloqrkd8djfcrz"],
+    ["Los himnos de las hienas","los-himnos-de-las-hienas","07-los-himnos-de-las-hienas.html",21,81,"779cda7beeegjmqtwzngl"],
+    ["Diferentes colores hechos de lágrimas","diferentes-colores-hechos-de-lagrimas","08-diferentes-colores-hechos-de-lagrimas.html",19,60,"778bdgiliggovxsnnrpll"],
+    ["La mujer que sufre","la-mujer-que-sufre","09-la-mujer-que-sufre.html",23,90,"eea7beikfhlpsspmigyts"],
+    ["Cementerio de heladeras","cementerio-de-heladeras","10-cementerio-de-heladeras.html",21,96,"eeeeeegiluukgklloruyz"],
+    ["Un artista local","un-artista-local","11-un-artista-local.html",32,90,"77beee9bhjafllosstxws"],
+    ["Ojos negros","ojos-negros","12-ojos-negros.html",21,98,"778acejossspheefjpvzz"]
+  ]},
+]},
+{id:"schweblin", nombre:"Samanta Schweblin", pagina:"schweblin-site/index.html", dentro:"Schweblin por dentro", libros:[
+  {nombre:"Pájaros en la boca y otros cuentos", corto:"Schweblin", carpeta:"schweblin-site/Pájaros en la boca y otros cuentos/", cuentos:[
+    ["Irman","irman","01 Irman.html",11,88,"777aeilhehkllloruxvml"],
+    ["Conservas","conservas","02 Conservas.html",11,97,"778beeeegjlllllnrvzzz"],
+    ["Mariposas","mariposas","03 Mariposas.html",2,71,"00013578abdehknqtvxzz"],
+    ["Pájaros en la boca","pajaros-en-la-boca","04 Pájaros en la boca.html",15,96,"eglnqsnieeeefilosvxzz"],
+    ["Papá Noel duerme en casa","papa-noel-duerme-en-casa","05 Papá Noel duerme en casa.html",8,83,"7777adeeeegiknrvzvsnl"],
+    ["Mujeres desesperadas","mujeres-desesperadas","06 Mujeres desesperadas.html",11,89,"eeeegjlllmorssstwyxts"],
+    ["El cavador","el-cavador","07 El cavador.html",6,98,"eeeeeeegjllllllpssvzz"],
+    ["Matar a un perro","matar-a-un-perro","08 Matar a un perro.html",8,90,"eehknqrpnllllnqswzwts"],
+    ["Hacia la alegre civilización","hacia-la-alegre-civilizacion","09 Hacia la alegre civilización.html",20,88,"eeeeeehkfeeillnruyxus"],
+    ["Última vuelta","ultima-vuelta","10 Última vuelta.html",3,93,"00013579acehkmqsvxzzz"],
+    ["Agujeros negros","agujeros-negros","11 Agujeros negros.html",14,96,"778beeeefiknrsssolrzz"],
+    ["Mi hermano Walter","mi-hermano-walter","12 Mi hermano Walter.html",6,94,"777779ceeeeeefikllqzz"],
+    ["El hombre sirena","el-hombre-sirena","13 El hombre sirena.html",7,93,"7777778bdeefilorssuyz"],
+    ["La furia de las pestes","la-furia-de-las-pestes","14 La furia de las pestes.html",5,94,"77779ceeeefikllmprvzz"],
+    ["Cabezas contra el asfalto","cabezas-contra-el-asfalto","15 Cabezas contra el asfalto.html",18,93,"lllmqqia778djllllqzle"],
+    ["La medida de las cosas","la-medida-de-las-cosas","16 La medida de las cosas.html",11,95,"77adeeeeeeeegjllpuzzz"],
+    ["Bajo tierra","bajo-tierra","17 Bajo tierra.html",8,97,"77777behjmoqssssqkgwz"],
+    ["La pesada valija de Benavides","la-pesada-valija-de-benavides","18 La pesada valija de Benavides.html",27,91,"eegkllltyussspllluxts"],
+    ["Perdiendo velocidad","perdiendo-velocidad","19 Perdiendo velocidad.html",3,97,"77777777adgknqtuwxzzz"],
+    ["En la estepa","en-la-estepa","20 En la estepa.html",11,89,"78beeeeeeeegikotxxvts"],
+    ["Olingiris","olingiris","21 Olingiris.html",17,98,"7bjjgeeeeeeda8adhkrzz"],
+    ["Un gran esfuerzo","un-gran-esfuerzo","22 Un gran esfuerzo.html",13,94,"79eeeeeeegjmpsvyzzzi7"]
+  ]},
+  {nombre:"Siete casas vacías", corto:"Schweblin", carpeta:"schweblin-site/Siete casas vacías/", cuentos:[
+    ["Nada de todo esto","nada-de-todo-esto","01 Nada de todo esto.html",17,80,"77adeeilllmprtvyxqmrs"],
+    ["Mis padres y mis hijos","mis-padres-y-mis-hijos","02 Mis padres y mis hijos.html",11,93,"eeeefillllmoqsssssvzz"],
+    ["Pasa siempre en esta casa","pasa-siempre-en-esta-casa","03 Pasa siempre en esta casa.html",7,96,"7777779ceeegjmpsssvzz"],
+    ["La respiración cavernaria","la-respiracion-cavernaria","04 La respiración cavernaria.html",68,96,"77degjgllmrfvwrmuwsxz"],
+    ["Cuarenta centímetros cuadrados","cuarenta-centimetros-cuadrados","05 Cuarenta centímetros cuadrados.html",9,93,"7777aeefikheeegjosvzz"],
+    ["Un hombre sin suerte","un-hombre-sin-suerte","06 Un hombre sin suerte.html",12,97,"llllhehjloqssssstwyzz"],
+    ["Salir","salir","07 Salir.html",11,86,"llljgeeeeeegjlnprssss"]
+  ]},
+  {nombre:"El buen mal", corto:"Schweblin", carpeta:"schweblin-site/El buen mal/", cuentos:[
+    ["Bienvenida a la comunidad","bienvenida-a-la-comunidad","01 Bienvenida a la comunidad.html",23,96,"zvkeeeegjlmqfknrstzzs"],
+    ["Un animal fabuloso","un-animal-fabuloso","02 Un animal fabuloso.html",16,98,"eeikheeeimorromrztnsz"],
+    ["William en la ventana","william-en-la-ventana","03 William en la ventana.html",22,99,"eea77beehlf8dklltyuwz"],
+    ["El ojo en la garganta","el-ojo-en-la-garganta","04 El ojo en la garganta.html",50,98,"emoqieeklossnrhehnsx7"],
+    ["La mujer de Atlántida","la-mujer-de-atlantida","05 La mujer de Atlántida.html",50,87,"eaflleleb9ejllllnvqjz"],
+    ["El Superior hace una visita","el-superior-hace-una-visita","06 El Superior hace una visita.html",36,75,"02777befjnrstwyqllihs"]
+  ]},
+]},
+];
+
+const $ = id => document.getElementById(id);
+const plano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const guardar = (k, v) => { try { localStorage.setItem('loader-' + k, JSON.stringify(v)) } catch (e) {} };
+const leer = (k, d) => { try { const v = localStorage.getItem('loader-' + k); return v == null ? d : JSON.parse(v) } catch (e) { return d } };
+const intentar = f => { try { return f() } catch (e) { return null } };   // con doble clic (file://) no se puede mirar dentro de las páginas
+
+/* ---- preparar datos ---- */
+const BASE = new URL('.', location.href.split('#')[0]).href;
+const TODOS = [], POR = new Map(), POR_ARCHIVO = new Map();
+for (const c of COLECCIONES) for (const l of c.libros) l.cuentos = l.cuentos.map(([t, s, archivo, min, cli, curva, autor]) => {
+  const o = {t, s, min, cli, curva, autor, c, l, id: c.id + '/' + s};
+  o.archivo = l.carpeta + archivo;
+  o.texto = c.id === 'varios' ? 'index.html#/' + s : o.archivo.split('/').map(encodeURIComponent).join('/');
+  o.analisis = curva ? c.pagina + '#/' + s : '';
+  o.busca = plano([t, autor || '', c.nombre, c.autor || '', l.nombre || ''].join(' '));
+  TODOS.push(o); POR.set(o.id, o); if (c.id !== 'varios') POR_ARCHIVO.set(o.archivo.normalize('NFC'), o);
+  return o;
+});
+
+/* ---- lista ---- */
+const FLECHA = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1.5 4.5L7 10l5.5-5.5"/></svg>';
+function dibujo(o){
+  const v = [...o.curva].map(x => parseInt(x, 36) / 35), n = v.length - 1, X = i => 2 + 66 * i / n, Y = a => 23 - 20 * a;
+  const p = o.cli / 100 * n, i = Math.min(n - 1, Math.floor(p)), y = v[i] + (v[i + 1] - v[i]) * (p - i);
+  return `<svg viewBox="0 0 70 26" aria-hidden="true"><path d="M${v.map((a, i) => X(i).toFixed(1) + ' ' + Y(a).toFixed(1)).join('L')}"/><circle cx="${X(p).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.6"/></svg>`;
+}
+const curva = o => o.curva ? `<a class="k" href="#/${o.id}/analisis" aria-label="Análisis de ${esc(o.t)}">${dibujo(o)}</a>` : '';
+const fila = (o, donde) => `<li><a class="t" href="#/${o.id}"><b>${esc(o.t)}</b>&ensp;<small>${[o.autor, donde && o.l.corto].filter(Boolean).map(esc).join(', ')}${o.autor || (donde && o.l.corto) ? ', ' : ''}${o.min}&nbsp;min</small></a>${curva(o)}</li>`;
+
+let abierta = leer('abierta', ''), libro = leer('libro', '');
+function lista(){
+  $('lista').innerHTML = COLECCIONES.map(c => {
+    const si = c.id === abierta, n = c.libros.reduce((s, l) => s + l.cuentos.length, 0), varios = c.libros.length > 1;
+    let h = `<section><h2${si && !varios ? ' class="fija"' : ''}><button data-c="${c.id}" aria-expanded="${si}">${esc(c.nombre)}<span>${n}</span>${FLECHA}</button></h2>`;
+    if (si){
+      h += `<div class="todos"><a class="todo" href="#/${c.id}/por-dentro">${esc(c.dentro)}</a>${c.indice ? `<a class="todo" href="#/${c.id}/indice">Por género o país</a>` : ''}</div>`;
+      h += varios ? c.libros.map((l, i) => {
+        const k = c.id + i, on = k === libro;
+        return `<div class="libro"><h3${on ? ' class="fija"' : ''}><button data-l="${k}" aria-expanded="${on}">${esc(l.nombre)}<span>${l.cuentos.length}</span>${FLECHA}</button></h3>${on ? `<ul>${l.cuentos.map(o => fila(o)).join('')}</ul>` : ''}</div>`;
+      }).join('') : `<ul>${c.libros[0].cuentos.map(o => fila(o)).join('')}</ul>`;
+    }
+    return h + '</section>';
+  }).join('');
+}
+const USO = 'Tocá el título para leer; la curva, para ver el análisis.';
+function dibujar(){
+  const partes = plano($('q').value.trim()).split(/\s+/).filter(Boolean);
+  $('borrar').hidden = !$('q').value;
+  if (!partes.length){ $('uso').textContent = USO; seguir(); lista(); return }
+  const r = TODOS.filter(o => partes.every(p => o.busca.includes(p)));
+  $('seguir').hidden = true;
+  $('uso').textContent = r.length === 1 ? '1 cuento' : r.length + ' cuentos';
+  $('lista').innerHTML = r.length ? `<ul>${r.map(o => fila(o, true)).join('')}</ul>` : '<p class="nada">Ningún cuento coincide. Probá con una palabra del título o un apellido.</p>';
+}
+$('lista').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const {c, l} = b.dataset;
+  if (c){ abierta = abierta === c ? '' : c; guardar('abierta', abierta) } else { libro = libro === l ? '' : l; guardar('libro', libro) }
+  lista();
+  const n = $('lista').querySelector(c ? `[data-c="${c}"]` : `[data-l="${l}"]`), s = n.closest(c ? 'section' : '.libro');
+  n.focus({preventScroll: true});
+  const y = s.getBoundingClientRect().top; if (y < 0 || y > innerHeight - 60) s.scrollIntoView();
+};
+$('q').oninput = dibujar;
+$('borrar').onclick = () => { $('q').value = ''; dibujar(); $('q').focus() };
+$('q').onkeydown = e => { if (e.key === 'Escape'){ $('q').value = ''; dibujar() } else if (e.key === 'Enter') $('q').blur() };
+$('azar').onclick = () => { const u = leer('ultimo', {}); let o; do o = TODOS[Math.floor(Math.random() * TODOS.length)]; while (o.id === u.id); location.hash = '#/' + o.id };
+
+/* ---- seguir donde quedaste ---- */
+let pos = leer('pos', {});
+function seguir(){
+  const u = leer('ultimo', null), o = u && POR.get(u.id);
+  $('seguir').hidden = !o; if (!o) return;
+  const p = Math.round((pos[o.id] || 0) * 100);
+  $('seguir').innerHTML = `<a class="t" href="#/${o.id}${u.m === 'a' ? '/analisis' : ''}"><small>${u.m === 'a' ? 'Seguir con el análisis' : 'Seguir leyendo' + (p ? `, vas por el ${p} %` : '')}</small><b>${esc(o.t)}</b></a>${curva(o)}`;
+}
+function anotar(id, w){
+  const d = w.document.documentElement, max = d.scrollHeight - w.innerHeight; if (max < 40) return;
+  const p = w.scrollY / max; delete pos[id];
+  if (p > .01 && p < .985) pos[id] = +p.toFixed(4);
+  const ks = Object.keys(pos); if (ks.length > 60) delete pos[ks[0]];
+  guardar('pos', pos);
+}
+let turno = 0;
+function retomar(o){                       // espera a que el texto esté puesto y vuelve a la altura guardada
+  const p = pos[o.id], yo = ++turno, f = $('ht'); f.quieta = true;
+  let alto = 0, veces = 0;
+  const t = setInterval(() => {
+    const d = intentar(() => f.contentDocument), w = f.contentWindow;
+    if (yo !== turno || !d || ++veces > 80){ clearInterval(t); if (yo === turno) f.quieta = false; return }
+    const h = d.documentElement.scrollHeight, puesto = d.readyState === 'complete' && (o.c.id !== 'varios' || (d.title.startsWith(o.t) && d.querySelector('.cuerpo')));
+    if (puesto && h === alto){ clearInterval(t); if (p) w.scrollTo(0, p * (h - w.innerHeight)); setTimeout(() => { if (yo === turno) f.quieta = false }, 150) }
+    alto = puesto ? h : 0;
+  }, 60);
+}
+
+/* ---- abrir ---- */
+let estado = null;                         // {c, o, m}: colección, cuento (o null), modo t = texto, a = análisis
+const hashDe = e => '#/' + (e.o ? e.o.id + (e.m === 'a' ? '/analisis' : '') : e.c.id + (e.m === 'a' ? '/por-dentro' : '/indice'));
+const igual = (a, b) => a && b && a.c === b.c && a.o === b.o && a.m === b.m;
+function deHash(h){
+  const [, id, s, m] = decodeURIComponent(h).split('/'), c = COLECCIONES.find(c => c.id === id); if (!c) return null;
+  if (s === 'por-dentro') return {c, o: null, m: 'a'};
+  if (s === 'indice' && c.indice) return {c, o: null, m: 't'};
+  const o = POR.get(id + '/' + s); return o ? {c, o, m: m === 'analisis' && o.analisis ? 'a' : 't'} : null;
+}
+function deUrl(href){                      // a qué cuento lleva una dirección de la carpeta
+  if (!href.startsWith(BASE)) return null;
+  const i = href.indexOf('#'), hash = i < 0 ? '' : decodeURIComponent(href.slice(i + 1)), s = hash.startsWith('/') ? hash.slice(1) : '';
+  const ruta = decodeURIComponent((i < 0 ? href : href.slice(0, i)).slice(BASE.length)).split('?')[0].normalize('NFC') || 'index.html';
+  if (ruta === 'index.html'){ const c = COLECCIONES.find(c => c.indice); return {c, o: s && POR.get(c.id + '/' + s) || null, m: 't'} }
+  const c = COLECCIONES.find(c => c.pagina === ruta || c.pagina === ruta + 'index.html'); if (c) return {c, o: s && POR.get(c.id + '/' + s) || null, m: 'a'};
+  const o = POR_ARCHIVO.get(ruta); return o ? {c: o.c, o, m: 't'} : null;
+}
+function barra(){
+  const {c, o, m} = estado, a = (t, on, h) => `<a${h ? ` href="${h}"` : ''}${on ? ' aria-current="page"' : ''}>${t}</a>`;
+  $('modos').innerHTML = o ? a('Cuento', m === 't', '#/' + o.id) + a('Análisis', m === 'a', o.analisis && `#/${o.id}/analisis`)
+    : c.indice ? a('Índice', m === 't', `#/${c.id}/indice`) + a('Por dentro', m === 'a', `#/${c.id}/por-dentro`) : a(esc(c.dentro), true, '');
+  document.title = o ? o.t + (m === 'a' ? ', análisis' : '') : m === 'a' ? c.dentro : 'Cuentos';
+  $('ht').classList.toggle('activa', m === 't'); $('ha').classList.toggle('activa', m === 'a');
+  if (o) guardar('ultimo', {id: o.id, m});
+}
+function poner(f, url){                    // replace() no deja pasos de más en el botón Atrás
+  const quiero = new URL(url, BASE).href, tengo = intentar(() => f.contentWindow.location.href) || f.puse || '';
+  if (tengo === quiero) return false;
+  if (tengo.split('#')[0] !== quiero.split('#')[0]) f.classList.remove('lista');
+  f.puse = quiero; f.contentWindow.location.replace(quiero); return true;
+}
+function ruta(){
+  const e = deHash(location.hash), antes = estado;
+  if (!e){
+    estado = null; turno++; document.body.classList.remove('leyendo'); $('casa').inert = false; $('lector').inert = true; document.title = 'Cuentos';
+    if (antes){ if ($('q').value) return; seguir() }
+    return;
+  }
+  estado = e; barra();
+  document.body.classList.add('leyendo'); $('casa').inert = true; $('lector').inert = false;
+  const f = e.m === 't' ? $('ht') : $('ha');
+  const url = e.o ? (e.m === 't' ? e.o.texto : e.o.analisis) : e.m === 't' ? 'index.html' : e.c.pagina;
+  if (!e.o){ const t = deUrl(intentar(() => f.contentWindow.location.href) || ''); if (igual(t, e)) return }   // el panorama ya está abierto, en la sección que sea
+  if (poner(f, url) && e.o && e.m === 't') retomar(e.o);
+}
+
+/* ---- las páginas de adentro ---- */
+const AJUSTE = `html[data-theme=dark]{--paper:#000!important}
+header.barra:not(:has(#nav)),nav.bar,#tema,#indice .tema,#radio .leer,header.barra:not(:has(#nav))~main .enl,.fin .rad{display:none!important}
+body:has(#radio:not([hidden])) header.barra{display:none!important}
+header.barra:not(:has(#nav))~main,#lectura article,#radio{padding-top:1.3rem!important;margin-top:0!important}`;
+const CLAVES = ['cuentos-tema', 'casciari-tema', 'enriquez-tema', 'schweblin-tema'];
+const actualTema = () => document.documentElement.dataset.theme;
+function vestir(f){
+  intentar(() => {
+    const d = f.contentDocument; if (!d || !d.body || f.contentWindow.location.href === 'about:blank') return;
+    if (!d.getElementById('ajuste-loader')){ const s = d.createElement('style'); s.id = 'ajuste-loader'; s.textContent = AJUSTE; d.head.append(s) }
+    if (d.documentElement.dataset.theme !== actualTema()){ const b = d.getElementById('tema') || d.querySelector('.tema'); b ? b.click() : d.documentElement.dataset.theme = actualTema() }
+  });
+}
+for (const f of [$('ht'), $('ha')]){
+  const alDia = () => {                    // si la página cambió sola de cuento, la barra la sigue
+    const e = estado && f.classList.contains('activa') && intentar(() => deUrl(f.contentWindow.location.href));
+    if (!e || igual(e, estado)) return;
+    estado = e; history.replaceState(null, '', hashDe(e)); barra(); if (e.o && e.m === 't') retomar(e.o);
+  };
+  f.addEventListener('load', () => {
+    if (intentar(() => f.contentWindow.location.href) === 'about:blank') return;
+    vestir(f); f.classList.add('lista');
+    intentar(() => {
+      const w = f.contentWindow, d = f.contentDocument;
+      w.addEventListener('hashchange', alDia);
+      d.addEventListener('click', ev => {
+        const a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+        const e = deUrl(new URL(a.getAttribute('href'), d.baseURI).href); if (!e) return;
+        if (a.getAttribute('href') === '#' && f.id === 'ht'){ ev.preventDefault(); ev.stopPropagation(); location.hash = ''; return }
+        if (e.o || (e.m === 'a') !== (f.id === 'ha')){ ev.preventDefault(); ev.stopPropagation(); location.hash = hashDe(e) }
+      }, true);
+      if (f.id === 'ht'){ let t; w.addEventListener('scroll', () => { if (t) return; t = setTimeout(() => { t = 0; if (!f.quieta && estado && estado.o && estado.m === 't') intentar(() => anotar(estado.o.id, w)) }, 250) }, {passive: true}) }
+    });
+    alDia();
+  });
+}
+
+/* ---- tema: uno solo para todo ---- */
+const SOL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 010 15z" fill="currentColor"/></svg>';
+function tema(t){
+  document.documentElement.dataset.theme = t;
+  document.querySelector('[name=theme-color]').content = t === 'dark' ? '#000000' : '#ffffff';
+  intentar(() => { localStorage.setItem('loader-tema', t); for (const k of CLAVES) localStorage.setItem(k, t) });
+  document.querySelectorAll('.tema').forEach(b => { b.innerHTML = SOL; b.setAttribute('aria-label', t === 'dark' ? 'Usar tema claro' : 'Usar tema oscuro') });
+  vestir($('ht')); vestir($('ha'));
+}
+document.querySelectorAll('.tema').forEach(b => b.onclick = () => tema(actualTema() === 'dark' ? 'light' : 'dark'));
+
+tema(actualTema()); dibujar(); addEventListener('hashchange', ruta); ruta();
+</script>
+</body>
+</html>
