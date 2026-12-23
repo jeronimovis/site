@@ -34,6 +34,15 @@ button,input,select{font:inherit;color:inherit;background:none;border:0;border-r
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
+/* barra de desplazamiento con los colores del tema */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--mute) var(--paper)}}
+@media(hover:hover) and (pointer:fine){
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:var(--paper)}
+  ::-webkit-scrollbar-thumb{background:var(--mute);border:3px solid var(--paper)}
+  ::-webkit-scrollbar-thumb:hover{background:var(--soft)}
+  ::-webkit-scrollbar-button{display:none}
+}
 svg{display:block;max-width:100%;font-family:var(--dato)}
 svg text{fill:var(--soft);font-size:12px}
 svg .tit{font-family:var(--index);font-size:15px;fill:var(--ink)}
