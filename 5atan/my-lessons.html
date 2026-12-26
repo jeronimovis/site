@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-colour="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My lessons</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%230f0f0f'/%3E%3Cpath d='M4 3h3v10H4z' fill='%23fff'/%3E%3Cpath d='M8 10h5v3H8z' fill='%23e3f90c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&amp;display=swap">
+<script>try { const d = document.documentElement.dataset, t = localStorage.getItem("mylessons.theme"), c = localStorage.getItem("mylessons.colour"); if (/^(mid|dark)$/.test(t)) d.theme = t; if (/^(amber|cyan|pink)$/.test(c)) d.colour = c; } catch(e){}</script>
+<style>
+/* ---------- Colours: four neons (Alt+T) and three modes ---------- */
+:root{
+  color-scheme:light;
+  --neon:#e3f90c; --nk:#0b0b0b;                                   /* the neon and the black that goes on it: the same in every mode */
+  --bg:#fefefc; --ink:#0f0f0f; --soft:#62625e; --rule:#dededa; --line:#8f8f89; --tile:#f2f2ee; --field:#f2f2ee;
+  --ok:#17683c; --warn:#a03410; --warn-bg:#fdeae0;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-colour="amber"]{--neon:#ffc72c}
+[data-colour="cyan"]{--neon:#3dd9f0}
+[data-colour="pink"]{--neon:#ff4f9a}
+[data-theme="mid"]{
+  --bg:#b9b9b4; --soft:#383834; --rule:#9a9a94; --line:#5f5f59; --tile:#a9a9a3; --field:#cdcdc8;
+  --ok:#0c4425; --warn:#6f1d08; --warn-bg:#e0c3b4;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f0f0f; --ink:#f4f4ef; --soft:#a9a9a1; --rule:#2c2c29; --line:#6e6e67; --tile:#1b1b1a; --field:#1b1b1a;
+  --ok:#6fd39a; --warn:#ffb454; --warn-bg:#33240c;
+}
+
+/* ---------- Page ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.5 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1128px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:800;letter-spacing:-.045em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.26em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+kbd{font:600 12px/1 var(--sans);border:1.5px solid;border-radius:4px;padding:3px 5px}
+
+/* ---------- Neon blocks: the opening and the last line ---------- */
+.neon{--k:linear-gradient(var(--nk),var(--nk));--ink:var(--nk);--bg:var(--neon);color:var(--nk);background-color:var(--neon);background-repeat:no-repeat;
+  background-image:var(--k),var(--k),var(--k),var(--k),var(--k),var(--k),var(--k),var(--k);background-size:38px 3px,3px 38px;
+  background-position:left 14px top 14px,left 14px top 14px,right 14px top 14px,right 14px top 14px,left 14px bottom 14px,left 14px bottom 14px,right 14px bottom 14px,right 14px bottom 14px}
+.neon .btn{--bg:#fff}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:0 40px;align-items:end;padding-top:44px;padding-bottom:46px}
+.brand{align-self:center;height:23px;fill:currentColor}
+.tools{display:flex;align-items:center;gap:20px}
+.colours{display:flex;align-items:center;gap:2px}
+.colours kbd{margin-left:8px}
+.colours button{display:grid;place-items:center;width:30px;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.colours i{display:block;width:18px;height:18px;border:2px solid var(--nk);border-radius:50%;background:var(--c);transition:transform .15s}
+.colours button:hover i{transform:scale(1.2)}
+.colours [aria-pressed="true"] i{background:radial-gradient(circle,var(--nk) 3.5px,var(--c) 4px)}
+.theme{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;border-radius:50%;color:inherit;cursor:pointer}
+.theme:hover{background:var(--nk);color:var(--neon)}
+.theme svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .half,[data-theme="mid"] .moon,[data-theme="dark"] .sun{display:block}      /* the mode that comes next */
+h1{margin:46px 0 0 -.045em;font-weight:900;font-size:clamp(58px,13.4vw,158px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+.dek{position:relative;width:264px;margin-bottom:.4em;padding:5px 0 5px 18px;font-weight:600;font-size:16px;line-height:1.4}
+.dek::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;border:solid;border-width:2px 0 2px 2px}
+.rule{--d:radial-gradient(circle,var(--nk) 2.4px,transparent 3px);grid-column:1/-1;height:6px;background:var(--k) left center/calc(100% - 76px) 1.5px no-repeat,var(--d) right center/14px 6px no-repeat,var(--d) right 14px center/14px 6px no-repeat,var(--d) right 28px center/14px 6px no-repeat}
+
+/* ---------- Fields ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start}
+.full{grid-column:1/-1}
+label.f{display:block;min-width:0}
+label.f > span,.paste-head > span:first-child{display:block;font-weight:700;font-size:15px;letter-spacing:-.02em}
+label.f > span{margin-bottom:7px}
+label.f > span em{font-style:normal;font-weight:500;color:var(--soft)}
+input,select,textarea{width:100%;font:500 16px/1.5 var(--sans);letter-spacing:-.011em;color:var(--ink);background:var(--field);border:0;border-bottom:1.5px solid var(--ink);border-radius:0}
+input,select{height:50px;padding:0 14px}
+select{padding:0 10px;cursor:pointer}
+textarea{display:block;padding:14px;min-height:200px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:1;font-weight:400}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+input:focus,select:focus{background:var(--neon);color:var(--nk)}
+input:focus::placeholder{color:var(--nk);opacity:.7}
+option,optgroup{background:var(--bg);color:var(--ink)}
+.bad{border-color:var(--warn)!important;background:var(--warn-bg)}
+.hint{font-size:14px;color:var(--soft);margin-top:7px}
+/* ---------- Buttons: black pills. Links: a fine line ---------- */
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 26px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px/1.3 var(--sans);letter-spacing:-.02em;text-align:left;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--neon);border-color:var(--neon);color:var(--nk)}
+.btn.ghost{min-height:44px;padding:8px 20px;background:none;color:var(--ink);font-size:15px;white-space:nowrap}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn[disabled]{background:none;border:1.5px dashed var(--line);color:var(--soft);cursor:not-allowed}
+.btn.done{background:var(--neon);border-color:var(--nk);color:var(--nk)}
+.btn.big{min-height:60px;padding:10px 32px;font-size:19px;white-space:nowrap}
+.neon .btn:hover{background:#fff;border-color:#fff}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:inherit;font:600 15px/1.4 var(--sans);letter-spacing:-.02em;text-align:left;text-decoration:underline 1px;text-underline-offset:.36em;cursor:pointer;white-space:nowrap}
+.lnk:hover{text-decoration-thickness:3px}
+
+/* ---------- This page ---------- */
+.hero .wrap{padding-top:34px;padding-bottom:38px}
+h1{margin-top:34px;font-size:clamp(50px,10.6vw,118px)}
+.dash{align-self:end;margin-bottom:.35em}
+.tools{gap:16px}
+.rule{margin-top:26px}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;padding:40px 0 44px}
+.f{display:block;font-weight:700;font-size:15px;letter-spacing:-.02em;margin:0 0 7px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.path{overflow-wrap:anywhere}.path .lnk{min-height:0;margin-left:8px;font-size:14px;color:var(--ink)}
+.err{font-weight:600;color:var(--warn);background:var(--warn-bg);padding:14px 18px;margin-bottom:28px}
+.find{display:grid;grid-template-columns:1fr 190px;gap:16px;border-top:1px solid var(--ink);padding-top:28px}
+#count{margin:22px 0 12px;font-weight:600;font-size:15px;color:var(--soft)}
+#list{list-style:none;margin:0 0 70px;padding:0;border-bottom:1px solid var(--rule)}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:center;border-top:1px solid var(--rule);padding:20px 0}
+#list strong{display:block;font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.045em;overflow-wrap:anywhere}
+.meta{font-size:15px;color:var(--soft);margin-top:5px;overflow-wrap:anywhere}
+#list .row{gap:8px}
+#list .btn{min-height:44px;padding:8px 20px;font-size:15px;white-space:nowrap}
+#list .copy{min-width:142px;justify-content:center}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}.tools{margin:18px 0 0 -6px}h1{margin-top:26px}.dash{justify-self:start;margin:24px 0 0}
+  .setup,#list li{grid-template-columns:1fr}.find{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.colours i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero neon"><div class="wrap">
+  <svg class="brand" viewBox="-2 -4 2038 208" role="img" aria-label="LessonRender"><path d="M0 0h60v200H0zM80 140h100v60H80zM294 200V0H337V200ZM314 200V167H433V200ZM507 203Q484 203 466 193Q449 184 439 168Q429 151 429 129Q429 107 439 91Q449 74 466 65Q483 56 506 56Q528 56 544 64Q560 73 569 89Q578 105 578 126Q578 131 578 135Q577 138 577 142H454V114H543L536 119Q536 102 528 94Q519 86 505 86Q489 86 480 97Q471 108 471 130Q471 152 480 162Q489 173 507 173Q517 173 524 169Q531 166 535 159H574Q567 179 550 191Q534 203 507 203ZM649 203Q618 203 599 190Q581 178 579 156H617Q618 165 626 170Q634 175 649 175Q662 175 668 171Q674 168 674 161Q674 155 670 152Q667 149 658 148L635 143Q610 138 598 127Q586 116 586 99Q586 79 602 67Q618 56 646 56Q674 56 691 67Q707 78 709 98H672Q671 91 664 87Q657 83 645 83Q634 83 628 87Q623 90 623 96Q623 101 628 103Q632 106 642 109L668 114Q689 118 700 130Q711 142 711 159Q711 180 695 191Q679 203 649 203ZM781 203Q750 203 732 190Q714 178 712 156H749Q751 165 759 170Q767 175 781 175Q794 175 800 171Q806 168 806 161Q806 155 803 152Q799 149 790 148L768 143Q742 138 730 127Q718 116 718 99Q718 79 734 67Q750 56 778 56Q806 56 823 67Q840 78 841 98H804Q803 91 796 87Q790 83 778 83Q766 83 761 87Q756 90 756 96Q756 101 760 103Q764 106 775 109L800 114Q822 118 833 130Q844 142 844 159Q844 180 827 191Q811 203 781 203ZM926 203Q903 203 885 193Q868 184 858 167Q848 151 848 129Q848 107 858 90Q868 74 885 65Q903 56 926 56Q950 56 968 65Q985 74 995 90Q1005 107 1005 129Q1005 151 995 167Q985 184 967 193Q950 203 926 203ZM926 170Q936 170 944 165Q952 160 957 151Q961 141 961 128Q961 109 951 99Q941 88 926 88Q912 88 902 99Q891 109 891 128Q891 141 896 151Q901 160 909 165Q917 170 926 170ZM1017 200V58H1058V92H1059V200ZM1116 200V112Q1116 101 1110 95Q1104 89 1092 89Q1083 89 1075 93Q1068 98 1063 106Q1059 113 1059 124L1055 90Q1062 74 1076 65Q1089 56 1109 56Q1132 56 1145 69Q1158 82 1158 104V200ZM1187 200V0H1261Q1282 0 1297 7Q1312 14 1320 26Q1328 39 1328 56Q1328 72 1320 85Q1312 98 1297 105Q1282 112 1261 112H1203V92H1260Q1282 92 1293 82Q1305 72 1305 56Q1305 39 1294 29Q1282 20 1260 20H1209V200ZM1304 200 1198 101H1229L1338 200ZM1407 203Q1387 203 1371 193Q1356 184 1347 167Q1338 150 1338 129Q1338 107 1347 90Q1356 74 1371 65Q1387 56 1408 56Q1428 56 1442 64Q1457 73 1465 88Q1473 104 1473 125Q1473 128 1472 130Q1472 133 1472 136H1355V117H1458L1451 128Q1451 102 1440 88Q1428 74 1408 74Q1387 74 1374 89Q1361 104 1361 128Q1361 154 1374 169Q1387 184 1408 184Q1422 184 1432 178Q1443 172 1447 161H1468Q1461 180 1445 192Q1429 203 1407 203ZM1496 200V58H1517V92H1518V200ZM1598 200V107Q1598 91 1589 83Q1581 75 1566 75Q1552 75 1541 81Q1530 87 1524 98Q1518 109 1518 123L1515 90Q1522 74 1537 65Q1552 56 1571 56Q1593 56 1606 68Q1620 81 1620 101V200ZM1756 200V167L1759 168Q1753 184 1739 193Q1725 203 1706 203Q1687 203 1672 194Q1658 184 1650 168Q1642 152 1642 130Q1642 108 1650 91Q1658 74 1673 65Q1687 56 1707 56Q1727 56 1740 66Q1754 75 1759 93L1754 94V0H1777V200ZM1710 183Q1731 183 1743 169Q1756 154 1756 129Q1756 104 1743 90Q1731 75 1710 75Q1689 75 1677 90Q1665 104 1665 130Q1665 155 1677 169Q1689 183 1710 183ZM1869 203Q1849 203 1834 193Q1818 184 1809 167Q1800 150 1800 129Q1800 107 1809 90Q1818 74 1834 65Q1849 56 1870 56Q1890 56 1904 64Q1919 73 1927 88Q1935 104 1935 125Q1935 128 1935 130Q1934 133 1934 136H1817V117H1920L1913 128Q1913 102 1902 88Q1891 74 1870 74Q1849 74 1836 89Q1823 104 1823 128Q1823 154 1836 169Q1849 184 1871 184Q1884 184 1894 178Q1905 172 1909 161H1931Q1924 180 1907 192Q1891 203 1869 203ZM1958 200V58H1979V94H1981V200ZM1981 126 1977 92Q1982 74 1995 65Q2008 56 2024 56Q2031 56 2034 57V78Q2032 78 2030 77Q2027 77 2024 77Q2003 77 1992 90Q1981 102 1981 126Z"/></svg>
+  <div class="tools">
+    <div class="colours" role="group" aria-label="Colour">
+        <button type="button" data-c="yellow" aria-label="Yellow" title="Yellow"><i style="--c:#e3f90c"></i></button>
+        <button type="button" data-c="amber" aria-label="Amber" title="Amber"><i style="--c:#ffc72c"></i></button>
+        <button type="button" data-c="cyan" aria-label="Cyan" title="Cyan"><i style="--c:#3dd9f0"></i></button>
+        <button type="button" data-c="pink" aria-label="Pink" title="Pink"><i style="--c:#ff4f9a"></i></button>
+        <kbd id="colourKey">Alt+T</kbd>
+    </div>
+    <button class="theme" id="themeBtn" type="button">
+      <svg class="half" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+    </button>
+  </div>
+  <h1>My lessons</h1>
+  <a class="btn dash" href="https://neocities.org/dashboard" target="_blank" rel="noopener">Neocities dashboard ↗</a>
+  <div class="rule"></div>
+</div></header>
+<main class="wrap">
+  <section class="setup" aria-label="Setup">
+    <div>
+      <label class="f" for="site">Your Neocities address</label>
+      <input id="site" type="text" placeholder="yourname.neocities.org" autocomplete="off" spellcheck="false">
+      <p class="hint" id="siteNote"></p>
+    </div>
+    <div>
+      <span class="f">Your folder</span>
+      <div class="row"><button id="pick" class="btn" type="button">Choose folder</button><button id="other" class="lnk" type="button" hidden>Change folder</button></div>
+      <p class="hint path"><span id="pathText"></span><button id="copyPath" class="lnk" type="button">Copy path</button></p>
+      <input id="fallback" type="file" webkitdirectory hidden>
+    </div>
+    <div id="subBox" class="full" hidden>
+      <label class="f" for="sub">Some lessons are inside subfolders. How do you upload those?</label>
+      <select id="sub"><option value="flat">Just the file, without its subfolder</option><option value="keep">Together with its subfolder</option></select>
+    </div>
+  </section>
+  <p id="err" class="err" role="alert" hidden></p>
+  <section id="listBox" hidden aria-label="Lessons">
+    <div class="find"><input id="q" type="search" placeholder="Find a lesson" aria-label="Find a lesson"><select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="az">A to Z</option></select></div>
+    <p id="count" role="status"></p>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script>
+"use strict";
+var FOLDER = "D:\\Coursebooks\\00 Classes\\99 homewrok";
+var $ = function (id) { return document.getElementById(id); };
+var store = {
+  get: function (k) { try { return localStorage.getItem("mylessons." + k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem("mylessons." + k, v); } catch (e) {} }
+};
+
+/* light, mid or dark (light by default) */
+var NEXT = { light: "mid", mid: "dark", dark: "light" };
+function setTheme(t) {
+  if (!NEXT[t]) t = "light";
+  document.documentElement.dataset.theme = t;
+  var label = "Switch to " + NEXT[t] + " mode";
+  $("themeBtn").title = label; $("themeBtn").setAttribute("aria-label", label); store.set("theme", t);
+}
+$("themeBtn").onclick = function () { setTheme(NEXT[document.documentElement.dataset.theme]); };
+setTheme(store.get("theme"));
+
+/* colour: the four dots, or Alt+T for the next one */
+var dots = Array.from(document.querySelectorAll(".colours button"));
+function setColour(c) {
+  if (!dots.some(function (b) { return b.dataset.c === c; })) c = "yellow";
+  document.documentElement.dataset.colour = c;
+  dots.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.c === c); }); store.set("colour", c);
+}
+dots.forEach(function (b) { b.onclick = function () { setColour(b.dataset.c); }; });
+document.addEventListener("keydown", function (e) {
+  if (e.code !== "KeyT" || !e.altKey || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  setColour(dots[(dots.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; }) + 1) % dots.length].dataset.c);
+});
+if (/Mac/.test(navigator.platform)) $("colourKey").textContent = "⌥T";
+setColour(store.get("colour"));
+
+/* remembers the chosen folder between visits */
+function db(fn) {
+  return new Promise(function (ok, no) {
+    var r = indexedDB.open("mylessons", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("s"); };
+    r.onerror = function () { no(r.error); };
+    r.onsuccess = function () {
+      var t = r.result.transaction("s", "readwrite"), q = fn(t.objectStore("s"));
+      t.oncomplete = function () { r.result.close(); ok(q.result); };
+      t.onerror = function () { r.result.close(); no(t.error); };
+    };
+  });
+}
+
+var handle = null, files = [], ready = false, busy = false;
+$("pathText").textContent = FOLDER;
+$("site").value = store.get("site") || "jeronimov.neocities.org";
+$("sort").value = store.get("sort") || "new";
+$("sub").value = store.get("sub") || "flat";
+
+function base() {
+  var v = $("site").value.trim().replace(/^https?:\/\//i, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+  if (!v) return "";
+  var i = v.indexOf("/"), host = (i < 0 ? v : v.slice(0, i)).toLowerCase(), rest = i < 0 ? "" : v.slice(i);
+  if (host.indexOf(".") < 0) host += ".neocities.org";
+  return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(host.replace(/_/g, "-")) && host !== "neocities.org" ? "https://" + host + rest : "";
+}
+function address(f) {
+  var b = base(); if (!b) return "";
+  var p = $("sub").value === "keep" ? f.path : f.name;
+  p = p.replace(/(^|\/)index\.html?$/, "$1").replace(/\.html?$/, "");
+  return b + "/" + p.split("/").map(function (s) {
+    return encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return "%" + c.charCodeAt(0).toString(16).toUpperCase(); });
+  }).join("/");
+}
+function fail(m) { $("err").textContent = m || ""; $("err").hidden = !m; }
+function copy(text, btn) {
+  var old = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  function say(m) { btn.textContent = m; btn.classList.toggle("done", m === "Copied"); clearTimeout(btn._t); btn._t = setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600); }
+  function hand() {
+    var a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); btn.focus(); say(ok ? "Copied" : "Couldn’t copy");
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { say("Copied"); }, hand); else hand();
+}
+$("copyPath").onclick = function () { copy(FOLDER, this); };
+
+function draw() {
+  var b = base(), typed = $("site").value.trim();
+  $("siteNote").textContent = !typed ? "Type it once. This page remembers it." : b ? "" : "That doesn’t look like an address. Example: yourname.neocities.org";
+  $("subBox").hidden = !files.some(function (f) { return f.path.indexOf("/") >= 0; });
+  $("listBox").hidden = !ready;
+  if (!ready) return;
+  var q = $("q").value.trim().toLowerCase();
+  var show = files.filter(function (f) { return f.path.toLowerCase().indexOf(q) >= 0; });
+  show.sort($("sort").value === "az" ? function (a, c) { return a.name.localeCompare(c.name, undefined, { numeric: true }); } : function (a, c) { return c.time - a.time; });
+  $("count").textContent = !files.length ? "There are no HTML files in this folder." : !show.length ? "No lesson matches that." : show.length + (show.length === 1 ? " lesson" : " lessons");
+  $("list").replaceChildren.apply($("list"), show.map(function (f) {
+    var li = document.createElement("li"), l = document.createElement("div"), r = document.createElement("div");
+    var t = document.createElement("strong"), m = document.createElement("div"), a = address(f);
+    var dir = f.path.indexOf("/") >= 0 ? f.path.slice(0, f.path.lastIndexOf("/")) + " · " : "";
+    t.textContent = f.name.replace(/\.html?$/i, ""); m.className = "meta";
+    m.textContent = dir + new Date(f.time).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + (a ? " · " + a.replace("https://", "") : "");
+    l.append(t, m); r.className = "row";
+    var c = document.createElement("button"); c.type = "button"; c.className = "btn copy"; c.textContent = "Copy address"; c.setAttribute("aria-label", "Copy address of " + t.textContent);
+    c.onclick = function () { if (!address(f)) { fail("Type your Neocities address first."); $("site").focus(); return; } fail(); copy(address(f), c); };
+    r.append(c);
+    if (a) { var o = document.createElement("a"); o.className = "btn ghost"; o.href = a; o.target = "_blank"; o.rel = "noopener"; o.textContent = "Open"; r.append(o); }
+    li.append(l, r); return li;
+  }));
+}
+function keep(path) { return /\.html?$/i.test(path) && !/(^|\/)(my-lessons( \(\d+\))?|not_found)\.html$/i.test(path); }
+
+async function walk(dir, prefix, out) {
+  for await (var e of dir.values()) {
+    if (e.kind === "directory") { if (!/_files$|^\./.test(e.name)) await walk(e, prefix + e.name + "/", out); }
+    else if (keep(prefix + e.name)) { try { out.push({ name: e.name, path: prefix + e.name, time: (await e.getFile()).lastModified }); } catch (x) {} }
+  }
+  return out;
+}
+async function scan() {
+  if (!handle || busy) return; busy = true;
+  try { files = await walk(handle, "", []); ready = true; fail(); $("pick").textContent = "Refresh"; $("other").hidden = false; }
+  catch (e) { fail("Couldn’t read the folder. Choose it again."); $("pick").textContent = "Choose folder"; handle = null; }
+  busy = false; draw();
+}
+async function choose() {
+  if (!window.showDirectoryPicker) { $("fallback").value = ""; $("fallback").click(); return; }
+  try { handle = await showDirectoryPicker({ id: "lessons", mode: "read" }); }
+  catch (e) { if (e.name !== "AbortError") { $("fallback").value = ""; $("fallback").click(); } return; }
+  try { await db(function (s) { return s.put(handle, "dir"); }); } catch (e) {}
+  scan();
+}
+$("pick").onclick = async function () {
+  if (!handle) return choose();
+  try { if (await handle.requestPermission({ mode: "read" }) === "granted") return scan(); } catch (e) { return choose(); }
+};
+$("other").onclick = choose;
+$("fallback").onchange = function () {
+  if (!this.files.length) return;
+  files = Array.from(this.files).map(function (f) { return { name: f.name, path: f.webkitRelativePath.split("/").slice(1).join("/") || f.name, time: f.lastModified }; }).filter(function (f) { return keep(f.path); });
+  ready = true; $("pick").textContent = "Choose folder again"; fail(); draw();
+};
+$("site").oninput = function () { store.set("site", this.value.trim()); draw(); };
+$("sort").onchange = function () { store.set("sort", this.value); draw(); };
+$("sub").onchange = function () { store.set("sub", this.value); draw(); };
+$("q").oninput = draw;
+/* new files appear by themselves when you come back to this page */
+window.addEventListener("focus", async function () { if (handle && ready && await handle.queryPermission({ mode: "read" }) === "granted") scan(); });
+(async function () {
+  draw();
+  try {
+    var h = await db(function (s) { return s.get("dir"); });
+    if (!h) return; handle = h;
+    if (await h.queryPermission({ mode: "read" }) === "granted") scan(); else { $("pick").textContent = "Open “" + h.name + "”"; $("other").hidden = false; }
+  } catch (e) { handle = null; }
+})();
+
+</script>
+</body>
+</html>
