@@ -345,7 +345,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
 var SECTIONS=[
   {id:'books',  label:'Books',            note:'Free PDFs',            title:'Books I wrote',                 dek:'Grammar, vocabulary, essays and verbs, explained the way I explain them in class. Download them and keep them.'},
   {id:'online', label:'Online materials', note:'Open in your browser', title:'Workbooks, tests and exam prep', dek:'Interactive materials that run in your browser. Start with the placement test if you don’t know your level.'},
-  {id:'tools',  label:'Things I built',   note:'For teachers and readers', title:'Tools for teaching and reading', dek:'Small apps I made for my own classes and reading, shared so other people can use them too.'},
+  {id:'tools',  label:'Things I built',   note:'For teachers and readers', title:'Tools for teaching', dek:'Small apps I made for my own classes and reading, shared so other people can use them too.'},
   {id:'hobby',  label:'Hobby',            note:'Writing · in Spanish', title:'When I’m not teaching, I write.', dek:'Fiction-writing tools, plus analyses of Argentine short-story writers that I made with Claude to learn the craft myself. Mostly in Spanish.', small:true}
 ];
 
@@ -432,16 +432,16 @@ var RESOURCES=[
    for:['teachers'], tags:['Class games','Free'],
    cover:{style:'green', k:'Teaching tool', t:'WordDealer', s:'Class games, dealt fast'},
    links:[{label:'Visit',href:'https://jeronimovis.github.io/worddealer/',event:'res_worddealer'}]},
+  {section:'tools', title:'ListeningXL', meta:'Web app · For teachers', badge:'New',
+   desc:'Turn a YouTube song or video into a listening game. Your students open a link, choose the missing words and score points.',
+   for:['teachers'], tags:['Listening','Free'],
+   cover:{style:'ink', k:'Teaching tool', t:'ListeningXL', s:'Songs and videos with missing words'},
+   links:[{label:'Visit',href:'https://jeronimovis.github.io/listeningxl/',event:'res_listeningxl'}]},
   {section:'tools', title:'Under the Hood: English File A1–C1', meta:'Analysis · Browser · For teachers', badge:'New',
    desc:'What English File really asks of each level: reading and listening lengths, grammar, vocabulary and exercise types, with benchmarks for choosing your own material.',
    for:['teachers'], tags:['A1–C1','Coursebooks','Free'],
    cover:{style:'plum', k:'Teaching tool', t:'Under the Hood', s:'English File, A1 to C1'},
    links:[{label:'Open',href:'https://jeronimov.org/qr/english-file/',event:'res_english_file'}]},
-  {section:'tools', title:'txtWorm', meta:'Web app · For readers',
-   desc:'Open any plain text file and read it like a real book.',
-   for:['writers'], tags:['Reading','Open source'],
-   cover:{style:'ink', k:'Reading tool', t:'txtWorm', s:'Plain text, read like a book'},
-   links:[{label:'GitHub',href:'https://github.com/jeronimovis/txtworm',event:'res_txtworm'}]},
 
   /* ---------- HOBBY (small thumbnails) ---------- */
   {section:'hobby', title:'Mesa de escritura', lang:'es', meta:'Writing tools · ES/EN',
@@ -461,6 +461,11 @@ var RESOURCES=[
    for:['teachers','writers'], tags:['Reading','Free'],
    cover:{style:'red', k:'Reading tool', t:'Unbind', s:'Get one story out of a book'},
    links:[{label:'Open',href:'https://jeronimovis.github.io/unbind/reference.html',event:'res_unbind'}]},
+  {section:'hobby', title:'txtWorm', meta:'Web app · For readers',
+   desc:'Open any plain text file and read it like a real book.',
+   for:['writers'], tags:['Reading','Open source'],
+   cover:{style:'ink', k:'Reading tool', t:'txtWorm', s:'Plain text, read like a book'},
+   links:[{label:'GitHub',href:'https://github.com/jeronimovis/txtworm',event:'res_txtworm'}]},
   {section:'hobby', title:'Anatomía de Casciari', lang:'es', by:'Claude’s analysis of what I wanted to learn', meta:'AI-assisted analysis · PDF',
    desc:'176 stories across three books by Hernán Casciari, taken apart.',
    for:['writers'], img:'images/hobby-anatomia-casciari.jpg', w:360, h:501,
