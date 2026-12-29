@@ -251,6 +251,26 @@ ol.st{padding-left:22px;margin:0 0 14px}ol.st li{margin-bottom:9px}
 .key{position:absolute;z-index:70;background:var(--punct);color:var(--bg);font-size:11px;font-weight:600;line-height:1;padding:3px 4px;text-transform:uppercase;pointer-events:none}
 kbd{font:inherit;border:1px solid var(--faint);padding:1px 6px;color:var(--fg);white-space:nowrap}
 .kb{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;align-items:baseline}
+
+/* calendar by hours */
+.calbox>.ntabs{align-items:center}.calbox>.ntabs .i{color:var(--soft)}.calbox>.ntabs button:hover .i{color:var(--fg)}
+.wkh,.wka,.wkb{display:grid}
+.wkh button{text-align:center;padding:2px 0 5px;line-height:1.3}.wkh button:hover{background:var(--hover)}.wkh small{display:block;color:var(--soft);font-size:11px}.wkh b{font-weight:400;padding:0 4px;font-variant-numeric:tabular-nums}
+.wkh .now b{background:var(--fg);color:var(--bg);font-weight:600}
+.wka{padding-bottom:3px}.wka>div{padding:0 1px;min-width:0}.wka button{display:block;width:100%;font-size:10.5px;line-height:1.5;padding:0 3px;margin-bottom:1px;border:1px solid var(--punct);color:var(--punct);overflow:hidden;white-space:nowrap}
+.wkb{position:relative;border-bottom:1px solid var(--line)}
+.wkt{position:relative;font-size:10.5px;color:var(--soft);font-variant-numeric:tabular-nums}.wkt span{position:absolute;left:0;line-height:1;padding-top:2px}
+.wkd{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--h));cursor:cell;min-width:0}
+.bx{position:absolute;overflow:hidden;padding:1px 2px 0 4px;font-size:10px;line-height:1.25;color:color-mix(in srgb,var(--fg) 40%,#fff);background:color-mix(in srgb,var(--punct) var(--sh,24%),var(--bg));border-left:2px solid var(--punct);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left}
+.bx b{display:block;font-weight:600;overflow-wrap:anywhere}.bx span{display:none}
+.bx:hover,.bx:focus-visible{outline:1px solid var(--fg);outline-offset:-1px;z-index:1}
+.bx.past{color:color-mix(in srgb,var(--fg) 88%,var(--bg));border-left-color:var(--dim)}.bx.slim{padding-top:0;line-height:1.15}.bx.slim b{white-space:nowrap}
+.one .bx,.bigcal .bx{font-size:12px;line-height:1.35;padding:2px 6px 0}.one .bx span,.bigcal .bx span{display:block;white-space:nowrap}
+.one .bx:not(.slim) b,.bigcal .bx:not(.slim) b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.one .bx.slim,.bigcal .bx.slim{flex-direction:row;gap:8px;padding-top:0}
+.nowline{position:absolute;left:0;right:0;height:2px;background:var(--err);pointer-events:none;z-index:2}
+dialog.wide{width:1180px}.bigcal .wkh small{font-size:12px}.bigcal .wkh b{font-size:17px}.bigcal .wkt{font-size:12px}.bigcal .wka button{font-size:12px}
+@media (hover:none){.wkh button{padding-block:6px}}
 </style>
 </head>
 <body>
@@ -527,7 +547,7 @@ function closeMenu(){ if (menuEl){ menuEl.remove(); menuEl = null; } }
 function menu(at, items){
   closeMenu(); const m = menuEl = h('div', { class: 'menu', role: 'menu' });
   for (const i of items.filter(Boolean)) m.append(i === '-' ? h('hr') : typeof i === 'string' ? h('div', { class: 'h' }, i) : h('button', { role: 'menuitem', class: i[4] && 'bad', onclick: () => { closeMenu(); i[2](); } }, i[0] ? ico(i[0]) : h('span', { style: { width: '15px' } }), i[1], i[3] && h('small', {}, i[3])));
-  document.body.append(m);
+  ($('dialog[open]') || document.body).append(m);
   const r = at.getBoundingClientRect ? at.getBoundingClientRect() : { left: at.x, right: at.x, top: at.y, bottom: at.y };
   m.style.left = Math.max(8, Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)) + 'px';
   m.style.top = Math.max(8, r.bottom + 4 + m.offsetHeight > innerHeight ? Math.min(innerHeight - m.offsetHeight - 8, r.top - 4 - m.offsetHeight < 8 ? innerHeight : r.top - 4 - m.offsetHeight) : r.bottom + 4) + 'px';
@@ -537,9 +557,10 @@ addEventListener('pointerdown', e => { if (menuEl && !menuEl.contains(e.target))
 
 /* dialog */
 function dialog(title, body, foot){
-  const d = h('dialog', { onclose: () => { if (d.contains(toastEl)) document.body.append(toastEl); d.remove(); if (stale) render(); } },
+  const d = h('dialog', { onclose: () => { closeMenu(); if (d.contains(toastEl)) document.body.append(toastEl); d.remove(); if (stale) render(); } },
     h('header', {}, h('h2', {}, title), btn('x', 'Close', () => d.close())), h('div', { class: 'in' }, body, foot && h('div', { class: 'foot' }, foot)));
   d.addEventListener('mousedown', e => { if (e.target === d) d.close(); });
+  d.addEventListener('cancel', e => { if (menuEl){ e.preventDefault(); closeMenu(); } });
   document.body.append(d); d.showModal(); return d;
 }
 const field = (label, input, hint) => h('label', { class: 'f' }, h('span', {}, label), input, hint && h('small', {}, hint));
@@ -795,24 +816,67 @@ function weatherBody(p){
   const c = wxMem[id]; if (c && c.place === o.place) draw(c.w); else say(box, 'Loading…');
   if (!c || c.place !== o.place || Date.now() - c.at > 18e5) load(); ticks.push(() => { if (wxMem[id] && Date.now() - wxMem[id].at > 18e5){ wxMem[id].at = Date.now(); load(); } }); return box;
 }
-const evMem = {}; let calAt = null, calPick = null;
-function calendarBody(p){
-  const mode = opts(p).show || 'month', box = h('div'), now = new Date(); calAt = calAt || new Date(now.getFullYear(), now.getMonth(), 1);
-  const range = () => { if (mode !== 'month'){ const a = new Date(now.getFullYear(), now.getMonth(), now.getDate()); return [a, new Date(a.getFullYear(), a.getMonth(), a.getDate() + (mode === 'week' ? 7 : 1))]; } const a = new Date(calAt.getFullYear(), calAt.getMonth(), 1 - (calAt.getDay() + 6) % 7); return [a, new Date(a.getFullYear(), a.getMonth(), a.getDate() + 42)]; };
-  const on = (list, d) => { const k = ymd(d), a = +new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = +new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); return (list || []).filter(e => e.allDay ? e.start <= k && (e.end > k || e.start === k) : e.start < b && Math.max(e.end, e.start + 1) > a).sort((x, y) => (y.allDay - x.allDay) || (x.start - y.start)); };
-  const row = e => h('div', { class: 'ev' }, h('i', {}, e.allDay ? 'all day' : hm(new Date(e.start))), h('span', {}, e.title || '(no title)', e.where && h('small', {}, e.where)));
-  const draw = () => {
-    const [a, b] = range(), key = +a + '-' + +b, m = evMem[key], list = m && m.list; if (LINK && (!m || Date.now() - m.at > 6e5) && !(m && m.busy)) load(a, b, key);
-    const none = t => h('div', { class: 'empty' }, !LINK ? 'Connect your Sheet to see your events.' : m && m.bad ? m.bad : list ? t : 'Loading events…');
-    if (mode !== 'month'){ const days = [...Array(mode === 'week' ? 7 : 1)].map((_, i) => new Date(a.getFullYear(), a.getMonth(), a.getDate() + i)), has = days.filter(d => on(list, d).length); return box.replaceChildren(...(has.length ? has.flatMap(d => [h('div', { class: 'evh' }, ymd(d) === ymd(now) ? 'Today' : fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })), ...on(list, d).map(row)]) : [none(mode === 'week' ? 'Nothing in the next 7 days.' : 'Nothing today.')])); }
-    const pick = calPick || now, go = n => { calAt = new Date(calAt.getFullYear(), calAt.getMonth() + n, 1); draw(); };
-    box.replaceChildren(h('div', { class: 'calh' }, btn('left', 'Previous month', () => go(-1)), h('button', { title: 'Back to today', onclick: () => { calAt = new Date(now.getFullYear(), now.getMonth(), 1); calPick = null; draw(); } }, fmt(calAt, { month: 'long', year: 'numeric' })), btn('right', 'Next month', () => go(1))),
-      h('div', { class: 'cal' }, ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h('span', {}, x)), [...Array(42)].map((_, i) => { const d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i), k = ymd(d); return h('button', { class: [d.getMonth() !== calAt.getMonth() && 'out', k === ymd(now) && 'now', k === ymd(pick) && 'pick', on(list, d).length && 'has'].filter(Boolean).join(' '), 'aria-label': fmt(d, { day: 'numeric', month: 'long' }), onclick: () => { calPick = d; draw(); } }, d.getDate()); })),
-      h('div', { class: 'evh' }, ymd(pick) === ymd(now) ? 'Today' : fmt(pick, { weekday: 'long', day: 'numeric', month: 'long' })), ...(on(list, pick).length ? on(list, pick).map(row) : [none('Nothing planned.')]));
-  };
-  const load = async (a, b, key) => { evMem[key] = { ...(evMem[key] || {}), busy: true }; try { const j = await ask({ action: 'calendar', from: +a, to: +b }); evMem[key] = { at: Date.now(), list: j.events }; } catch (e){ evMem[key] = { at: Date.now(), bad: 'The calendar did not load: ' + e.message }; } if (box.isConnected) draw(); };
-  draw(); return box;
+const evMem = {}; let calAt = new Date();
+const CALS = [['week7', 'Week'], ['day', 'Day'], ['month', 'Month']];
+const dayAt = (d, n = 0, h = 0, m = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, h, m);
+/* the script sends 400 events at most: a full answer may be cut short, so it is asked again in two halves */
+async function askEvents(a, b){
+  const j = await ask({ action: 'calendar', from: +a, to: +b }); if (j.events.length < 400 || b - a < 2 * 864e5) return j.events;
+  const mid = dayAt(a, Math.round((b - a) / 864e5 / 2)), seen = new Set();
+  return (await Promise.all([askEvents(a, mid), askEvents(mid, b)])).flat().filter(e => { const k = [e.title, e.start, e.end, e.calendar].join('|'); return !seen.has(k) && seen.add(k); });
 }
+const daily = (list, d) => { const k = ymd(d), a = +dayAt(d), b = +dayAt(d, 1); return (list || []).filter(e => e.allDay ? e.start <= k && (e.end > k || e.start === k) : e.start < b && Math.max(e.end, e.start + 1) > a).sort((x, y) => (y.allDay - x.allDay) || (x.start - y.start) || (y.end - x.end)); };
+/* events at the same time sit side by side */
+function lanes(list){
+  const out = []; let group = [], until = 0; const flush = () => { const ends = []; for (const e of group){ let i = ends.findIndex(t => t <= e.start); if (i < 0) i = ends.length; ends[i] = Math.max(e.end, e.start + 9e5); out.push({ e, i }); e.g = ends; } group.forEach(e => { const o = out.find(x => x.e === e); o.n = e.g.length; delete e.g; }); group = []; };
+  for (const e of list){ if (group.length && e.start >= until) flush(); group.push(e); until = Math.max(group.length === 1 ? 0 : until, e.end, e.start + 9e5); } flush(); return out;
+}
+/* a class always gets the same shade of the theme's colour, taken from its name */
+const shade = t => { let n = 7; for (const c of (t || '').trim().toLowerCase()) n = (n * 31 + c.codePointAt(0)) >>> 0; return [17, 22, 27, 32, 37][((n ^ n >>> 9) >>> 0) % 5] + '%'; };
+const span = e => e.allDay ? 'all day' : hm(new Date(e.start)) + ' – ' + hm(new Date(e.end));
+const googleTime = d => ymd(d).replace(/-/g, '') + 'T' + two(d.getHours()) + two(d.getMinutes()) + '00';
+function addEvent(at, a, b){ menu(at, [`Free ${hm(a)} – ${hm(b)}`, ['plus', 'Add it in Google Calendar', () => goTo('https://calendar.google.com/calendar/render?action=TEMPLATE&dates=' + googleTime(a) + '/' + googleTime(b) + '&ctz=' + encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone))]]); }
+function calendarBody(p, bigger){
+  const o = opts(p), box = h('div', { class: 'calbox' + (bigger ? ' bigcal' : '') }), first = Math.max(0, Math.min(22, +(o.from ?? 8))), last = Math.max(first + 1, Math.min(24, +(o.to ?? 20)));
+  UI.cal = UI.cal || {}; const id = p.id + (bigger ? '+' : ''); let mode = UI.cal[id] || (bigger ? 'week7' : o.show || 'week7');
+  const range = () => { const n = new Date(); if (mode === 'week' || mode === 'today') return [dayAt(n), dayAt(n, mode === 'week' ? 7 : 1)]; const a = new Date(calAt.getFullYear(), calAt.getMonth(), 1), s = dayAt(a, -((a.getDay() + 6) % 7)); return [s, dayAt(s, 42)]; };
+  const info = (e, at) => menu(at, [e.title || '(no title)', [null, fmt(new Date(e.allDay ? e.start + 'T12:00' : e.start), { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + span(e), () => {}], e.where && (isWeb(e.where) ? ['open', 'Open the link', () => goTo(e.where)] : [null, e.where, () => {}]), ['cal', 'See the day in Google Calendar', () => { const d = new Date(e.allDay ? e.start + 'T12:00' : e.start); goTo(`https://calendar.google.com/calendar/r/day/${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`); }]].filter(Boolean));
+  const row = e => h('div', { class: 'ev' }, h('i', {}, e.allDay ? 'all day' : hm(new Date(e.start))), h('span', {}, e.title || '(no title)', e.where && h('small', {}, e.where)));
+  /* the day and week views: hours down, days across, and what is empty is free */
+  function hours(list, now){
+    const mon = dayAt(calAt, -((calAt.getDay() + 6) % 7)); let days = mode === 'day' ? [dayAt(calAt)] : [...Array(7)].map((_, i) => dayAt(mon, i));
+    if (mode !== 'day' && (o.days || 'auto') !== '7') days = days.filter((d, i) => i < (o.days === '5' ? 5 : o.days === '6' ? 6 : 5) || (o.days || 'auto') === 'auto' && daily(list, d).some(e => !e.allDay));
+    const per = days.map(d => daily(list, d)), timed = per.map((l, i) => l.filter(e => !e.allDay).map(e => ({ ...e, start: Math.max(e.start, +dayAt(days[i])), end: Math.min(e.end, +dayAt(days[i], 1)), real: e })));
+    let a = first, b = last; timed.forEach((l, i) => l.forEach(e => { a = Math.min(a, new Date(e.start).getHours()); b = Math.max(b, Math.ceil((e.end - dayAt(days[i])) / 36e5)); })); b = Math.min(24, b);
+    const H = bigger ? 46 : mode === 'day' ? 38 : 31, y = (t, d) => ((t - dayAt(d)) / 36e5 - a) * H, allDay = per.some(l => l.some(e => e.allDay)), cols = { gridTemplateColumns: `${bigger ? 46 : 22}px repeat(${days.length},minmax(0,1fr))` };
+    const grid = h('div', { class: 'wk' + (mode === 'day' ? ' one' : '') },
+      h('div', { class: 'wkh', style: cols }, h('span'), days.map(d => h('button', { class: ymd(d) === ymd(now) && 'now', title: fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }), onclick: () => { calAt = d; if (mode !== 'day') set('day'); } }, h('small', {}, fmt(d, { weekday: mode === 'day' ? 'long' : bigger ? 'short' : 'narrow' })), h('b', {}, d.getDate())))),
+      allDay && h('div', { class: 'wka', style: cols }, h('span'), per.map(l => h('div', {}, l.filter(e => e.allDay).map(e => h('button', { title: e.title, onclick: x => info(e, x.currentTarget) }, e.title))))),
+      h('div', { class: 'wkb', style: { ...cols, height: (b - a) * H + 'px', '--h': H + 'px' } }, h('div', { class: 'wkt' }, [...Array(b - a)].map((_, i) => h('span', { style: { top: i * H + 'px' } }, bigger ? two(a + i) + ':00' : two(a + i)))),
+        days.map((d, i) => { const c = h('div', { class: 'wkd' + (ymd(d) === ymd(now) ? ' now' : ''), title: 'Click an empty space to add something', onclick: x => { if (x.target !== c) return; const half = Math.floor((x.clientY - c.getBoundingClientRect().top) / H * 2) / 2 + a, s = dayAt(d, 0, Math.floor(half), half % 1 * 60), next = timed[i].find(e => e.start > s), t = Math.min(+s + 36e5, next ? next.start : Infinity); addEvent({ x: x.clientX, y: x.clientY }, s, new Date(t)); } },
+          lanes(timed[i]).map(({ e, i: k, n }) => { const top = y(e.start, d), tall = Math.max(y(e.end, d) - top, bigger ? 17 : 13); return h('button', { class: 'bx' + (e.end < now ? ' past' : '') + (tall < (bigger ? 34 : 28) ? ' slim' : ''), title: (e.title || '(no title)') + '\n' + span(e.real), style: { '--sh': shade(e.title), top: top + 'px', height: tall - 1 + 'px', left: k / n * 100 + '%', width: `calc(${100 / n}% - 1px)` }, onclick: x => info(e.real, x.currentTarget) }, h('b', {}, e.title || '(no title)'), h('span', {}, span(e.real))); }),
+          ymd(d) === ymd(now) && now.getHours() >= a && now.getHours() < b && h('div', { class: 'nowline', style: { top: y(+now, d) + 'px' } })); return c; })));
+    if (mode !== 'day') return grid;
+    const gaps = []; let t = +dayAt(calAt, 0, first); for (const e of [...timed[0], { start: +dayAt(calAt, 0, last), end: 0 }]){ const s = Math.min(e.start, +dayAt(calAt, 0, last)); if (s - t >= 18e5) gaps.push([new Date(t), new Date(s)]); t = Math.max(t, e.end); }
+    return [grid, h('div', { class: 'evh' }, gaps.length ? 'Free' : 'No free time between ' + two(first) + ':00 and ' + two(last) + ':00'), h('div', { class: 'seg' }, gaps.map(([s, e]) => h('button', { onclick: x => addEvent(x.currentTarget, s, e) }, hm(s) + ' – ' + hm(e))))];
+  }
+  const set = m => { mode = UI.cal[id] = m; saveUI(); draw(); };
+  function draw(){
+    const now = new Date(), [a, b] = range(), key = +a + '-' + +b, m = evMem[key], list = m && m.list; if (LINK && (!m || Date.now() - m.at > 6e5) && !(m && m.busy)) load(a, b, key);
+    const none = t => h('div', { class: 'empty' }, !LINK ? 'Connect your Sheet to see your events.' : m && m.bad ? m.bad : list ? t : 'Loading events…');
+    if (mode === 'week' || mode === 'today'){ const days = [...Array(mode === 'week' ? 7 : 1)].map((_, i) => dayAt(a, i)), has = days.filter(d => daily(list, d).length); return box.replaceChildren(...(has.length ? has.flatMap(d => [h('div', { class: 'evh' }, ymd(d) === ymd(now) ? 'Today' : fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })), ...daily(list, d).map(row)]) : [none(mode === 'week' ? 'Nothing in the next 7 days.' : 'Nothing today.')])); }
+    const go = n => { calAt = mode === 'day' ? dayAt(calAt, n) : mode === 'month' ? new Date(calAt.getFullYear(), calAt.getMonth() + n, 1) : dayAt(calAt, n * 7); draw(); }, mon = dayAt(calAt, -((calAt.getDay() + 6) % 7)), sun = dayAt(mon, 6), word = mode === 'month' ? 'month' : mode === 'day' ? 'day' : 'week';
+    const title = mode === 'day' ? fmt(calAt, { day: 'numeric', month: 'long' }) : mode === 'month' || mon.getMonth() === sun.getMonth() ? fmt(calAt, { month: 'long', year: 'numeric' }) : fmt(mon, { month: 'short' }) + ' – ' + fmt(sun, { month: 'short', year: 'numeric' });
+    const head = [h('div', { class: 'ntabs' }, CALS.map(([v, t]) => h('button', { 'aria-selected': String(v === mode), onclick: () => set(v) }, t)), !bigger && h('button', { style: { marginLeft: 'auto' }, title: 'Bigger (C)', 'aria-label': 'Open the calendar bigger', onclick: () => bigCalendar(p) }, ico('open'))),
+      h('div', { class: 'calh' }, btn('left', 'Previous ' + word, () => go(-1)), h('button', { title: 'Back to today', onclick: () => { calAt = new Date(); draw(); } }, title), btn('right', 'Next ' + word, () => go(1)))];
+    if (mode !== 'month') return box.replaceChildren(...head, ...[hours(list, now)].flat(), ...(list && !(m && m.bad) ? [] : [none('')]));
+    box.replaceChildren(...head, h('div', { class: 'cal' }, ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h('span', {}, x)), [...Array(42)].map((_, i) => { const d = dayAt(a, i), k = ymd(d); return h('button', { class: [d.getMonth() !== calAt.getMonth() && 'out', k === ymd(now) && 'now', k === ymd(calAt) && 'pick', daily(list, d).length && 'has'].filter(Boolean).join(' '), 'aria-label': fmt(d, { day: 'numeric', month: 'long' }), onclick: () => { calAt = d; draw(); } }, d.getDate()); })),
+      h('div', { class: 'evh' }, ymd(calAt) === ymd(now) ? 'Today' : fmt(calAt, { weekday: 'long', day: 'numeric', month: 'long' })), ...(daily(list, calAt).length ? daily(list, calAt).map(row) : [none('Nothing planned.')]));
+  }
+  const load = async (a, b, key) => { evMem[key] = { ...(evMem[key] || {}), busy: true }; try { evMem[key] = { at: Date.now(), list: await askEvents(a, b) }; } catch (e){ evMem[key] = { at: Date.now(), list: evMem[key].list, bad: evMem[key].list ? '' : 'The calendar did not load: ' + e.message }; } if (box.isConnected) draw(); };
+  draw(); box.redraw = draw; let min = new Date().getMinutes(); ticks.push(() => { const n = new Date().getMinutes(); if (n !== min){ min = n; if (!menuEl) draw(); } }); return box;
+}
+function bigCalendar(p){ p = p || live('panels').find(x => x.type === 'calendar') || { id: 'cal', options: '{}' }; const keepT = ticks; ticks = []; const d = dialog('Calendar', calendarBody(p, true)); ticks = keepT; d.classList.add('wide'); d.addEventListener('close', () => document.querySelectorAll('.panel .calbox').forEach(x => x.redraw())); }
 const feedMem = {};
 function feedBody(p){
   const o = opts(p), u = cleanUrl(o.address), box = h('div', { class: 'feed' }); if (!u) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Choose a feed')); if (!LINK) return h('div', { class: 'empty' }, 'Connect your Sheet first: the script reads the feed for this page.');
@@ -828,7 +892,7 @@ const WIDGETS = {
   links: { name: 'Links', icon: 'link', about: 'Bookmarks, with groups and divider lines', body: linksBody },
   notes: { name: 'Notes', icon: 'note', about: 'A notepad with several tabs', body: notesBody },
   tasks: { name: 'Tasks', icon: 'task', about: 'A to-do list with progress', body: tasksBody },
-  calendar: { name: 'Calendar', icon: 'cal', about: 'Your Google Calendar', body: calendarBody, opts: [['show', 'Show', [['month', 'Month and the day’s events'], ['week', 'Next 7 days'], ['today', 'Only today']], 'month']] },
+  calendar: { name: 'Calendar', icon: 'cal', about: 'Your Google Calendar', body: calendarBody, opts: [['show', 'Start with', [['week7', 'Week, hour by hour'], ['day', 'Day, hour by hour'], ['month', 'Month and the day’s events'], ['week', 'List: next 7 days'], ['today', 'List: only today']], 'week7'], ['days', 'Days of the week', [['auto', 'Monday to Friday, and the weekend when there is something'], ['5', 'Monday to Friday'], ['6', 'Monday to Saturday'], ['7', 'All seven']], 'auto'], ['from', 'First hour', 'number', 8], ['to', 'Last hour', 'number', 20, 'Earlier or later events still show.']] },
   weather: { name: 'Weather', icon: 'part', about: 'Now and the next five days', body: weatherBody, opts: [['place', 'Place', 'text', '', 'City, country']] },
   clock: { name: 'Clock', icon: 'clock', about: 'Digital or with hands', body: clockBody, opts: [['look', 'Look', [['digital', 'Digital'], ['analog', 'With hands']], 'digital'], ['seconds', 'Show seconds', 'check', false]] },
   world: { name: 'World clock', icon: 'globe', about: 'The time in other cities', body: worldBody, opts: [['cities', 'Cities, one per line', 'lines', 'Buenos Aires\nLondon\nNew York\nTokyo', 'If a city is not found, write it like this: Paraná = America/Argentina/Cordoba']] },
@@ -880,7 +944,7 @@ function optionFields(type, o){
 }
 function panelSettings(p, fresh){
   const w = WIDGETS[p.type], name = input(p.name, { placeholder: w.name }), f = optionFields(p.type, opts(p)); let view = p.view || 'list', colour = p.colour || '';
-  const save = () => { put('panels', p, { name: name.value.trim() || w.name, view: p.type === 'links' ? view : '', colour, options: JSON.stringify({ ...opts(p), ...f.val }) }); d.close(); render(); };
+  const save = () => { if (UI.cal && f.val.show !== opts(p).show){ delete UI.cal[p.id]; saveUI(); } put('panels', p, { name: name.value.trim() || w.name, view: p.type === 'links' ? view : '', colour, options: JSON.stringify({ ...opts(p), ...f.val }) }); d.close(); render(); };
   name.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
   const d = dialog(fresh ? 'New panel: ' + w.name : 'Panel settings', [field('Name', name), f.els, p.type === 'links' && h('div', { class: 'f' }, h('span', {}, 'Show links as'), seg(view, VIEWS, v => view = v)), h('div', { class: 'f' }, h('span', {}, 'Colour'), seg(colour, TINTS.map(([c, t]) => [c, t, swatch(c)]), v => colour = v))], [big('Save', save, 'pri')]);
 }
@@ -945,11 +1009,11 @@ function newPage(){ const n = input('', { placeholder: 'Name' }), go = () => { c
 function goPage(id){ UI.page = id; saveUI(); render(); scrollTo(0, 0); }
 
 /* ---- the launcher ---- */
-const ENGINES = { google: ['Google', 'https://www.google.com/search?q='], ddg: ['DuckDuckGo', 'https://duckduckgo.com/?q='], youtube: ['YouTube', 'https://www.youtube.com/results?search_query='], images: ['Images', 'https://www.google.com/search?udm=2&q='], maps: ['Maps', 'https://www.google.com/maps/search/'], wiki: ['Wikipedia', 'https://en.wikipedia.org/w/index.php?search='], drive: ['Drive', 'https://drive.google.com/drive/search?q='], rae: ['RAE', 'https://dle.rae.es/'] };
+const ENGINES = { google: ['Google', 'https://www.google.com/search?q='], ddg: ['DuckDuckGo', 'https://duckduckgo.com/?q='], youtube: ['YouTube', 'https://www.youtube.com/results?search_query='], images: ['Images', 'https://www.google.com/search?udm=2&q='], pexels: ['Pexels', 'https://www.pexels.com/search/'], maps: ['Maps', 'https://www.google.com/maps/search/'], wiki: ['Wikipedia', 'https://en.wikipedia.org/w/index.php?search='], drive: ['Drive', 'https://drive.google.com/drive/search?q='], rae: ['RAE', 'https://dle.rae.es/'] };
 let hit = 0, hitList = [];
 const goTo = u => { const w = open(u, UI.newTab ? '_blank' : '_self'); if (w && UI.newTab) try { w.opener = null; } catch {} };
 function commands(){
-  return [...pagesNow().map(p => ['Go to ' + p.name, 'page', () => goPage(p.id), 'tiles']), ...Object.entries(THEMES).map(([k, t]) => ['Theme: ' + t[0], 'theme', () => setTheme(k), 'palette']), ['Add link', 'command', () => editLink(null, null), 'plus'], ['Add panel', 'command', addWidget, 'plus'], ['New page', 'command', newPage, 'plus'], ['Arrange', 'command', () => arrange(true), 'move'], ['Page settings', 'command', () => pageSettings(), 'set'], ['Settings', 'command', settings, 'set'], ['Keyboard shortcuts', 'command', shortcuts, 'keys']];
+  return [...pagesNow().map(p => ['Go to ' + p.name, 'page', () => goPage(p.id), 'tiles']), ...Object.entries(THEMES).map(([k, t]) => ['Theme: ' + t[0], 'theme', () => setTheme(k), 'palette']), ['Add link', 'command', () => editLink(null, null), 'plus'], ['Add panel', 'command', addWidget, 'plus'], ['New page', 'command', newPage, 'plus'], ['Calendar', 'command', () => bigCalendar(), 'cal'], ['Arrange', 'command', () => arrange(true), 'move'], ['Page settings', 'command', () => pageSettings(), 'set'], ['Settings', 'command', settings, 'set'], ['Keyboard shortcuts', 'command', shortcuts, 'keys']];
 }
 function find(){
   const q = $('#q').value.trim(), box = $('#hits'); hit = 0; if (!q){ box.hidden = true; hitList = []; return; }
@@ -975,7 +1039,7 @@ function letterKey(e){
   const s = keyed.typed += e.key.toLowerCase(), m = keyed.map.get(s); if (m){ dropLetters(); m[0].click(); return; }
   let left = 0; for (const [k, [, t]] of keyed.map){ const ok = k.startsWith(s); t.hidden = !ok; if (ok) left++; } if (!left) dropLetters();
 }
-function shortcuts(){ dialog('Keyboard shortcuts', h('div', { class: 'kb' }, [['/', 'Launcher: search the web, your links and commands'], ['F', 'Letters on every link, type them to open it'], ['1 – 9', 'Go to a page (Alt + number while typing)'], ['Alt + T', 'Next theme (with Shift, the previous one)'], ['A', 'Add a panel'], ['L', 'Add a link'], ['R', 'Rearrange panels and links'], ['P', 'Page settings'], ['Ctrl + V', 'Paste an address anywhere to save it'], ['Right-click', 'Menu for a link, a panel or a page'], ['?', 'This list']].map(([k, t]) => [h('span', {}, h('kbd', {}, k)), h('span', {}, t)]))); }
+function shortcuts(){ dialog('Keyboard shortcuts', h('div', { class: 'kb' }, [['/', 'Launcher: search the web, your links and commands'], ['F', 'Letters on every link, type them to open it'], ['1 – 9', 'Go to a page (Alt + number while typing)'], ['Alt + T', 'Next theme (with Shift, the previous one)'], ['C', 'Calendar, bigger'], ['A', 'Add a panel'], ['L', 'Add a link'], ['R', 'Rearrange panels and links'], ['P', 'Page settings'], ['Ctrl + V', 'Paste an address anywhere to save it'], ['Right-click', 'Menu for a link, a panel or a page'], ['?', 'This list']].map(([k, t]) => [h('span', {}, h('kbd', {}, k)), h('span', {}, t)]))); }
 
 /* ---- drawing it all ---- */
 let foldAt = 0;
@@ -1058,11 +1122,11 @@ addEventListener('keydown', e => {
   if (dig && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.altKey || !typing)){ const p = pagesNow()[dig[1] - 1]; if (p){ e.preventDefault(); goPage(p.id); } return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); return launcher(); }
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && arranging) return arrange(false);
-  const f = { '/': launcher, f: letters, a: addWidget, l: () => editLink(null, null), r: () => arrange(), p: () => pageSettings(), '?': shortcuts }[e.key.toLowerCase()]; if (f){ e.preventDefault(); f(); }
+  const f = { '/': launcher, f: letters, c: () => bigCalendar(), a: addWidget, l: () => editLink(null, null), r: () => arrange(), p: () => pageSettings(), '?': shortcuts }[e.key.toLowerCase()]; if (f){ e.preventDefault(); f(); }
 });
 addEventListener('paste', e => { if (!DB || $('dialog[open]') || /INPUT|TEXTAREA/.test(e.target.tagName)) return; const t = (e.clipboardData.getData('text') || '').trim(); if (/^https?:\/\/\S+$/i.test(t)) editLink(null, null, { address: t }); });
 addEventListener('scroll', dropLetters, { passive: true }); addEventListener('resize', () => { dropLetters(); closeMenu(); if (DB && pageNow() && room(widths(pageNow()).length) !== foldAt) render(true); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); }); addEventListener('online', () => sync()); addEventListener('offline', () => { if (LINK){ sheetBad = true; sheetSays = 'offline'; showSync(); } }); setInterval(() => { if (!document.hidden) sync(); }, 3e5);
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; sync(); for (const k in evMem) if (Date.now() - evMem[k].at > 3e4) evMem[k].at = 0; document.querySelectorAll('.calbox').forEach(x => x.redraw?.()); }); addEventListener('online', () => sync()); addEventListener('offline', () => { if (LINK){ sheetBad = true; sheetSays = 'offline'; showSync(); } }); setInterval(() => { if (!document.hidden) sync(); }, 3e5);
 /* another tab with this page open changed something */
 addEventListener('storage', e => { if (e.key === 'cc.data' && e.newValue){ DB = store.get('data', DB); DIRTY = store.get('dirty', blank()); frame = ''; render(true); } else if (e.key === 'cc.sheet') LINK = store.get('sheet', null); });
 document.addEventListener('focusout', () => setTimeout(() => { if (stale) render(true); }));
