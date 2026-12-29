@@ -193,6 +193,15 @@ textarea.ed{width:100%;min-height:150px;border:1px solid var(--faint);background
 .calc output{display:block;text-align:right;color:var(--punct);min-height:1.6em;padding:3px 10px;overflow-wrap:anywhere}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.keys button{text-align:center;padding:7px 0;border:1px solid var(--line)}.keys button:hover{background:var(--hover)}
 .conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.conv>select:first-child{grid-column:1/-1}
+.exam .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 40px;gap:0 8px;align-items:end}
+.exam label span{display:block;color:var(--soft);font-size:12px;margin-bottom:3px}.exam .of{color:var(--soft);padding-bottom:9px}
+.exam input{width:100%;height:40px;text-align:center;font-size:18px;border:1px solid var(--faint);background:var(--bg);padding:0 8px}
+.exam .put{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--faint)}.exam .put:hover{border-color:var(--soft);background:var(--hover)}
+.exam .big{margin-top:12px}.exam .yes{color:var(--ok)}.exam .no{color:var(--err)}
+.exam ol{list-style:none;margin:12px 0 0;padding:0;max-height:240px;overflow:auto;border-top:1px solid var(--line)}
+.exam li{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto 2.6em 2.6em 22px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums}
+.exam li>*{text-align:right}.exam li .s{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exam li i{font-style:normal;color:var(--soft)}.exam li b{font-weight:600}
+.exam li button{color:var(--soft);padding:3px}.exam li button:hover{color:var(--fg)}
 .gal{position:relative;background:var(--bg)}.gal img{display:block;width:100%;max-height:340px;object-fit:contain}
 .gal .ic{position:absolute;top:50%;margin-top:-15px;background:var(--bg);color:var(--fg)}.gal .ic:last-child{right:0}
 iframe.emb{display:block;width:100%;border:0;background:var(--bg)}
@@ -781,6 +790,33 @@ function calcBody(){
   i.addEventListener('keydown', e => { if (e.key === 'Enter') press('='); });
   return h('div', { class: 'calc' }, i, out, h('div', { class: 'keys' }, ['C', '(', ')', '⌫', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '-', '0', '.', '=', '+'].map(k => h('button', { onclick: () => press(k), 'aria-label': k === '⌫' ? 'Delete' : k }, k))));
 }
+/* exam scores: how much of the total a score is. The total and the list are kept with the panel */
+const examNow = {};
+function examBody(p){
+  const now = () => DB.panels[p.id] || p, o = () => ({ pass: 60, ...opts(now()) }), box = h('div', { class: 'exam' });
+  const read = t => { try { const n = calc(t); return n >= 0 ? n : NaN; } catch { return NaN; } }, one = n => Math.round(n * 10 + 1e-9) / 10;
+  const work = (s, t) => { const pct = one(s / t * 100), need = +o().pass; return { pct, ten: one(s / t * 10), ok: need > 0 ? pct >= need : null }; };
+  const word = ok => ok === null ? '' : h('span', { class: ok ? 'yes' : 'no' }, ok ? 'pass' : 'fail');
+  const s = input(examNow[p.id], { inputMode: 'decimal', placeholder: '52', title: 'A sum works too: 20+18+14', oninput: () => { examNow[p.id] = s.value; show(); } });
+  const t = input(o().total, { inputMode: 'decimal', placeholder: '67', oninput: () => show(), onchange: () => { const n = read(t.value); if (n > 0 && n !== o().total) save({ total: n }); } });
+  const pct = h('div', { class: 'big' }), sub = h('div', { class: 'sub', role: 'status' }), list = h('div');
+  /* saving here does not need the panel drawn again, which would take the cursor away */
+  const save = x => { setOpt(now(), x); const e = box.closest('.panel'); if (e) e.sig = sigOf(now()); else render(); draw(); };
+  const show = () => {
+    const a = read(s.value), b = read(t.value);
+    if (!s.value.trim() || !t.value.trim()){ pct.textContent = '–'; sub.textContent = t.value.trim() ? 'Type a score' : 'Type the total of the exam'; return; }
+    if (!(a >= 0) || !(b > 0)){ pct.textContent = '…'; sub.textContent = 'Use numbers, and a total above 0'; return; }
+    const w = work(a, b); pct.textContent = w.pct + '%'; sub.replaceChildren(w.ten + ' out of 10', ...(w.ok === null ? [] : [' · ', word(w.ok)]), ...(a > b ? [' · ', h('span', { class: 'no' }, 'higher than the total')] : []));
+  };
+  const add = () => { const a = read(s.value), b = read(t.value); if (!(a >= 0) || !(b > 0)) return (b > 0 ? s : t).focus(); s.value = ''; delete examNow[p.id]; save({ total: b, scores: [...(o().scores || []), [a, b]] }); s.focus(); };
+  const back = (scores, words) => { const was = o().scores; save({ scores }); toast(words, 'Undo', () => save({ scores: was })); };
+  const draw = () => { const all = o().scores || [];
+    list.replaceChildren(...(all.length ? [h('ol', { 'aria-label': 'Scores so far, newest first' }, all.map(([a, b], i) => { const w = work(a, b); return h('li', {}, h('i', {}, i + 1), h('span', { class: 's' }, a + '/' + b), h('b', {}, w.pct + '%'), h('span', {}, w.ten), word(w.ok) || h('span'), btn('x', 'Delete score ' + (i + 1), () => back(all.filter((_, k) => k !== i), 'Score deleted'), '')); }).reverse()),
+      h('button', { class: 'lk hint', style: { marginTop: '10px' }, onclick: () => back([], 'List cleared') }, 'Clear the list')] : [])); };
+  [s, t].forEach(x => x.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (x === t && !s.value.trim()) s.focus(); else add(); }));
+  box.append(h('div', { class: 'row' }, h('label', {}, h('span', {}, 'Score'), s), h('span', { class: 'of' }, 'of'), h('label', {}, h('span', {}, 'Total'), t), btn('plus', 'Add to the list', add, 'put')), pct, sub, list);
+  show(); draw(); return box;
+}
 const UNITS = { Length: { m: 1, km: 1000, cm: .01, mm: .001, mile: 1609.344, yard: .9144, foot: .3048, inch: .0254 }, Weight: { kg: 1, g: .001, tonne: 1000, pound: .45359237, ounce: .028349523125, stone: 6.35029318 }, Temperature: { '°C': 0, '°F': 0, K: 0 },
   Volume: { litre: 1, ml: .001, 'US cup': .2365882365, 'US pint': .473176473, 'US gallon': 3.785411784, 'UK pint': .56826125, tablespoon: .01478676478125, teaspoon: .00492892159375 }, Speed: { 'km/h': 1, 'm/s': 3.6, mph: 1.609344, knot: 1.852 }, Data: { MB: 1, KB: .001, GB: 1000, TB: 1e6, MiB: 1.048576, GiB: 1073.741824 } };
 function convert(kind, v, a, b){ if (kind !== 'Temperature') return v * UNITS[kind][a] / UNITS[kind][b]; const c = a === '°C' ? v : a === '°F' ? (v - 32) / 1.8 : v - 273.15; return b === '°C' ? c : b === '°F' ? c * 1.8 + 32 : c + 273.15; }
@@ -929,6 +965,7 @@ const WIDGETS = {
   pomodoro: { name: 'Pomodoro', icon: 'timer', about: 'Work and break timer', body: pomodoroBody, opts: [['work', 'Minutes of work', 'number', 25], ['rest', 'Minutes of break', 'number', 5]] },
   habits: { name: 'Habits', icon: 'habit', about: 'Tick them off, day by day', body: habitsBody, opts: [['habits', 'Habits, one per line', 'lines', '']] },
   calc: { name: 'Calculator', icon: 'calc', about: 'Quick sums', body: calcBody },
+  exam: { name: 'Exam score', icon: 'school', about: 'A score as a percentage of the total', body: examBody, opts: [['pass', 'Pass mark, in %', 'number', 60, 'With 0, pass or fail is not shown.']] },
   conv: { name: 'Unit converter', icon: 'conv', about: 'Length, weight, temperature and more', body: convBody },
   gallery: { name: 'Images', icon: 'img', about: 'Pictures from links, one at a time', body: galleryBody, opts: [['images', 'Image links, one per line', 'lines', ''], ['seconds', 'Change every … seconds (0 = by hand)', 'number', 0]] },
   embed: { name: 'Embed', icon: 'code', about: 'A video, a map or another page', body: embedBody, opts: [['address', 'Address', 'text', '', 'YouTube and Spotify links work as they are. Some sites do not allow being embedded.'], ['height', 'Height', 'number', 260]] },
