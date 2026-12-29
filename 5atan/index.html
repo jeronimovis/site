@@ -1009,7 +1009,18 @@ function newPage(){ const n = input('', { placeholder: 'Name' }), go = () => { c
 function goPage(id){ UI.page = id; saveUI(); render(); scrollTo(0, 0); }
 
 /* ---- the launcher ---- */
-const ENGINES = { google: ['Google', 'https://www.google.com/search?q='], ddg: ['DuckDuckGo', 'https://duckduckgo.com/?q='], youtube: ['YouTube', 'https://www.youtube.com/results?search_query='], images: ['Images', 'https://www.google.com/search?udm=2&q='], pexels: ['Pexels', 'https://www.pexels.com/search/'], maps: ['Maps', 'https://www.google.com/maps/search/'], wiki: ['Wikipedia', 'https://en.wikipedia.org/w/index.php?search='], drive: ['Drive', 'https://drive.google.com/drive/search?q='], rae: ['RAE', 'https://dle.rae.es/'] };
+const plus = u => w => u + encodeURIComponent(w), low = w => encodeURIComponent(w.toLowerCase()), dash = w => encodeURIComponent(w.toLowerCase().replace(/\s+/g, '-'));
+/* name, how the address is made, the group in the menu, and the code to type after a ! */
+const ENGINES = {
+  google: ['Google', plus('https://www.google.com/search?q='), 'Web', 'g'], ddg: ['DuckDuckGo', plus('https://duckduckgo.com/?q='), 'Web', 'd'], youtube: ['YouTube', plus('https://www.youtube.com/results?search_query='), 'Web', 'y'], wiki: ['Wikipedia', plus('https://en.wikipedia.org/w/index.php?search='), 'Web', 'w'], maps: ['Maps', plus('https://www.google.com/maps/search/'), 'Web', 'm'], drive: ['Drive', plus('https://drive.google.com/drive/search?q='), 'Web', 'dr'],
+  /* the same as in LessonRender's Course Builder, plus Google's */
+  images: ['Google Images', plus('https://www.google.com/search?udm=2&q='), 'Images', 'i'], pexels: ['Pexels', w => 'https://www.pexels.com/search/' + encodeURIComponent(w) + '/', 'Images', 'p'], unsplash: ['Unsplash', w => 'https://unsplash.com/s/photos/' + encodeURIComponent(w.replace(/ /g, '-')) + '?license=free', 'Images', 'u'], kaboom: ['Kaboompics', plus('https://kaboompics.com/gallery?search='), 'Images', 'k'],
+  /* the same as in Draftshell */
+  rae: ['DLE', w => 'https://dle.rae.es/' + low(w), 'Dictionaries', 'dle'], cam: ['Cambridge', w => 'https://dictionary.cambridge.org/dictionary/english/' + dash(w), 'Dictionaries', 'c'], camS: ['Cambridge synonyms', w => 'https://dictionary.cambridge.org/thesaurus/' + dash(w), 'Dictionaries', 'cs'],
+  wrSyn: ['WR sinónimos', w => 'https://www.wordreference.com/sinonimos/' + low(w), 'Dictionaries', 'sin'], wrES: ['WR ES → EN', plus('https://www.wordreference.com/es/en/translation.asp?spen='), 'Dictionaries', 'es'], wrEN: ['WR EN → ES', plus('https://www.wordreference.com/es/translation.asp?tranword='), 'Dictionaries', 'en']
+};
+/* "!c run" or "run !c" searches there once, without changing the one in the bar */
+function banged(q){ const m = /^!(\S+)\s+(.+)$/.exec(q), n = m || /^(.+?)\s+!(\S+)$/.exec(q); if (!n) return null; const code = (m ? n[1] : n[2]).toLowerCase(), k = Object.keys(ENGINES).find(k => ENGINES[k][3] === code); return k && [k, m ? n[2] : n[1]]; }
 let hit = 0, hitList = [];
 const goTo = u => { const w = open(u, UI.newTab ? '_blank' : '_self'); if (w && UI.newTab) try { w.opener = null; } catch {} };
 function commands(){
@@ -1017,13 +1028,15 @@ function commands(){
 }
 function find(){
   const q = $('#q').value.trim(), box = $('#hits'); hit = 0; if (!q){ box.hidden = true; hitList = []; return; }
+  const once = banged(q), list = /^!\S*$/.test(q);
+  if (once || list){ hitList = once ? [{ t: once[1], s: 'search ' + ENGINES[once[0]][0], go: () => goTo(ENGINES[once[0]][1](once[1])), i: () => ico('find') }] : Object.values(ENGINES).filter(x => ('!' + x[3]).startsWith(q.toLowerCase())).map(x => ({ t: '!' + x[3], s: x[0], stay: '!' + x[3] + ' ', i: () => ico('find') })); return drawHits(); }
   const words = q.toLowerCase().split(/\s+/), ok = s => words.every(w => s.toLowerCase().includes(w)), seen = new Set(), asUrl = /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(q) || isWeb(q);
   const links = live('links').filter(l => l.address && DB.panels[l.panel] && !DB.panels[l.panel].deleted && ok(l.name + ' ' + short(l.address)) && !seen.has(l.address) && seen.add(l.address)).sort((a, b) => b.name.toLowerCase().startsWith(words[0]) - a.name.toLowerCase().startsWith(words[0])).slice(0, 7);
-  hitList = [asUrl ? { t: 'Open ' + q, s: '', go: () => goTo(cleanUrl(q)), i: () => ico('globe') } : { t: q, s: 'search ' + ENGINES[UI.engine][0], go: () => goTo(ENGINES[UI.engine][1] + encodeURIComponent(q)), i: () => ico('find') },
+  hitList = [asUrl ? { t: 'Open ' + q, s: '', go: () => goTo(cleanUrl(q)), i: () => ico('globe') } : { t: q, s: 'search ' + ENGINES[UI.engine][0], go: () => goTo(ENGINES[UI.engine][1](q)), i: () => ico('find') },
     ...links.map(l => ({ t: l.name, s: DB.pages[DB.panels[l.panel].page]?.name || '', go: () => goTo(l.address), i: () => linkIcon(l) })), ...commands().filter(c => ok(c[0])).slice(0, 5).map(c => ({ t: c[0], s: c[1], go: c[2], i: () => ico(c[3]) }))]; drawHits();
 }
 function drawHits(){ const box = $('#hits'); box.hidden = !hitList.length; box.replaceChildren(...hitList.map((x, i) => h('button', { class: i === hit && 'sel', tabIndex: -1, onpointerdown: e => { e.preventDefault(); }, onclick: () => run(i) }, x.i(), h('span', {}, x.t), h('small', {}, x.s)))); }
-function run(i){ const x = hitList[i]; if (!x) return; $('#q').value = ''; hitList = []; drawHits(); $('#q').blur(); document.body.classList.toggle('nocmd', pageNow().search === ''); $('#cmd').hidden = pageNow().search === ''; x.go(); }
+function run(i){ const x = hitList[i]; if (!x) return; if (x.stay){ $('#q').value = x.stay; $('#q').focus(); return find(); } $('#q').value = ''; hitList = []; drawHits(); $('#q').blur(); document.body.classList.toggle('nocmd', pageNow().search === ''); $('#cmd').hidden = pageNow().search === ''; x.go(); }
 function launcher(){ $('#cmd').hidden = false; document.body.classList.remove('nocmd'); $('#q').focus(); $('#q').select(); scrollTo(0, 0); }
 
 /* letters on every link: type them to open it */
@@ -1039,7 +1052,7 @@ function letterKey(e){
   const s = keyed.typed += e.key.toLowerCase(), m = keyed.map.get(s); if (m){ dropLetters(); m[0].click(); return; }
   let left = 0; for (const [k, [, t]] of keyed.map){ const ok = k.startsWith(s); t.hidden = !ok; if (ok) left++; } if (!left) dropLetters();
 }
-function shortcuts(){ dialog('Keyboard shortcuts', h('div', { class: 'kb' }, [['/', 'Launcher: search the web, your links and commands'], ['F', 'Letters on every link, type them to open it'], ['1 – 9', 'Go to a page (Alt + number while typing)'], ['Alt + T', 'Next theme (with Shift, the previous one)'], ['C', 'Calendar, bigger'], ['A', 'Add a panel'], ['L', 'Add a link'], ['R', 'Rearrange panels and links'], ['P', 'Page settings'], ['Ctrl + V', 'Paste an address anywhere to save it'], ['Right-click', 'Menu for a link, a panel or a page'], ['?', 'This list']].map(([k, t]) => [h('span', {}, h('kbd', {}, k)), h('span', {}, t)]))); }
+function shortcuts(){ dialog('Keyboard shortcuts', h('div', { class: 'kb' }, [['/', 'Launcher: search the web, your links and commands'], ['!', 'In the launcher: search somewhere else just once, like !c run for Cambridge. Type ! to see them all'], ['F', 'Letters on every link, type them to open it'], ['1 – 9', 'Go to a page (Alt + number while typing)'], ['Alt + T', 'Next theme (with Shift, the previous one)'], ['C', 'Calendar, bigger'], ['A', 'Add a panel'], ['L', 'Add a link'], ['R', 'Rearrange panels and links'], ['P', 'Page settings'], ['Ctrl + V', 'Paste an address anywhere to save it'], ['Right-click', 'Menu for a link, a panel or a page'], ['?', 'This list']].map(([k, t]) => [h('span', {}, h('kbd', {}, k)), h('span', {}, t)]))); }
 
 /* ---- drawing it all ---- */
 let foldAt = 0;
@@ -1052,7 +1065,7 @@ function render(soft){
   document.body.classList.toggle('arr', arranging); document.body.classList.toggle('nocmd', pg.search === ''); $('#cmd').hidden = pg.search === '';
   $('#tabs').replaceChildren(...pagesNow().map((x, i) => { const b = h('button', { 'aria-current': String(x === pg), title: 'Right-click for settings', onclick: () => goPage(x.id), oncontextmenu: e => { e.preventDefault(); pageSettings(x); } }, h('i', {}, i + 1), x.name);
     b.addEventListener('dragover', e => { if (drag?.panel && x !== pg){ e.preventDefault(); b.classList.add('over'); } }); b.addEventListener('dragleave', () => b.classList.remove('over')); b.addEventListener('drop', e => { if (!drag?.panel) return; e.preventDefault(); put('panels', drag.panel, { page: x.id, column: 1, order: nextOrder(panelsOf(x.id).filter(z => +z.column === 1)) }); toast('Moved to ' + x.name); }); return b; }), btn('plus', 'New page', newPage));
-  $('#arr').classList.toggle('on', arranging); $('#eng').textContent = ENGINES[UI.engine][0]; background(pg);
+  $('#arr').classList.toggle('on', arranging); if (!ENGINES[UI.engine]) UI.engine = 'google'; $('#eng').textContent = ENGINES[UI.engine][0]; background(pg);
   const w = widths(pg), k = foldAt = room(w.length), grid = $('#cols'), ps = panelsOf(pg.id), now = [pg.id, pg.columns, k, arranging, ...ps.map(p => p.id + p.column)].join();
   if (now === frame && !arranging && ps.length){ ps.forEach(p => { const e = grid.querySelector(`[data-panel="${CSS.escape(p.id)}"]`); if (e && e.sig !== sigOf(p)) e.replaceWith(panelBox(p)); }); scrollTo(0, y); showSync(); return; }
   frame = now; const cols = w.slice(0, k).map(() => h('div', { class: 'col' }));
@@ -1110,7 +1123,7 @@ function gate(){
   const f = connectForm(url, '', () => { history.replaceState(null, '', location.pathname); render(); });
   g.replaceChildren(h('h1', {}, 'Command Center'), h('div', { class: 'box' }, h('h3', {}, 'Connect to your Sheet'), f.el), !url ? h('div', { class: 'box' }, h('h3', {}, 'First time here'), h('div', { class: 'seg' }, big('Load a file', () => pickFile()), big('Start empty', () => { DB = blank(); keep(); render(); }))) : ''); if (url) f.pass.focus();
 }
-$('#eng').onclick = e => menu(e.currentTarget, ['Search with', ...Object.entries(ENGINES).map(([k, x]) => ['', x[0], () => { UI.engine = k; saveUI(); $('#eng').textContent = x[0]; $('#q').focus(); }, UI.engine === k ? 'now' : ''])]);
+$('#eng').onclick = e => menu(e.currentTarget, ['Web', 'Images', 'Dictionaries'].flatMap((g, i) => [i && '-', g, ...Object.entries(ENGINES).filter(([, x]) => x[2] === g).map(([k, x]) => ['', x[0], () => { UI.engine = k; saveUI(); $('#eng').textContent = x[0]; $('#q').focus(); }, UI.engine === k ? 'now' : '!' + x[3]])]));
 $('#q').addEventListener('input', find); $('#q').addEventListener('focus', find); $('#q').addEventListener('blur', () => { $('#hits').hidden = true; if (DB && pageNow()?.search === '' && !hitList.length){ $('#cmd').hidden = true; document.body.classList.add('nocmd'); } });
 $('#q').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if (hitList.length){ hit = (hit + (e.key === 'ArrowDown' ? 1 : -1) + hitList.length) % hitList.length; drawHits(); } } else if (e.key === 'Enter'){ e.preventDefault(); if (!hitList.length) find(); run(hit); } else if (e.key === 'Escape'){ e.target.value = ''; hitList = []; e.target.blur(); } });
 $('#add').onclick = addWidget; $('#arr').onclick = () => arrange(); $('#pset').onclick = () => pageSettings(); $('#gear').onclick = settings; $('#help').onclick = shortcuts; $('#pal').onclick = e => nextTheme(e.shiftKey ? -1 : 1); $('#sync').onclick = () => LINK ? (sheetBad && sheetSays !== 'offline' ? toast(sheetSays) : 0, sync()) : settings();
