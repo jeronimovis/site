@@ -308,15 +308,17 @@ h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 .tool.pop:hover{border-color:var(--ink)}
 .tool.pop p,.tool.pop .visit,.tool.pop .kicker{color:var(--on-accent)}
 .tool.pop .kicker{opacity:.8}
-/* HomeworkRender (navy) and WordDealer (felt green): colours taken from each tool's own page */
+/* HomeworkRender (navy), WordDealer (felt green) and ListeningXL (neon blue): colours taken from each tool's own page */
 .tool.hw{--t-bg:#22375a;--t-dot:#2c4570;--t-ink:#f4f1e8;--t-muted:#b9c6dd;--t-hi:#ff7a6e}
 .tool.wd{--t-bg:#1f5a44;--t-dot:#266a51;--t-ink:#f3ead2;--t-muted:#cfe0d3;--t-hi:#e0c06a}
+.tool.lx{--t-bg:#79a8ff;--t-dot:#8fb7ff;--t-ink:#0b0e18;--t-muted:#1d2740;--t-hi:#0b0e18}
 :root[data-theme="dark"] .tool.hw{--t-bg:#0f1a2c;--t-dot:#18263f;--t-ink:#ebeff7;--t-muted:#8ea0bf}
 :root[data-theme="dark"] .tool.wd{--t-bg:#0e241b;--t-dot:#14301f;--t-ink:#efe6cc;--t-muted:#9fb6a6}
-.tool.hw,.tool.wd{background:radial-gradient(circle,var(--t-dot) 0 1.6px,transparent 2.1px) 0 0/12px 12px,var(--t-bg);border-color:var(--t-bg);border-top-color:var(--ink);color:var(--t-ink)}
-.tool.hw:hover,.tool.wd:hover{border-color:var(--ink)}
-.tool.hw p,.tool.wd p{color:var(--t-muted)}
-.tool.hw .kicker,.tool.wd .kicker,.tool.hw .visit,.tool.wd .visit{color:var(--t-hi)}
+:root[data-theme="dark"] .tool.lx{--t-bg:#1a2f5c;--t-dot:#223a6e;--t-ink:#eef3ff;--t-muted:#b3c4e8;--t-hi:#79a8ff}
+.tool.hw,.tool.wd,.tool.lx{background:radial-gradient(circle,var(--t-dot) 0 1.6px,transparent 2.1px) 0 0/12px 12px,var(--t-bg);border-color:var(--t-bg);border-top-color:var(--ink);color:var(--t-ink)}
+.tool.hw:hover,.tool.wd:hover,.tool.lx:hover{border-color:var(--ink)}
+.tool.hw p,.tool.wd p,.tool.lx p{color:var(--t-muted)}
+.tool.hw .kicker,.tool.wd .kicker,.tool.lx .kicker,.tool.hw .visit,.tool.wd .visit,.tool.lx .visit{color:var(--t-hi)}
 @media (max-width:760px){.tool-row{grid-template-columns:1fr}}
 
 /* contact */
@@ -579,7 +581,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   </section>
 
   <section id="tools">
-    <div class="label"><h2><span>Things I built</span></h2><i>For teachers and readers</i></div>
+    <div class="label"><h2><span>Things I built</span></h2><i>For teachers</i></div>
     <div class="tool-row" data-stagger>
       <a class="tool pop" data-umami-event="lessonrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/lessonrender/">
         <p class="kicker">Teaching tool</p>
@@ -599,11 +601,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <p>Teachers: pick a topic, level and look, and get a ready-to-play word game for your class: crosswords, hangman, memory and more.</p>
         <span class="visit">Visit WordDealer →</span>
       </a>
-      <a class="tool" data-umami-event="txtworm" target="_blank" rel="noopener" href="https://jeronimovis.github.io/txtworm/reference.html">
-        <p class="kicker">Reading tool</p>
-        <h3>txtWorm</h3>
-        <p>Readers: open any plain text file and read it like a real book.</p>
-        <span class="visit">Visit txtWorm →</span>
+      <a class="tool lx" data-umami-event="listeningxl" target="_blank" rel="noopener" href="https://jeronimovis.github.io/listeningxl/reference.html">
+        <p class="kicker">Teaching tool</p>
+        <h3>ListeningXL</h3>
+        <p>Teachers: turn a YouTube song or video into a listening game. Your students open a link, choose the missing words and score points.</p>
+        <span class="visit">Visit ListeningXL →</span>
       </a>
     </div>
   </section>
