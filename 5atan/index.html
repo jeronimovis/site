@@ -246,7 +246,9 @@ ol.st{padding-left:22px;margin:0 0 14px}ol.st li{margin-bottom:9px}
 .panel.bare:hover{border-color:var(--faint)}
 #tabs button i{font-style:normal;color:var(--dim)}#tabs button[aria-current=true] i{color:inherit;opacity:.6}
 #top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#top .grp{justify-content:flex-end}
-#now{color:var(--fg);font-variant-numeric:tabular-nums;padding:0 14px;white-space:nowrap}
+#now{display:flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums;padding:0 14px}
+#now .tb{color:var(--fg)}#now .tb[aria-expanded=true]{background:var(--hover)}#wx .i{width:17px;height:17px;color:var(--punct)}
+.mon{position:fixed;z-index:60;width:272px;max-width:calc(100vw - 16px);background:var(--panel);border:1px solid var(--faint);box-shadow:0 14px 34px rgba(0,0,0,.5);padding:8px 10px 10px}.mon .cal button{padding:6px 0}
 @media (max-width:760px){#top{grid-template-columns:minmax(0,1fr) auto}#now{display:none}}
 .key{position:absolute;z-index:70;background:var(--punct);color:var(--bg);font-size:11px;font-weight:600;line-height:1;padding:3px 4px;text-transform:uppercase;pointer-events:none}
 kbd{font:inherit;border:1px solid var(--faint);padding:1px 6px;color:var(--fg);white-space:nowrap}
@@ -276,7 +278,7 @@ dialog.wide{width:1180px}.bigcal .wkh small{font-size:12px}.bigcal .wkh b{font-s
 <body>
 <div id="bk"></div><canvas id="pat" aria-hidden="true" hidden></canvas><div id="hue" hidden></div><div id="veil"></div>
 <div id="app" hidden>
-<nav id="top" aria-label="Pages"><div id="tabs"></div><span id="now"></span><div class="grp"><button class="tb" id="add" title="Add a panel (A)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="w">Panel</span></button><button class="tb" id="arr" title="Rearrange (R)" aria-label="Rearrange"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button class="tb" id="pset" title="Page settings (P)" aria-label="Page settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M14 5v4h4V5zM4 17h2M10 17h10M6 15v4h4v-4z"/></svg></button></div></nav>
+<nav id="top" aria-label="Pages"><div id="tabs"></div><div id="now"><button class="tb" id="when" title="See the month" aria-haspopup="dialog" aria-expanded="false"></button><button class="tb" id="wx" hidden></button></div><div class="grp"><button class="tb" id="add" title="Add a panel (A)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="w">Panel</span></button><button class="tb" id="arr" title="Rearrange (R)" aria-label="Rearrange"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button class="tb" id="pset" title="Page settings (P)" aria-label="Page settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M14 5v4h4V5zM4 17h2M10 17h10M6 15v4h4v-4z"/></svg></button></div></nav>
 <main><div id="cmd" role="search"><div id="cmdBox"><button id="eng" title="Change the search engine"></button><input id="q" type="text" placeholder="Search the web, your links or a command" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div id="hits" hidden></div></div><div id="cols"></div></main>
 <footer id="bottom"><span id="brand"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#e3b964"/><path fill="#191919" d="M9 9h16v38H9zM29 9h18v17H29zM29 30h18v17H29z"/></svg><b>COMMAND CENTER</b></span><button id="sync"></button><div class="grp" style="margin-left:auto"><button class="ic" id="pal" aria-label="Change theme"><span id="sq"></span></button><button class="ic" id="help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></svg></button><button class="ic" id="gear" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg></button></div></footer>
 </div>
@@ -420,6 +422,7 @@ const ICONS = {
   link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', note:'M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4', task:'M4 5h5v5H4zM4 14h5v5H4zM13 7h7M13 16h7M5 7l1.5 1.5L9 5', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', clock:'M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v4l3 2', globe:'M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM4 12h16M12 4c-5 5-5 11 0 16M12 4c5 5 5 11 0 16',
   timer:'M12 6a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM12 9v4M9 3h6', since:'M4 12a8 8 0 1 0 3-6M4 4v4h4M12 8v4l3 2', habit:'M4 4h16v16H4zM8 12l3 3 5-6', calc:'M5 3h14v18H5zM8 6h8v4H8zM8 14h1M12 14h1M16 14h0M8 17h1M12 17h1M16 17h0', conv:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4', img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h1', code:'M8 7l-5 5 5 5M16 7l5 5-5 5', feed:'M5 18h2v1H5zM5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14',
   sun:'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', cloud:'M7 18a4 4 0 0 1 0-8a5 5 0 0 1 10-1a4.5 4.5 0 0 1 0 9z', part:'M8 6a3 3 0 0 0-3 4M8 2v2M3 4l1.500 1.500M2 9h1.500M12 4l-1 1M9 19a3.500 3.500 0 0 1 0-7a4.500 4.500 0 0 1 9-1a4 4 0 0 1 0 8z', rain:'M7 14a4 4 0 0 1 0-8a5 5 0 0 1 10-1a4.500 4.500 0 0 1 0 9zM8 17l-1 3M12 17l-1 3M16 17l-1 3', storm:'M7 14a4 4 0 0 1 0-8a5 5 0 0 1 10-1a4.500 4.500 0 0 1 0 9zM13 14l-3 4h4l-3 4', snow:'M7 14a4 4 0 0 1 0-8a5 5 0 0 1 10-1a4.500 4.500 0 0 1 0 9zM8 18h.5M12 18h.5M16 18h.5M10 21h.5M14 21h.5', fog:'M7 13a4 4 0 0 1 0-8a5 5 0 0 1 10-1a4.500 4.500 0 0 1 0 9zM4 17h16M6 20h12',
+  moon:'M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z', nightpart:'M9 19a3.500 3.500 0 0 1 0-7a4.500 4.500 0 0 1 9-1a4 4 0 0 1 0 8zM4 12.500A5 5 0 1 1 7.500 3a4 4 0 0 0 4 3.500',
   star:'M12 4l2.500 5.500 6 .5-4.500 4 1.500 6-5.500-3.200L6.500 20 8 14 3.500 10l6-.5z', term:'M4 5h16v14H4zM7 9l3 3-3 3M12 15h4', mic:'M9 4h6v9H9zM6 11v1a6 6 0 0 0 12 0v-1M12 18v3', music:'M9 18V5l10-2v13M9 18a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0zM19 16a2.500 2.500 0 1 1-5 0a2.500 2.500 0 0 1 5 0z', play:'M4 5h16v14H4zM10 9l5 3-5 3z', user:'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM5 20c0-8 14-8 14 0', mail:'M4 6h16v12H4zM4 7l8 6 8-6', folder:'M4 6h6l2 2h8v11H4z', school:'M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5', heart:'M12 20C2 13 4 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 4 0 6 8-4 15z', cart:'M3 4h3l2 11h10l2-8H7M10 18v2M16 18v2', keys:'M3 7h18v10H3zM6 10h1M10 10h1M14 10h1M18 10h0M7 14h10'
 };
 const LINK_ICONS = ['pen', 'book', 'read', 'chart', 'bulb', 'upload', 'note', 'school', 'star', 'term', 'code', 'mic', 'music', 'play', 'img', 'user', 'mail', 'folder', 'globe', 'cal', 'heart', 'cart', 'keys', 'link'];
@@ -543,7 +546,7 @@ const btn = (icon, label, fn, cls = 'ic') => h('button', { class: cls, title: la
 
 /* menu: items are [icon, words, action, note, danger], '-' or a string for a heading */
 let menuEl;
-function closeMenu(){ if (menuEl){ menuEl.remove(); menuEl = null; } }
+function closeMenu(){ if (menuEl){ menuEl.from?.setAttribute('aria-expanded', 'false'); menuEl.remove(); menuEl = null; } }
 function menu(at, items){
   closeMenu(); const m = menuEl = h('div', { class: 'menu', role: 'menu' });
   for (const i of items.filter(Boolean)) m.append(i === '-' ? h('hr') : typeof i === 'string' ? h('div', { class: 'h' }, i) : h('button', { role: 'menuitem', class: i[4] && 'bad', onclick: () => { closeMenu(); i[2](); } }, i[0] ? ico(i[0]) : h('span', { style: { width: '15px' } }), i[1], i[3] && h('small', {}, i[3])));
@@ -553,7 +556,7 @@ function menu(at, items){
   m.style.top = Math.max(8, r.bottom + 4 + m.offsetHeight > innerHeight ? Math.min(innerHeight - m.offsetHeight - 8, r.top - 4 - m.offsetHeight < 8 ? innerHeight : r.top - 4 - m.offsetHeight) : r.bottom + 4) + 'px';
   $('button', m)?.focus({ preventScroll: true });
 }
-addEventListener('pointerdown', e => { if (menuEl && !menuEl.contains(e.target)) closeMenu(); }, true);
+addEventListener('pointerdown', e => { if (menuEl && !menuEl.contains(e.target) && !menuEl.from?.contains(e.target)) closeMenu(); }, true);
 
 /* dialog */
 function dialog(title, body, foot){
@@ -800,18 +803,43 @@ function embedBody(p){
   return h('iframe', { class: 'emb', src: u, title: p.name || 'Embedded page', loading: 'lazy', allow: 'fullscreen; encrypted-media; picture-in-picture', sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation', style: { height: (+o.height || 260) + 'px' } });
 }
 const WX = c => c === 0 ? ['sun', 'Clear'] : c <= 2 ? ['part', 'Some clouds'] : c === 3 ? ['cloud', 'Cloudy'] : c <= 48 ? ['fog', 'Fog'] : c <= 57 ? ['rain', 'Drizzle'] : c <= 67 ? ['rain', 'Rain'] : c <= 77 ? ['snow', 'Snow'] : c <= 82 ? ['rain', 'Showers'] : c <= 86 ? ['snow', 'Snow showers'] : ['storm', 'Storm'];
-const wxMem = {};
+const wxMem = {}, wxAsk = {};
+/* the panel and the top bar share this, so the forecast is asked for once */
+function forecast(id, o){
+  const key = id + '|' + o.place;
+  return wxAsk[key] = wxAsk[key] || (async () => {
+    let { lat, lon } = o;
+    if (o.at !== o.place || lat === undefined){ const [name, ...rest] = o.place.split(',').map(s => s.trim()), r = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&name=' + encodeURIComponent(name))).json(), want = rest.join(' ').toLowerCase(); const g = (r.results || []).find(x => !want || (x.country + ' ' + (x.admin1 || '') + ' ' + x.country_code).toLowerCase().includes(want)) || (r.results || [])[0]; if (!g) throw { words: 'No place called "' + o.place + '".' }; lat = g.latitude; lon = g.longitude; const at = { lat, lon, at: o.place }; if (DB.panels[id]) setOpt(DB.panels[id], at); else if (id === 'top'){ UI.wx = { place: o.place, ...at }; saveUI(); } }
+    const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=6`)).json();
+    if (!w.current) throw 0; wxMem[id] = { at: Date.now(), place: o.place, w }; topWeather(); return w;
+  })().finally(() => { delete wxAsk[key]; });
+}
+/* the weather next to the time: from the first Weather panel with a place or, without one, from a place typed there */
+const wxPanels = () => pagesNow().flatMap(pg => panelsOf(pg.id)).filter(p => p.type === 'weather');
+const wxFrom = () => { const p = wxPanels().find(p => opts(p).place); return p ? { id: p.id, o: opts(p), p } : UI.wx?.place ? { id: 'top', o: UI.wx } : null; };
+let wxTry = { key: '', at: 0, bad: '' };
+function topWeather(){
+  const b = $('#wx'), s = DB && wxFrom(), show = (icon, text, title) => { b.hidden = false; b.title = title; b.setAttribute('aria-label', 'Weather: ' + title.replace(/\n/g, ', ')); b.replaceChildren(ico(icon), text); }; if (!DB) return;
+  if (!s) return show('part', '+', 'Choose a place for the weather');
+  const key = s.id + '|' + s.o.place, m = wxMem[s.id], old = store.get('wx', null), now = Date.now(); let c = null;
+  if (m && m.place === s.o.place){ c = { key, at: m.at, now: m.w.current }; if (!old || old.key !== key || old.at !== m.at) store.set('wx', c); } else if (old && old.key === key) c = old;      /* kept, so a new tab shows it at once */
+  if (wxTry.key !== key) wxTry = { key, at: 0, bad: '' };
+  if ((!c || now - c.at > 18e5) && now - wxTry.at > 12e4){ wxTry.at = now; wxTry.bad = ''; forecast(s.id, s.o).catch(e => { wxTry.bad = e && e.words || 'The weather did not load.'; topWeather(); }); }
+  if (!c || now - c.at > 108e5) return show('cloud', wxTry.bad ? '–°' : '…', (wxTry.bad || 'Loading the weather') + '\n' + s.o.place);
+  const code = c.now.weather_code, [icon, words] = WX(code); show(c.now.is_day === 0 && code <= 2 ? code ? 'nightpart' : 'moon' : icon, Math.round(c.now.temperature_2m) + '°', words + ', feels like ' + Math.round(c.now.apparent_temperature) + '°\n' + s.o.place);
+}
+function weatherClick(){
+  const s = wxFrom(), p = s ? s.p : wxPanels()[0]; if (s && p){ if (p.page !== UI.page) goPage(p.page); return $(`[data-panel="${CSS.escape(p.id)}"]`)?.scrollIntoView({ block: 'center' }); } if (p) return panelSettings(p);
+  const i = input(UI.wx?.place, { placeholder: 'City, country' }), bad = h('p', { class: 'msg', role: 'status' }), save = async () => { const place = i.value.trim(); bad.textContent = ''; if (!place){ delete UI.wx; saveUI(); } else try { await forecast('top', { place }); } catch (e){ bad.textContent = e && e.words || 'The weather did not load. Try again.'; return; } d.close(); topWeather(); };
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') save(); }); const d = dialog('Weather in the top bar', [field('Place', i, 'If you add a Weather panel, its place is used instead.'), bad], [big('Save', save, 'pri')]); i.focus();
+}
 function weatherBody(p){
   const o = opts(p), box = h('div'), id = p.id; if (!o.place) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Choose a place'));
   const draw = w => { const [i, t] = WX(w.current.weather_code), d = w.daily; box.replaceChildren(h('div', { class: 'wx' }, ico(i), h('span', { class: 't' }, Math.round(w.current.temperature_2m) + '°'), h('span', {}, t, h('small', {}, `Feels like ${Math.round(w.current.apparent_temperature)}° · H ${Math.round(d.temperature_2m_max[0])}° L ${Math.round(d.temperature_2m_min[0])}°`), h('small', {}, o.place))),
     h('div', { class: 'days' }, d.time.slice(1, 6).map((x, k) => { const [ii, tt] = WX(d.weather_code[k + 1]); const g = ico(ii); return h('div', { title: tt }, fmt(new Date(x + 'T12:00'), { weekday: 'short' }), g, h('span', { class: 'r' }, (d.precipitation_probability_max[k + 1] ?? 0) + '%'), h('b', {}, Math.round(d.temperature_2m_max[k + 1]) + '°'), h('span', { class: 'lo' }, Math.round(d.temperature_2m_min[k + 1]) + '°')); }))); };
   const load = async () => {
-    try {
-      let { lat, lon } = o;
-      if (o.at !== o.place || lat === undefined){ const [name, ...rest] = o.place.split(',').map(s => s.trim()), r = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&name=' + encodeURIComponent(name))).json(), want = rest.join(' ').toLowerCase(); const g = (r.results || []).find(x => !want || (x.country + ' ' + (x.admin1 || '') + ' ' + x.country_code).toLowerCase().includes(want)) || (r.results || [])[0]; if (!g) return say(box, 'No place called "' + o.place + '".'); lat = g.latitude; lon = g.longitude; if (DB.panels[id]) setOpt(DB.panels[id], { lat, lon, at: o.place }); }
-      const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=6`)).json();
-      if (!w.current) throw 0; wxMem[id] = { at: Date.now(), place: o.place, w }; draw(w);
-    } catch { if (!wxMem[id] || wxMem[id].place !== o.place) say(box, 'The forecast did not load.'); }
+    try { draw(await forecast(id, o)); }
+    catch (e){ if (e && e.words) say(box, e.words); else if (!wxMem[id] || wxMem[id].place !== o.place) say(box, 'The forecast did not load.'); }
   };
   const c = wxMem[id]; if (c && c.place === o.place) draw(c.w); else say(box, 'Loading…');
   if (!c || c.place !== o.place || Date.now() - c.at > 18e5) load(); ticks.push(() => { if (wxMem[id] && Date.now() - wxMem[id].at > 18e5){ wxMem[id].at = Date.now(); load(); } }); return box;
@@ -836,9 +864,9 @@ const shade = t => { let n = 7; for (const c of (t || '').trim().toLowerCase()) 
 const span = e => e.allDay ? 'all day' : hm(new Date(e.start)) + ' – ' + hm(new Date(e.end));
 const googleTime = d => ymd(d).replace(/-/g, '') + 'T' + two(d.getHours()) + two(d.getMinutes()) + '00';
 function addEvent(at, a, b){ menu(at, [`Free ${hm(a)} – ${hm(b)}`, ['plus', 'Add it in Google Calendar', () => goTo('https://calendar.google.com/calendar/render?action=TEMPLATE&dates=' + googleTime(a) + '/' + googleTime(b) + '&ctz=' + encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone))]]); }
-function calendarBody(p, bigger){
+function calendarBody(p, bigger, start){
   const o = opts(p), box = h('div', { class: 'calbox' + (bigger ? ' bigcal' : '') }), first = Math.max(0, Math.min(22, +(o.from ?? 8))), last = Math.max(first + 1, Math.min(24, +(o.to ?? 20)));
-  UI.cal = UI.cal || {}; const id = p.id + (bigger ? '+' : ''); let mode = UI.cal[id] || (bigger ? 'week7' : o.show || 'week7');
+  UI.cal = UI.cal || {}; const id = p.id + (bigger ? '+' : ''); let mode = start || UI.cal[id] || (bigger ? 'week7' : o.show || 'week7');
   const range = () => { const n = new Date(); if (mode === 'week' || mode === 'today') return [dayAt(n), dayAt(n, mode === 'week' ? 7 : 1)]; const a = new Date(calAt.getFullYear(), calAt.getMonth(), 1), s = dayAt(a, -((a.getDay() + 6) % 7)); return [s, dayAt(s, 42)]; };
   const info = (e, at) => menu(at, [e.title || '(no title)', [null, fmt(new Date(e.allDay ? e.start + 'T12:00' : e.start), { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + span(e), () => {}], e.where && (isWeb(e.where) ? ['open', 'Open the link', () => goTo(e.where)] : [null, e.where, () => {}]), ['cal', 'See the day in Google Calendar', () => { const d = new Date(e.allDay ? e.start + 'T12:00' : e.start); goTo(`https://calendar.google.com/calendar/r/day/${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`); }]].filter(Boolean));
   const row = e => h('div', { class: 'ev' }, h('i', {}, e.allDay ? 'all day' : hm(new Date(e.start))), h('span', {}, e.title || '(no title)', e.where && h('small', {}, e.where)));
@@ -876,7 +904,7 @@ function calendarBody(p, bigger){
   const load = async (a, b, key) => { evMem[key] = { ...(evMem[key] || {}), busy: true }; try { evMem[key] = { at: Date.now(), list: await askEvents(a, b) }; } catch (e){ evMem[key] = { at: Date.now(), list: evMem[key].list, bad: evMem[key].list ? '' : 'The calendar did not load: ' + e.message }; } if (box.isConnected) draw(); };
   draw(); box.redraw = draw; let min = new Date().getMinutes(); ticks.push(() => { const n = new Date().getMinutes(); if (n !== min){ min = n; if (!menuEl) draw(); } }); return box;
 }
-function bigCalendar(p){ p = p || live('panels').find(x => x.type === 'calendar') || { id: 'cal', options: '{}' }; const keepT = ticks; ticks = []; const d = dialog('Calendar', calendarBody(p, true)); ticks = keepT; d.classList.add('wide'); d.addEventListener('close', () => document.querySelectorAll('.panel .calbox').forEach(x => x.redraw())); }
+function bigCalendar(p, start){ p = p || live('panels').find(x => x.type === 'calendar') || { id: 'cal', options: '{}' }; const keepT = ticks; ticks = []; const d = dialog('Calendar', calendarBody(p, true, start)); ticks = keepT; d.classList.add('wide'); d.addEventListener('close', () => document.querySelectorAll('.panel .calbox').forEach(x => x.redraw())); }
 const feedMem = {};
 function feedBody(p){
   const o = opts(p), u = cleanUrl(o.address), box = h('div', { class: 'feed' }); if (!u) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Choose a feed')); if (!LINK) return h('div', { class: 'empty' }, 'Connect your Sheet first: the script reads the feed for this page.');
@@ -1113,7 +1141,7 @@ function render(soft){
   if (!DB) return gate();
   if (soft && ($('dialog[open]') || menuEl || drag || document.activeElement?.closest?.('#cols') && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){ stale = true; return; }
   stale = false; dropLetters(); if (!pagesNow().length) put('pages', { name: 'Main', columns: '3,3,3', background: 'preset:grid', shade: 60, search: 'yes', order: 1 });
-  const pg = pageNow(), y = scrollY; UI.page = pg.id; clock(); document.title = pg.name + ' · Command Center'; $('#app').hidden = false; $('#gate').hidden = true;
+  const pg = pageNow(), y = scrollY; UI.page = pg.id; clock(); topWeather(); document.title = pg.name + ' · Command Center'; $('#app').hidden = false; $('#gate').hidden = true;
   document.body.classList.toggle('arr', arranging); document.body.classList.toggle('nocmd', pg.search === ''); $('#cmd').hidden = pg.search === '';
   $('#tabs').replaceChildren(...pagesNow().map((x, i) => { const b = h('button', { 'aria-current': String(x === pg), title: 'Right-click for settings', onclick: () => goPage(x.id), oncontextmenu: e => { e.preventDefault(); pageSettings(x); } }, h('i', {}, i + 1), x.name);
     b.addEventListener('dragover', e => { if (drag?.panel && x !== pg){ e.preventDefault(); b.classList.add('over'); } }); b.addEventListener('dragleave', () => b.classList.remove('over')); b.addEventListener('drop', e => { if (!drag?.panel) return; e.preventDefault(); put('panels', drag.panel, { page: x.id, column: 1, order: nextOrder(panelsOf(x.id).filter(z => +z.column === 1)) }); toast('Moved to ' + x.name); }); return b; }), btn('plus', 'New page', newPage));
@@ -1125,7 +1153,18 @@ function render(soft){
   if (!ps.length) cols[0].append(h('div', { class: 'empty' }, 'Nothing here yet. ', h('button', { onclick: addWidget }, 'Add a panel')));
   grid.style.gridTemplateColumns = w.slice(0, k).map(x => `minmax(0,${k < w.length ? 1 : x}fr)`).join(' '); grid.style.maxWidth = (w.length === 1 ? 640 : Math.max(k * 300, w.reduce((a, b) => a + b, 0) * 135)) + 'px'; grid.replaceChildren(...cols); scrollTo(0, y); showSync(); if (hitList.length) drawHits();
 }
-function clock(){ const d = new Date(); const e = $('#now'); if (e) e.textContent = fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }) + '  ' + hm(d); }
+function clock(){ const d = new Date(); const e = $('#when'); if (e) e.textContent = fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }) + '  ' + hm(d); }
+/* the month, under the time */
+function monthBox(){
+  const from = $('#when'); if (menuEl?.from === from) return closeMenu(); closeMenu();
+  const m = menuEl = h('div', { class: 'mon', role: 'dialog', 'aria-label': 'Month' }); m.from = from; from.setAttribute('aria-expanded', 'true'); let at = new Date();
+  const go = n => { at = n ? new Date(at.getFullYear(), at.getMonth() + n, 1) : new Date(); draw(); $(n ? `[aria-label="${n < 0 ? 'Previous' : 'Next'} month"]` : '.now', m).focus(); };
+  const draw = () => { const now = ymd(new Date()), one = new Date(at.getFullYear(), at.getMonth(), 1), a = dayAt(one, -((one.getDay() + 6) % 7));
+    m.replaceChildren(h('div', { class: 'calh' }, btn('left', 'Previous month', () => go(-1)), h('button', { title: 'Back to today', onclick: () => go(0) }, fmt(at, { month: 'long', year: 'numeric' })), btn('right', 'Next month', () => go(1))),
+      h('div', { class: 'cal' }, ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h('span', {}, x)), [...Array(42)].map((_, i) => { const d = dayAt(a, i), today = ymd(d) === now; return h('button', { class: [d.getMonth() !== at.getMonth() && 'out', today && 'now'].filter(Boolean).join(' '), 'aria-current': today && 'date', 'aria-label': fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }), onclick: () => { closeMenu(); calAt = d; bigCalendar(null, 'day'); } }, d.getDate()); }))); };
+  m.addEventListener('keydown', e => { const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!n) return; e.preventDefault(); e.stopPropagation(); const days = [...m.querySelectorAll('.cal button')], i = days.indexOf(document.activeElement); (days[i < 0 ? 0 : i + n] || document.activeElement).focus(); });
+  draw(); document.body.append(m); const r = from.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(r.left + r.width / 2 - m.offsetWidth / 2, innerWidth - m.offsetWidth - 8)) + 'px'; m.style.top = r.bottom + 9 + 'px'; $('.now', m).focus({ preventScroll: true });
+}
 
 /* ---- setting up ---- */
 function backup(){ const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ app: 'command-center', v: 1, data: Object.fromEntries(KINDS.map(k => [k, live(k)])) }, null, 1)], { type: 'application/json' })), download: 'command-center-' + ymd(new Date()) + '.json' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
@@ -1168,7 +1207,7 @@ function settings(){
     h('h3', {}, 'Theme'), seg(UI.theme, Object.entries(THEMES).map(([k, t]) => [k, t[0], () => h('span', { class: 'sw', style: { background: `linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)`, border: '1px solid ' + t[3] } })]), setTheme),
     h('h3', {}, 'Links'), check('Open links in a new tab', UI.newTab, v => { UI.newTab = v; saveUI(); render(); }),
     h('h3', {}, 'Copy of everything'), h('div', { class: 'seg' }, big('Download', backup), big('Load a file', () => pickFile(() => d.close()))),
-    h('h3', {}, 'This device'), big('Forget everything here', () => { if (!confirm(LINK && !waiting() ? 'Remove the links and the password from this browser? Your Sheet keeps everything.' : 'Remove everything from this browser? What is not in a Sheet or a file will be lost.')) return; ['data', 'dirty', 'sheet', 'ui', 'newpw'].forEach(k => localStorage.removeItem('cc.' + k)); location.href = location.pathname; }, 'del')]);
+    h('h3', {}, 'This device'), big('Forget everything here', () => { if (!confirm(LINK && !waiting() ? 'Remove the links and the password from this browser? Your Sheet keeps everything.' : 'Remove everything from this browser? What is not in a Sheet or a file will be lost.')) return; ['data', 'dirty', 'sheet', 'ui', 'newpw', 'wx'].forEach(k => localStorage.removeItem('cc.' + k)); location.href = location.pathname; }, 'del')]);
 }
 function gate(){
   $('#app').hidden = true; const g = $('#gate'); g.hidden = false; const m = /#sheet=(.+)/.exec(location.hash); let url = ''; try { url = m ? decodeURIComponent(m[1]) : ''; } catch {}
@@ -1178,6 +1217,7 @@ function gate(){
 $('#eng').onclick = e => menu(e.currentTarget, ['Web', 'Images', 'Dictionaries'].flatMap((g, i) => [i && '-', g, ...Object.entries(ENGINES).filter(([, x]) => x[2] === g).map(([k, x]) => ['', x[0], () => { UI.engine = k; saveUI(); $('#eng').textContent = x[0]; $('#q').focus(); }, UI.engine === k ? 'now' : '!' + x[3]])]));
 $('#q').addEventListener('input', find); $('#q').addEventListener('focus', find); $('#q').addEventListener('blur', () => { $('#hits').hidden = true; if (DB && pageNow()?.search === '' && !hitList.length){ $('#cmd').hidden = true; document.body.classList.add('nocmd'); } });
 $('#q').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if (hitList.length){ hit = (hit + (e.key === 'ArrowDown' ? 1 : -1) + hitList.length) % hitList.length; drawHits(); } } else if (e.key === 'Enter'){ e.preventDefault(); if (!hitList.length) find(); run(hit); } else if (e.key === 'Escape'){ e.target.value = ''; hitList = []; e.target.blur(); } });
+$('#when').onclick = monthBox; $('#wx').onclick = weatherClick; setInterval(() => { if (!document.hidden) topWeather(); }, 6e4);
 $('#add').onclick = addWidget; $('#arr').onclick = () => arrange(); $('#pset').onclick = () => pageSettings(); $('#gear').onclick = settings; $('#help').onclick = shortcuts; $('#pal').onclick = e => nextTheme(e.shiftKey ? -1 : 1); $('#sync').onclick = () => LINK ? (sheetBad && sheetSays !== 'offline' ? toast(sheetSays) : 0, sync()) : settings();
 addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); return nextTheme(e.shiftKey ? -1 : 1); }
@@ -1191,7 +1231,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('paste', e => { if (!DB || $('dialog[open]') || /INPUT|TEXTAREA/.test(e.target.tagName)) return; const t = (e.clipboardData.getData('text') || '').trim(); if (/^https?:\/\/\S+$/i.test(t)) editLink(null, null, { address: t }); });
 addEventListener('scroll', dropLetters, { passive: true }); addEventListener('resize', () => { dropLetters(); closeMenu(); if (DB && pageNow() && !$('dialog[open]')) background(pageNow()); if (DB && pageNow() && room(widths(pageNow()).length) !== foldAt) render(true); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; sync(); for (const k in evMem) if (Date.now() - evMem[k].at > 3e4) evMem[k].at = 0; document.querySelectorAll('.calbox').forEach(x => x.redraw?.()); }); addEventListener('online', () => sync()); addEventListener('offline', () => { if (LINK){ sheetBad = true; sheetSays = 'offline'; showSync(); } }); setInterval(() => { if (!document.hidden) sync(); }, 3e5);
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; topWeather(); sync(); for (const k in evMem) if (Date.now() - evMem[k].at > 3e4) evMem[k].at = 0; document.querySelectorAll('.calbox').forEach(x => x.redraw?.()); }); addEventListener('online', () => sync()); addEventListener('offline', () => { if (LINK){ sheetBad = true; sheetSays = 'offline'; showSync(); } }); setInterval(() => { if (!document.hidden) sync(); }, 3e5);
 /* another tab with this page open changed something */
 addEventListener('storage', e => { if (e.key === 'cc.data' && e.newValue){ DB = store.get('data', DB); DIRTY = store.get('dirty', blank()); frame = ''; render(true); } else if (e.key === 'cc.sheet') LINK = store.get('sheet', null); });
 document.addEventListener('focusout', () => setTimeout(() => { if (stale) render(true); }));
