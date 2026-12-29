@@ -1057,6 +1057,8 @@ function shortcuts(){ dialog('Keyboard shortcuts', h('div', { class: 'kb' }, [['
 /* ---- drawing it all ---- */
 let foldAt = 0;
 const room = n => Math.max(1, Math.min(n, Math.floor((innerWidth - 16) / 262)));
+/* on a phone, with everything in one column: the middle column first, then the ones to its right, then the ones to its left */
+function oneByOne(ps, n, k){ if (k > 1 || n < 3) return ps; const mid = Math.ceil(n / 2), place = p => { const c = Math.min(Math.max(1, +p.column || 1), n); return c >= mid ? c - mid : c + n; }; return ps.map((p, i) => [p, i]).sort((a, b) => place(a[0]) - place(b[0]) || a[1] - b[1]).map(x => x[0]); }
 function render(soft){
   if (!DB) return gate();
   if (soft && ($('dialog[open]') || menuEl || drag || document.activeElement?.closest?.('#cols') && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){ stale = true; return; }
@@ -1066,7 +1068,7 @@ function render(soft){
   $('#tabs').replaceChildren(...pagesNow().map((x, i) => { const b = h('button', { 'aria-current': String(x === pg), title: 'Right-click for settings', onclick: () => goPage(x.id), oncontextmenu: e => { e.preventDefault(); pageSettings(x); } }, h('i', {}, i + 1), x.name);
     b.addEventListener('dragover', e => { if (drag?.panel && x !== pg){ e.preventDefault(); b.classList.add('over'); } }); b.addEventListener('dragleave', () => b.classList.remove('over')); b.addEventListener('drop', e => { if (!drag?.panel) return; e.preventDefault(); put('panels', drag.panel, { page: x.id, column: 1, order: nextOrder(panelsOf(x.id).filter(z => +z.column === 1)) }); toast('Moved to ' + x.name); }); return b; }), btn('plus', 'New page', newPage));
   $('#arr').classList.toggle('on', arranging); if (!ENGINES[UI.engine]) UI.engine = 'google'; $('#eng').textContent = ENGINES[UI.engine][0]; background(pg);
-  const w = widths(pg), k = foldAt = room(w.length), grid = $('#cols'), ps = panelsOf(pg.id), now = [pg.id, pg.columns, k, arranging, ...ps.map(p => p.id + p.column)].join();
+  const w = widths(pg), k = foldAt = room(w.length), grid = $('#cols'), ps = oneByOne(panelsOf(pg.id), w.length, k), now = [pg.id, pg.columns, k, arranging, ...ps.map(p => p.id + p.column)].join();
   if (now === frame && !arranging && ps.length){ ps.forEach(p => { const e = grid.querySelector(`[data-panel="${CSS.escape(p.id)}"]`); if (e && e.sig !== sigOf(p)) e.replaceWith(panelBox(p)); }); scrollTo(0, y); showSync(); return; }
   frame = now; const cols = w.slice(0, k).map(() => h('div', { class: 'col' }));
   ps.forEach(p => cols[Math.min(Math.max(1, +p.column || 1), k) - 1].append(panelBox(p))); if (arranging) cols.forEach((c, i) => armColumn(c, i + 1));
