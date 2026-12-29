@@ -985,6 +985,15 @@ function arrange(on = !arranging){ arranging = on; render(); if (on) toast('Drag
 /* ---- background patterns: drawn once for the screen, in the theme's colours ---- */
 let seed = 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const seg2 = (c, x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+/* code rain: every column has its own speed, and each step only redraws the letters that changed */
+const mess = n => { n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); n = Math.imul(n ^ n >>> 12, 0x297a2d39); return ((n ^ n >>> 15) >>> 0) / 4294967296; };
+function rainOf(c, w, h, k){
+  seed = 5; const f = Math.max(5, k.s * 14), hh = Math.ceil(f * 1.2), rows = Math.ceil(h / hh) + 1, cols = [...Array(Math.ceil(w / f))].map(() => { const n = 5 + Math.floor(rnd() * 14); return { n, loop: rows + n + Math.floor(rnd() * 18), at: rnd() * 200, speed: 1.2 + rnd() * 2.4, salt: Math.floor(rnd() * 9999), head: 0 }; });
+  c.font = f + 'px "IBM Plex Mono",monospace';
+  const cell = (x, i) => { const q = cols[x]; if (i < 0 || i >= rows) return; const d = q.head - i, r = mess(q.salt * 131 + i), on = d >= 0 && d < q.n; c.clearRect(Math.floor(x * f), i * hh, Math.ceil(f), hh); if (!on && r > .45) return; c.fillStyle = on ? d < 1 ? k.y : d < 5 ? k.b : k.a : k.z; c.fillText('01<>/{}=+*;:#$ABCDEF'[Math.floor(r * 9973) % 20], Math.floor(x * f) + 2, i * hh + f - 1); };
+  const go = t => cols.forEach((q, x) => { const was = q.head, now = Math.floor(q.at + t * q.speed) % q.loop; if (now === was) return; q.head = now; if (now === was + 1){ [now, now - 1, now - 5, now - q.n].forEach(i => cell(x, i)); } else for (let i = 0; i < rows; i++) cell(x, i); });
+  return { go, all(){ cols.forEach((q, x) => { q.head = Math.floor(q.at) % q.loop; for (let i = 0; i < rows; i++) cell(x, i); }); } };
+}
 const PATS = {
   grid: ['Grid', (c, w, h, k) => { c.strokeStyle = k.a; for (let x = 0; x < w; x += k.s * 44) seg2(c, x + .5, 0, x + .5, h); for (let y = 0; y < h; y += k.s * 44) seg2(c, 0, y + .5, w, y + .5); }],
   dots: ['Dots', (c, w, h, k) => { c.fillStyle = k.b; for (let x = k.s * 11; x < w; x += k.s * 22) for (let y = k.s * 11; y < h; y += k.s * 22) c.fillRect(x | 0, y | 0, 2, 2); }],
@@ -1001,20 +1010,21 @@ const PATS = {
   contour: ['Contour map', (c, w, h, k) => { const s = Math.max(3, k.s * 10), u = 1 / (k.s * 260), f = (x, y) => Math.sin(x * u * 1.7 + 1) + Math.sin(y * u * 2.1 + x * u * .8) + .7 * Math.sin((x + y) * u * 1.3 + 2) + .5 * Math.cos(x * u * 3.1 - y * u * 2.3) + .25 * Math.sin(x * u * 6 + 3 * Math.sin(y * u * 2)), nx = Math.ceil(w / s) + 1, ny = Math.ceil(h / s) + 1, v = [];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v.push(f(i * s, j * s));
     for (let l = -14; l <= 14; l++){ const z = l * .22 + .01; c.strokeStyle = l % 5 ? k.a : k.b; c.beginPath(); for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++){ const q = [v[j * nx + i], v[j * nx + i + 1], v[(j + 1) * nx + i + 1], v[(j + 1) * nx + i]], P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = []; for (let e = 0; e < 4; e++){ const a = q[e], b = q[(e + 1) % 4]; if (a < z !== b < z){ const t = (z - a) / (b - a), A = P[e], B = P[(e + 1) % 4]; hit.push([(A[0] + (B[0] - A[0]) * t) * s, (A[1] + (B[1] - A[1]) * t) * s]); } } for (let e = 0; e + 1 < hit.length; e += 2){ c.moveTo(...hit[e]); c.lineTo(...hit[e + 1]); } } c.stroke(); } }],
-  rain: ['Code rain', (c, w, h, k) => { seed = 5; const f = Math.max(5, k.s * 14); c.font = f + 'px "IBM Plex Mono",monospace'; for (let x = 2; x < w; x += f){ const s = rnd() * h, n = 5 + rnd() * 14; for (let y = f; y < h + f; y += f * 1.15){ const d = (y - s + h * 2) % h / (f * 1.15); if (d > n && rnd() < .55) continue; c.fillStyle = d < n ? d > n - 1.2 ? k.y : d > n - 5 ? k.b : k.a : k.z; c.fillText('01<>/{}=+*;:#$ABCDEF'[Math.floor(rnd() * 20)], x, y); } } }],
+  rain: ['Code rain', (c, w, h, k) => { const r = rainOf(c, w, h, k); r.all(); return r; }],
   hex: ['Hex dump', (c, w, h, k) => { seed = 9; const f = Math.max(5, k.s * 12); c.font = f + 'px "IBM Plex Mono",monospace'; for (let y = f * 1.5, r = 0; y < h + f; y += f * 1.7, r++){ c.fillStyle = k.y; c.fillText((r * 16).toString(16).padStart(6, '0'), f, y); c.fillStyle = k.a; for (let x = f * 6.5; x < w; x += f * 1.9) c.fillText(Math.floor(rnd() * 256).toString(16).padStart(2, '0'), x, y); } }],
   stars: ['Stars', (c, w, h, k) => { seed = 33; for (let i = 0; i < w * h / (k.s * 800); i++){ const s = rnd(), z = s > .95 ? 2 : 1; c.fillStyle = s > .95 ? k.Y : s > .6 ? k.c : k.b; c.fillRect(rnd() * w | 0, rnd() * h | 0, z, z); } }],
   radar: ['Radar', (c, w, h, k) => { const x = w / 2, y = h / 2, R = Math.hypot(x, y); c.strokeStyle = k.a; for (let r = k.s * 60; r < R; r += k.s * 60){ c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); } for (let a = 0; a < 6; a++){ const t = a * Math.PI / 6; seg2(c, x - R * Math.cos(t), y - R * Math.sin(t), x + R * Math.cos(t), y + R * Math.sin(t)); } c.fillStyle = k.z; c.beginPath(); c.moveTo(x, y); c.arc(x, y, R, -1.1, -.62); c.fill(); c.strokeStyle = k.y; seg2(c, x, y, x + R * Math.cos(-.62), y + R * Math.sin(-.62)); }]
 };
 function paint(cv, name, w, h, small){
   const [, bg, fg, , , punct] = THEMES[UI.theme], d = Math.min(2, devicePixelRatio || 1), c = cv.getContext('2d'), m = small ? 1.9 : 1; cv.width = w * d; cv.height = h * d; cv.style.width = w + 'px'; cv.style.height = h + 'px'; c.scale(d, d); c.lineWidth = 1;
-  if (PATS[name]) PATS[name][1](c, w, h, { s: small ? .45 : 1, bg, z: mix(fg, bg, .055 * m), a: mix(fg, bg, .11 * m), b: mix(fg, bg, .19 * m), c: mix(fg, bg, .4), y: mix(punct, bg, .32 * m), Y: mix(punct, bg, .85) });
+  if (PATS[name]) return PATS[name][1](c, w, h, { s: small ? .45 : 1, bg, z: mix(fg, bg, .055 * m), a: mix(fg, bg, .11 * m), b: mix(fg, bg, .19 * m), c: mix(fg, bg, .4), y: mix(punct, bg, .32 * m), Y: mix(punct, bg, .85) });
 }
-let painted = '';
+let painted = '', rain = null, rainT = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)');
+setInterval(() => { if (rain && !document.hidden && !calm.matches) rain.go(rainT += .1); }, 100);
 function pattern(name){
-  const cv = $('#pat'), on = !!PATS[name]; cv.hidden = !on; if (!on) return;
+  const cv = $('#pat'), on = !!PATS[name]; cv.hidden = !on; if (!on){ rain = null; painted = ''; return; }
   const [n, w, h] = painted.split('|'); if (n === name + UI.theme && +w === innerWidth && +h >= innerHeight) return;
-  const tall = innerHeight + 120; paint(cv, name, innerWidth, tall); painted = [name + UI.theme, innerWidth, tall].join('|');      /* a bit taller: on a phone the address bar comes and goes */
+  const tall = innerHeight + 120, moving = paint(cv, name, innerWidth, tall); rain = name === 'rain' ? moving : null; if (rain) rain.go(rainT); painted = [name + UI.theme, innerWidth, tall].join('|');      /* a bit taller: on a phone the address bar comes and goes */
 }
 
 /* ---- pages ---- */
