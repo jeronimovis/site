@@ -245,7 +245,7 @@ ol.st{padding-left:22px;margin:0 0 14px}ol.st li{margin-bottom:9px}
 .msg{color:var(--err);min-height:1.5em;margin:8px 0 0}
 @media (max-width:640px){
   body{font-size:14.5px}#top{padding:0 6px}.tb .w{display:none}#brand b{display:none}#brand{margin-right:4px}#cmd{margin:18px auto}.two{grid-template-columns:1fr}
-  .v-list .item{padding-block:7px}.v-term .item{padding-block:6px}.v-chips .item{padding:8px 11px;font-size:13.5px}#cols{padding-inline:10px}#q,.f input,.f textarea,.f select,textarea.ed,.add input{font-size:16px !important}
+  .v-list .item{padding-block:7px}.v-term .item{padding-block:6px}.v-chips .item{padding:8px 11px;font-size:13.5px}#cols{padding-inline:10px}#q,.f input,.f textarea,.f select,textarea.ed,.add input,.conv input,.conv select{font-size:16px !important}
   .menu button{padding-block:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
@@ -314,7 +314,7 @@ function doGet() { return reply({ ok: false, error: 'hello' }); }
 function doPost(e) {
   let q;
   try { q = JSON.parse(e.postData.contents); } catch (err) { return reply({ ok: false, error: 'bad request' }); }
-  if (PASSWORD.length < 8) return reply({ ok: false, error: 'no password' });
+  if (PASSWORD.length < 8 || PASSWORD === '__' + 'PASSWORD__') return reply({ ok: false, error: 'no password' });
   if (String(q.password) !== PASSWORD) { Utilities.sleep(1500); return reply({ ok: false, error: 'password' }); }
   try {
     if (q.action === 'sync') return reply({ ok: true, data: sync(q.changes || {}) });
@@ -355,6 +355,7 @@ function syncTab(name, incoming) {
     const r = {};
     cols.forEach(c => { const i = head.indexOf(c); r[c] = i < 0 ? '' : String(line[i]); });
     if (!r.id) { r.id = Utilities.getUuid().slice(0, 8); r.updated = String(Date.now()); touched = true; }   /* a row typed by hand */
+    if (/^(false|no|0)$/i.test(r.deleted)) r.deleted = '';
     if (r.deleted && Number(r.updated) < oldest) { touched = true; return; }
     rows.push(r);
   });
@@ -464,9 +465,9 @@ function put(kind, rec, change){
 const setOpt = (p, o) => put('panels', p, { options: JSON.stringify({ ...opts(p), ...o }) });
 const nextOrder = list => list.reduce((m, r) => Math.max(m, +r.order || 0), 0) + 1;
 /* removes records, with a way back */
-function remove(list, words){
+function remove(list, words, after){
   list.forEach(([k, r]) => put(k, r, { deleted: 'yes' })); render();
-  toast(words, 'Undo', () => { list.forEach(([k, r]) => put(k, DB[k][r.id] || r, { deleted: '' })); render(); });
+  toast(words, 'Undo', () => { list.forEach(([k, r]) => put(k, DB[k][r.id] || r, { deleted: '' })); render(); after && after(); });
 }
 const contents = p => ['links', 'notes', 'tasks'].flatMap(k => inPanel(k, p.id).map(r => [k, r]));
 
@@ -491,11 +492,14 @@ async function sync(){
   catch (e){ sheetBad = true; sheetSays = e.message; }
   busy = false; showSync(); if (again){ again = false; later(300); }
 }
+/* yes or empty: a FALSE typed in the Sheet is empty too */
+const FLAGS = ['done', 'deleted', 'tint', 'clear', 'search'];
 /* the Sheet's version wins, except for what changed here and hasn't arrived yet */
 function merge(data, sent){
   for (const k of KINDS){
     const mine = DB[k], fresh = {};
     for (const [id, u] of Object.entries(sent[k] || {})) if (mine[id] && mine[id].updated === u) delete DIRTY[k][id];
+    for (const r of data[k] || []) for (const c of FLAGS) if (/^\s*(false|no|0)\s*$/i.test(r[c])) r[c] = '';
     for (const r of data[k] || []) fresh[r.id] = DIRTY[k][r.id] && mine[r.id] ? mine[r.id] : Object.assign(mine[r.id] || {}, r, { updated: +r.updated || 1 });
     for (const id of Object.keys(DIRTY[k])) if (mine[id]) fresh[id] = mine[id];
     DB[k] = fresh;
@@ -542,7 +546,7 @@ function imageUrl(u){
   if ((m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/.exec(u))) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w2400`;
   if ((m = /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/(.+)$/.exec(u))) return 'https://raw.githubusercontent.com/' + m[1] + '/' + m[2].replace(/\?.*$/, '');
   if ((m = /^https?:\/\/(?:www\.)?imgur\.com\/(\w+)$/.exec(u))) return `https://i.imgur.com/${m[1]}.jpg`;
-  if ((m = /^(https?:\/\/(?:www\.)?dropbox\.com\/.+?)([?&])dl=0/.exec(u))) return m[1] + m[2] + 'raw=1';
+  if (/^https?:\/\/(?:www\.)?dropbox\.com\/.+[?&]dl=0(?=&|#|$)/.test(u)) return u.replace(/([?&])dl=0(?=&|#|$)/, '$1raw=1');
   return /^(https?:|data:image\/)/i.test(u) ? u : '';
 }
 const toastEl = $('#toast'); let toastT;
@@ -550,7 +554,7 @@ function toast(text, act, fn){
   const t = toastEl; clearTimeout(toastT); t.replaceChildren(text, act ? h('button', { onclick: () => { t.hidden = true; fn(); } }, act) : '');
   ($('dialog[open]') || document.body).append(t); t.hidden = false; toastT = setTimeout(() => t.hidden = true, act ? 8000 : 2200);
 }
-function beep(){ try { const a = new AudioContext(); [0, .25, .5].forEach(s => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 660; g.gain.value = .08; o.connect(g).connect(a.destination); o.start(a.currentTime + s); o.stop(a.currentTime + s + .14); }); } catch {} }
+function beep(){ try { const a = new AudioContext(); setTimeout(() => a.close(), 1500); [0, .25, .5].forEach(s => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 660; g.gain.value = .08; o.connect(g).connect(a.destination); o.start(a.currentTime + s); o.stop(a.currentTime + s + .14); }); } catch {} }
 const btn = (icon, label, fn, cls = 'ic') => h('button', { class: cls, title: label, 'aria-label': label, onclick: fn }, ico(icon));
 
 /* menu: items are [icon, words, action, note, danger], '-' or a string for a heading */
@@ -616,7 +620,7 @@ function linksBody(p){
 }
 const mark = (e, l) => { e.dataset.link = l.id; return e; };
 const countGroup = (list, g) => { let n = 0; for (const l of list.slice(list.indexOf(g) + 1)){ if (l.kind === 'group') break; if (l.kind !== 'divider') n++; } return n; };
-const linkMenu = (l, p) => [['open', 'Open in a new tab', () => open(l.address, '_blank', 'noopener')], ['copy', 'Copy address', () => navigator.clipboard.writeText(l.address).then(() => toast('Copied'), () => toast('The browser did not allow copying'))], '-',
+const linkMenu = (l, p) => [['open', 'Open in a new tab', () => isWeb(l.address) ? open(l.address, '_blank', 'noopener') : toast('That address does not look right.')], ['copy', 'Copy address', () => navigator.clipboard.writeText(l.address).then(() => toast('Copied'), () => toast('The browser did not allow copying'))], '-',
   ['pen', 'Edit', () => editLink(l, p)], ['move', 'Move or copy', () => moveLink(l)], ['trash', 'Delete', () => remove([['links', l]], 'Link deleted'), '', true]];
 function panelList(filter = () => true){ return pagesNow().flatMap(pg => panelsOf(pg.id).filter(filter).map(p => [p.id, pg.name + ' / ' + (p.name || p.type)])); }
 const linkPanels = () => panelList(p => p.type === 'links');
@@ -630,6 +634,8 @@ function iconPicker(value, onpick, of){
   return { show, el: h('div', {}, h('label', { class: 'f' }, h('span', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, 'Icon', pre), i, h('small', {}, 'Leave it empty to use the site’s own icon.')),
     h('div', { class: 'icp f' }, LINK_ICONS.map(n => h('button', { type: 'button', title: n, 'aria-label': 'Icon: ' + n, onclick: () => { i.value = 'ic:' + n; onpick(i.value); show(); } }, ico(n))))) };
 }
+/* a title as people read it: &amp; is & */
+const plain = t => new DOMParser().parseFromString('<title>' + (t || ''), 'text/html').title;
 function editLink(l, p, seed = {}){
   if (l && l.kind === 'divider') return remove([['links', l]], 'Divider deleted');
   const kind = l ? l.kind || 'link' : seed.kind || 'link', r = { name: '', address: '', icon: '', note: '', ...seed, ...(l || {}) };
@@ -641,7 +647,7 @@ function editLink(l, p, seed = {}){
     const panel = l ? l.panel : p ? p.id : where.value; if (!panel){ bad.textContent = 'Add a links panel first.'; return; }
     const had = name.value.trim(), rec = put('links', l || { kind, panel, order: nextOrder(inPanel('links', panel)), added: Date.now() }, { name: had || (kind === 'link' ? host(address) : 'Group'), address, icon, note: note.value.trim() });
     d.close(); render(); if (more) editLink(null, p || DB.panels[panel]);
-    if (!had && kind === 'link' && LINK) try { const j = await ask({ action: 'title', address }); if (j.title && rec.name === host(address)){ put('links', DB.links[rec.id] || rec, { name: j.title }); render(true); } } catch {}
+    if (!had && kind === 'link' && LINK) try { const j = await ask({ action: 'title', address }); const t = plain(j.title); if (t && rec.name === host(address)){ put('links', DB.links[rec.id] || rec, { name: t }); render(true); } } catch {}
   };
   [name, addr, note].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); save(); } }));
   const d = dialog((l ? 'Edit ' : 'Add ') + kind, [kind === 'link' && field('Address', addr), field('Name', name), pick && pick.el, kind === 'link' && field('Description', note, 'Shows in the rows view instead of the address.'), where && field('Panel', where), bad],
@@ -650,7 +656,7 @@ function editLink(l, p, seed = {}){
 }
 function editLinks(p){
   const box = h('div'), draw = () => { const list = inPanel('links', p.id); box.replaceChildren(...list.map((l, i) => h('div', { class: 'el' }, l.kind === 'link' || !l.kind ? linkIcon(l) : ico(l.kind === 'group' ? 'group' : 'line'), h('span', { class: 'n' }, l.kind === 'divider' ? 'Divider line' : l.name),
-    btn('up', 'Move up', () => swap(list, i, -1)), btn('fold', 'Move down', () => swap(list, i, 1)), l.kind !== 'divider' && btn('pen', 'Edit', () => { d.close(); editLink(l, p); }), btn('trash', 'Delete', () => { remove([['links', l]], 'Deleted'); draw(); })))); if (!list.length) box.append(h('p', { class: 'empty' }, 'No links here yet.')); };
+    btn('up', 'Move up', () => swap(list, i, -1)), btn('fold', 'Move down', () => swap(list, i, 1)), l.kind !== 'divider' && btn('pen', 'Edit', () => { d.close(); editLink(l, p); }), btn('trash', 'Delete', () => { remove([['links', l]], 'Deleted', draw); draw(); })))); if (!list.length) box.append(h('p', { class: 'empty' }, 'No links here yet.')); };
   const swap = (list, i, s) => { const j = i + s; if (j < 0 || j >= list.length) return; const a = [...list]; [a[i], a[j]] = [a[j], a[i]]; reorder('links', a); draw(); };
   const d = dialog('Links in ' + (p.name || 'this panel'), box, [big('Add group', () => { d.close(); editLink(null, p, { kind: 'group' }); }), big('Add divider', () => { addDivider(p); draw(); }), big('Add link', () => { d.close(); editLink(null, p); }, 'pri')]);
   d.addEventListener('close', () => render()); draw();
@@ -667,13 +673,16 @@ function sortLinks(p, how){
 
 /* ---- notes: a little Markdown ---- */
 function inline(text, into){
-  const re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>]+[^\s<>.,;:!?)\]'"])|\*\*(.+?)\*\*|`([^`]+)`|~~(.+?)~~|\*([^*\s][^*]*)\*/g; let at = 0, m;
+  const re = /\\([_*`~])|\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|(https?:\/\/[^\s<>]+[^\s<>.,;:!?)\]'"])|\*\*(.+?)\*\*(?!\*(?!\*))|`([^`]+)`|~~(.+?)~~|\*((?:\\.|[^*\\\s])(?:\\.|[^*\\])*)\*/g; let at = 0, m;
   while ((m = re.exec(text))){
-    into.append(text.slice(at, m.index).replace(/\\([_*])/g, '$1')); at = re.lastIndex;
-    if (m[2] || m[3]) into.append(h('a', { href: m[2] || m[3], target: '_blank', rel: 'noopener' }, m[1] || m[3]));
-    else { const e = h(m[4] ? 'strong' : m[5] ? 'code' : m[6] ? 's' : 'em'); m[5] ? e.append(m[5]) : inline(m[4] || m[6] || m[7], e); into.append(e); }
+    into.append(text.slice(at, m.index)); let [, sign, name, to, bare, bold, code, gone, it] = m;
+    if (bare) while (text[re.lastIndex] === ')' && bare.split('(').length > bare.split(')').length){ bare += ')'; re.lastIndex++; }   /* …/Foo_(bar) keeps its last one */
+    at = re.lastIndex;
+    if (sign) into.append(sign);
+    else if (to || bare) into.append(h('a', { href: to || bare, target: '_blank', rel: 'noopener' }, name || bare));
+    else { const e = h(bold ? 'strong' : code ? 'code' : gone ? 's' : 'em'); code ? e.append(code) : inline(bold || gone || it, e); into.append(e); }
   }
-  into.append(text.slice(at).replace(/\\([_*])/g, '$1')); return into;
+  into.append(text.slice(at)); return into;
 }
 function md(text){
   const out = h('div', { class: 'note' }); let list = null, para = null;
@@ -692,10 +701,12 @@ function md(text){
 function notesBody(p){
   const box = h('div'); let list = inPanel('notes', p.id);
   const cur = () => list.find(n => n.id === UI.note[p.id]) || list[0];
-  const fresh = () => { const n = put('notes', { title: 'Note ' + (list.length + 1), text: '', panel: p.id, order: nextOrder(list) }); UI.note[p.id] = n.id; saveUI(); list = inPanel('notes', p.id); draw(true); };
+  const fresh = () => { const n = put('notes', { title: 'Note ' + (list.length + 1), text: '', panel: p.id, order: nextOrder(list) }); UI.note[p.id] = n.id; saveUI(); list = inPanel('notes', p.id); box.isConnected ? draw(true) : render(); };
+  /* a click on a tab while writing: what is written is saved first, and the click still counts */
+  const done = () => { const t = $('textarea.ed', box); if (t) t.blur(); };
   function draw(edit){
     const n = cur(); if (!n) return box.replaceChildren(h('div', { class: 'empty' }, h('button', { onclick: fresh }, 'Write a note')));
-    const tabs = h('div', { class: 'ntabs', role: 'tablist' }, list.map(x => h('button', { role: 'tab', 'aria-selected': String(x === n), title: 'Double-click to rename or delete', onclick: () => { if (x !== n){ UI.note[p.id] = x.id; saveUI(); draw(); } }, ondblclick: () => editNote(x) }, x.title || 'Note')), h('button', { title: 'New note', 'aria-label': 'New note', onclick: fresh }, '+'));
+    const tabs = h('div', { class: 'ntabs', role: 'tablist', onmousedown: e => { if ($('textarea.ed', box)) e.preventDefault(); } }, list.map(x => h('button', { role: 'tab', 'aria-selected': String(x === n), title: 'Double-click to rename or delete', onclick: () => { if (x.id !== n.id){ done(); UI.note[p.id] = x.id; saveUI(); box.isConnected ? draw() : render(); } }, ondblclick: () => editNote(x) }, x.title || 'Note')), h('button', { title: 'New note', 'aria-label': 'New note', onclick: () => { done(); fresh(); } }, '+'));
     if (edit){
       const t = h('textarea', { class: 'ed', value: n.text, placeholder: 'Write. **bold**, # title, - list and links work.', oninput: () => { size(); clearTimeout(t.w); t.w = setTimeout(save, 500); }, onblur: () => { save(); draw(); if (stale) render(); }, onkeydown: e => { if (e.key === 'Escape'){ e.stopPropagation(); t.blur(); } } });
       const save = () => { clearTimeout(t.w); const r = DB.notes[n.id] || n; if (r.text !== t.value) put('notes', r, { text: t.value }); list = inPanel('notes', p.id); }, size = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 560) + 'px'; };
@@ -711,7 +722,7 @@ function notesBody(p){
 }
 function tasksBody(p){
   const list = inPanel('tasks', p.id), done = list.filter(t => t.done).length;
-  const i = input('', { placeholder: 'New task', 'aria-label': 'New task' }), add = () => { const text = i.value.trim(); if (!text) return; put('tasks', { text, done: '', panel: p.id, order: nextOrder(list) }); render(); $(`[data-panel="${p.id}"] .add input`)?.focus(); };
+  const i = input('', { placeholder: 'New task', 'aria-label': 'New task' }), add = () => { const text = i.value.trim(); if (!text) return; put('tasks', { text, done: '', panel: p.id, order: nextOrder(list) }); render(); $(`[data-panel="${CSS.escape(p.id)}"] .add input`)?.focus(); };
   i.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
   return h('div', {}, list.length > 0 && h('div', { class: 'bar', title: done + ' of ' + list.length + ' done' }, h('i', { style: { width: done / list.length * 100 + '%' } })),
     list.map(t => h('div', { class: 'task' + (t.done ? ' done' : '') }, h('input', { type: 'checkbox', checked: !!t.done, 'aria-label': t.text, onchange: e => { put('tasks', t, { done: e.target.checked ? 'yes' : '' }); render(); } }), h('span', { ondblclick: () => { const x = prompt('Task', t.text); if (x && x.trim()){ put('tasks', t, { text: x.trim() }); render(); } } }, inline(t.text, document.createDocumentFragment())), btn('x', 'Delete task', () => remove([['tasks', t]], 'Task deleted'), ''))),
@@ -726,8 +737,8 @@ const say = (box, text) => box.replaceChildren(h('div', { class: 'empty' }, text
 
 const zoneList = () => { try { return Intl.supportedValuesOf('timeZone'); } catch { return []; } };
 function findZone(line){
-  const [a, b] = line.split('=').map(s => s.trim()), want = (b || a).toLowerCase().replace(/\s+/g, '_');
-  const known = { cordoba: 'America/Argentina/Cordoba', 'córdoba': 'America/Argentina/Cordoba', santiago_del_estero: 'America/Argentina/Cordoba', buenos_aires: 'America/Argentina/Buenos_Aires', madrid: 'Europe/Madrid', beijing: 'Asia/Shanghai', san_francisco: 'America/Los_Angeles', washington: 'America/New_York', miami: 'America/New_York', barcelona: 'Europe/Madrid', delhi: 'Asia/Kolkata', mumbai: 'Asia/Kolkata' };
+  const [a, b] = line.split('=').map(s => s.trim()), want = (b || a).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '_');
+  const known = { utc: 'UTC', gmt: 'GMT', cordoba: 'America/Argentina/Cordoba', santiago_del_estero: 'America/Argentina/Cordoba', buenos_aires: 'America/Argentina/Buenos_Aires', madrid: 'Europe/Madrid', beijing: 'Asia/Shanghai', san_francisco: 'America/Los_Angeles', washington: 'America/New_York', miami: 'America/New_York', barcelona: 'Europe/Madrid', delhi: 'Asia/Kolkata', mumbai: 'Asia/Kolkata' };
   const z = known[want] || zoneList().find(x => x.toLowerCase() === want || x.toLowerCase().endsWith('/' + want)) || b; if (!z) return null;
   try { new Intl.DateTimeFormat('en', { timeZone: z }); return [a, z]; } catch { return null; }
 }
@@ -748,9 +759,10 @@ function clockBody(p){
 }
 function worldBody(p){
   const list = (opts(p).cities || '').split('\n').filter(s => s.trim()).map(l => [l, findZone(l)]), box = h('div', { class: 'zones' });
-  every(() => { const d = new Date(), here = ymd(d); box.replaceChildren(...list.map(([l, z]) => { if (!z) return h('div', {}, l, h('small', {}, 'city not found'));
-    const day = new Intl.DateTimeFormat('en-CA', { timeZone: z[1] }).format(d), diff = Math.round((new Date(day) - new Date(here)) / 864e5);
-    return h('div', {}, h('span', {}, z[0]), h('span', {}, diff !== 0 && h('small', {}, diff > 0 ? 'tomorrow ' : 'yesterday '), h('b', {}, new Intl.DateTimeFormat('en-GB', { timeZone: z[1], hour: '2-digit', minute: '2-digit' }).format(d)))); })); });
+  const clocks = list.map(([, z]) => z && [new Intl.DateTimeFormat('en-CA', { timeZone: z[1] }), new Intl.DateTimeFormat('en-GB', { timeZone: z[1], hour: '2-digit', minute: '2-digit' })]); let shown = 0;
+  every(() => { const d = new Date(), here = ymd(d), min = Math.floor(d / 6e4); if (min === shown) return; shown = min; box.replaceChildren(...list.map(([l, z], i) => { if (!z) return h('div', {}, l, h('small', {}, 'city not found'));
+    const day = clocks[i][0].format(d), diff = Math.round((new Date(day) - new Date(here)) / 864e5);
+    return h('div', {}, h('span', {}, z[0]), h('span', {}, diff !== 0 && h('small', {}, diff > 0 ? 'tomorrow ' : 'yesterday '), h('b', {}, clocks[i][1].format(d)))); })); });
   return box;
 }
 function countBody(p, up){
@@ -761,9 +773,10 @@ function countBody(p, up){
   return h('div', {}, t, s);
 }
 function pomodoroBody(p){
-  const o = { work: 25, rest: 5, ...opts(p) }, key = 'pom.' + p.id; let s = store.get(key, null) || { mode: 'work', left: o.work * 60, end: 0 };
+  const o = opts(p), key = 'pom.' + p.id, full = mode => Math.round(Math.max(1, mode === 'work' ? +o.work || 25 : +o.rest || 5) * 60); let s = store.get(key, null) || { mode: 'work', left: 0, full: 0, end: 0 };
+  if (!s.end && (s.full === undefined ? s.left % 60 === 0 : s.left === s.full)) s = { mode: s.mode, left: full(s.mode), full: full(s.mode), end: 0 };   /* not started: it follows the settings */
   const t = h('div', { class: 'big' }), w = h('div', { class: 'sub' }), go = big('', () => { if (s.end) s = { ...s, left: Math.max(0, Math.round((s.end - Date.now()) / 1000)), end: 0 }; else s.end = Date.now() + (s.left || 1) * 1000; store.set(key, s); draw(); }, 'pri');
-  const to = mode => { s = { mode, left: (mode === 'work' ? o.work : o.rest) * 60, end: 0 }; store.set(key, s); draw(); };
+  const to = mode => { s = { mode, left: full(mode), full: full(mode), end: 0 }; store.set(key, s); draw(); };
   const draw = () => { let left = s.end ? Math.round((s.end - Date.now()) / 1000) : s.left; if (s.end && left <= 0){ const was = s.mode; to(was === 'work' ? 'rest' : 'work'); beep(); toast(was === 'work' ? 'Time for a break' : 'Back to work'); return; } t.textContent = two(Math.floor(left / 60)) + ':' + two(left % 60); w.textContent = s.mode === 'work' ? 'work' : 'break'; go.textContent = s.end ? 'Pause' : 'Start'; };
   every(draw); return h('div', {}, t, w, h('div', { class: 'btns' }, go, big('Reset', () => to(s.mode)), big('Switch', () => to(s.mode === 'work' ? 'rest' : 'work'))));
 }
@@ -828,17 +841,19 @@ function convBody(){
 function galleryBody(p){
   const list = (opts(p).images || '').split('\n').map(imageUrl).filter(Boolean); if (!list.length) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Add image links'));
   let i = (UI.note['g' + p.id] || 0) % list.length, sec = 0; const img = h('img', { alt: '', referrerPolicy: 'no-referrer', onerror: () => { img.alt = 'This image did not load'; } }), show = d => { i = (i + d + list.length) % list.length; img.alt = ''; img.src = list[i]; UI.note['g' + p.id] = i; saveUI(); sec = 0; }; show(0);
-  const auto = +opts(p).seconds || 0; if (auto) ticks.push(() => { if (++sec >= auto) show(1); });
+  const auto = +opts(p).seconds || 0; if (auto > 0 && list.length > 1) ticks.push(() => { if (!document.hidden && ++sec >= auto) show(1); });
   return h('div', { class: 'gal' }, img, list.length > 1 && [btn('left', 'Previous image', () => show(-1)), btn('right', 'Next image', () => show(1))]);
 }
 function embedBody(p){
   const o = opts(p); let u = cleanUrl(o.address), m; if (!/^https?:/i.test(u)) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Choose what to embed'));
-  if ((m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u))) u = 'https://www.youtube-nocookie.com/embed/' + m[1];
-  else if ((m = /youtube\.com\/playlist\?.*list=([\w-]+)/.exec(u))) u = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + m[1];
-  else if ((m = /open\.spotify\.com\/(?:intl-\w+\/)?(track|album|playlist|episode|show|artist)\/(\w+)/.exec(u))) u = `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
+  if ((m = /^https?:\/\/(?:[\w-]+\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(u))) u = 'https://www.youtube-nocookie.com/embed/' + m[1];
+  else if ((m = /^https?:\/\/(?:[\w-]+\.)?youtube\.com\/playlist\?.*list=([\w-]+)/i.exec(u))) u = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + m[1];
+  else if ((m = /^https?:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist|episode|show|artist)\/(\w+)/.exec(u))) u = `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
   return h('iframe', { class: 'emb', src: u, title: p.name || 'Embedded page', loading: 'lazy', allow: 'fullscreen; encrypted-media; picture-in-picture', sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation', style: { height: (+o.height || 260) + 'px' } });
 }
 const WX = c => c === 0 ? ['sun', 'Clear'] : c <= 2 ? ['part', 'Some clouds'] : c === 3 ? ['cloud', 'Cloudy'] : c <= 48 ? ['fog', 'Fog'] : c <= 57 ? ['rain', 'Drizzle'] : c <= 67 ? ['rain', 'Rain'] : c <= 77 ? ['snow', 'Snow'] : c <= 82 ? ['rain', 'Showers'] : c <= 86 ? ['snow', 'Snow showers'] : ['storm', 'Storm'];
+/* the icon for now, with the moon at night */
+const wxNow = c => c.is_day === 0 && c.weather_code <= 2 ? c.weather_code ? 'nightpart' : 'moon' : WX(c.weather_code)[0];
 const wxMem = {}, wxAsk = {};
 /* the panel and the top bar share this, so the forecast is asked for once */
 function forecast(id, o){
@@ -862,7 +877,7 @@ function topWeather(){
   if (wxTry.key !== key) wxTry = { key, at: 0, bad: '' };
   if ((!c || now - c.at > 18e5) && now - wxTry.at > 12e4){ wxTry.at = now; wxTry.bad = ''; forecast(s.id, s.o).catch(e => { wxTry.bad = e && e.words || 'The weather did not load.'; topWeather(); }); }
   if (!c || now - c.at > 108e5) return show('cloud', wxTry.bad ? '–°' : '…', (wxTry.bad || 'Loading the weather') + '\n' + s.o.place);
-  const code = c.now.weather_code, [icon, words] = WX(code); show(c.now.is_day === 0 && code <= 2 ? code ? 'nightpart' : 'moon' : icon, Math.round(c.now.temperature_2m) + '°', words + ', feels like ' + Math.round(c.now.apparent_temperature) + '°\n' + s.o.place);
+  const words = WX(c.now.weather_code)[1]; show(wxNow(c.now), Math.round(c.now.temperature_2m) + '°', words + ', feels like ' + Math.round(c.now.apparent_temperature) + '°\n' + s.o.place);
 }
 function weatherClick(){
   const s = wxFrom(), p = s ? s.p : wxPanels()[0]; if (s && p){ if (p.page !== UI.page) goPage(p.page); return $(`[data-panel="${CSS.escape(p.id)}"]`)?.scrollIntoView({ block: 'center' }); } if (p) return panelSettings(p);
@@ -871,14 +886,16 @@ function weatherClick(){
 }
 function weatherBody(p){
   const o = opts(p), box = h('div'), id = p.id; if (!o.place) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Choose a place'));
-  const draw = w => { const [i, t] = WX(w.current.weather_code), d = w.daily; box.replaceChildren(h('div', { class: 'wx' }, ico(i), h('span', { class: 't' }, Math.round(w.current.temperature_2m) + '°'), h('span', {}, t, h('small', {}, `Feels like ${Math.round(w.current.apparent_temperature)}° · H ${Math.round(d.temperature_2m_max[0])}° L ${Math.round(d.temperature_2m_min[0])}°`), h('small', {}, o.place))),
+  let drawn = null, tried = Date.now(); const draw = w => { drawn = w; const t = WX(w.current.weather_code)[1], d = w.daily; box.replaceChildren(h('div', { class: 'wx' }, ico(wxNow(w.current)), h('span', { class: 't' }, Math.round(w.current.temperature_2m) + '°'), h('span', {}, t, h('small', {}, `Feels like ${Math.round(w.current.apparent_temperature)}° · H ${Math.round(d.temperature_2m_max[0])}° L ${Math.round(d.temperature_2m_min[0])}°`), h('small', {}, o.place))),
     h('div', { class: 'days' }, d.time.slice(1, 6).map((x, k) => { const [ii, tt] = WX(d.weather_code[k + 1]); const g = ico(ii); return h('div', { title: tt }, fmt(new Date(x + 'T12:00'), { weekday: 'short' }), g, h('span', { class: 'r' }, (d.precipitation_probability_max[k + 1] ?? 0) + '%'), h('b', {}, Math.round(d.temperature_2m_max[k + 1]) + '°'), h('span', { class: 'lo' }, Math.round(d.temperature_2m_min[k + 1]) + '°')); }))); };
   const load = async () => {
     try { draw(await forecast(id, o)); }
-    catch (e){ if (e && e.words) say(box, e.words); else if (!wxMem[id] || wxMem[id].place !== o.place) say(box, 'The forecast did not load.'); }
+    catch (e){ if (e && e.words){ tried = Infinity; say(box, e.words); } else if (!wxMem[id] || wxMem[id].place !== o.place) say(box, 'The forecast did not load.'); }
   };
   const c = wxMem[id]; if (c && c.place === o.place) draw(c.w); else say(box, 'Loading…');
-  if (!c || c.place !== o.place || Date.now() - c.at > 18e5) load(); ticks.push(() => { if (wxMem[id] && Date.now() - wxMem[id].at > 18e5){ wxMem[id].at = Date.now(); load(); } }); return box;
+  if (!c || c.place !== o.place || Date.now() - c.at > 18e5) load(); 
+  /* every half hour, or two minutes after it did not load */
+  ticks.push(() => { const m = wxMem[id], now = Date.now(), ok = m && m.place === o.place; if (ok && m.w !== drawn) draw(m.w); if ((!ok || now - m.at > 18e5) && now - tried > 12e4){ tried = now; load(); } }); return box;
 }
 const evMem = {}; let calAt = new Date();
 const CALS = [['week7', 'Week'], ['day', 'Day'], ['month', 'Month']];
@@ -890,6 +907,8 @@ async function askEvents(a, b){
   return (await Promise.all([askEvents(a, mid), askEvents(mid, b)])).flat().filter(e => { const k = [e.title, e.start, e.end, e.calendar].join('|'); return !seen.has(k) && seen.add(k); });
 }
 const daily = (list, d) => { const k = ymd(d), a = +dayAt(d), b = +dayAt(d, 1); return (list || []).filter(e => e.allDay ? e.start <= k && (e.end > k || e.start === k) : e.start < b && Math.max(e.end, e.start + 1) > a).sort((x, y) => (y.allDay - x.allDay) || (x.start - y.start) || (y.end - x.end)); };
+/* the hour on the clock, also on the days when the clocks change */
+const hourOf = (t, d) => { if (t >= +dayAt(d, 1)) return 24; const x = new Date(t); return x.getHours() + x.getMinutes() / 60 + x.getSeconds() / 3600; };
 /* events at the same time sit side by side */
 function lanes(list){
   const out = []; let group = [], until = 0; const flush = () => { const ends = []; for (const e of group){ let i = ends.findIndex(t => t <= e.start); if (i < 0) i = ends.length; ends[i] = Math.max(e.end, e.start + 9e5); out.push({ e, i }); e.g = ends; } group.forEach(e => { const o = out.find(x => x.e === e); o.n = e.g.length; delete e.g; }); group = []; };
@@ -909,10 +928,10 @@ function calendarBody(p, bigger, start){
   /* the day and week views: hours down, days across, and what is empty is free */
   function hours(list, now){
     const mon = dayAt(calAt, -((calAt.getDay() + 6) % 7)); let days = mode === 'day' ? [dayAt(calAt)] : [...Array(7)].map((_, i) => dayAt(mon, i));
-    if (mode !== 'day' && (o.days || 'auto') !== '7') days = days.filter((d, i) => i < (o.days === '5' ? 5 : o.days === '6' ? 6 : 5) || (o.days || 'auto') === 'auto' && daily(list, d).some(e => !e.allDay));
+    if (mode !== 'day' && (o.days || 'auto') !== '7') days = days.filter((d, i) => i < (o.days === '5' ? 5 : o.days === '6' ? 6 : 5) || (o.days || 'auto') === 'auto' && daily(list, d).length);
     const per = days.map(d => daily(list, d)), timed = per.map((l, i) => l.filter(e => !e.allDay).map(e => ({ ...e, start: Math.max(e.start, +dayAt(days[i])), end: Math.min(e.end, +dayAt(days[i], 1)), real: e })));
-    let a = first, b = last; timed.forEach((l, i) => l.forEach(e => { a = Math.min(a, new Date(e.start).getHours()); b = Math.max(b, Math.ceil((e.end - dayAt(days[i])) / 36e5)); })); b = Math.min(24, b);
-    const H = bigger ? 46 : mode === 'day' ? 38 : 31, y = (t, d) => ((t - dayAt(d)) / 36e5 - a) * H, allDay = per.some(l => l.some(e => e.allDay)), cols = { gridTemplateColumns: `${bigger ? 46 : 22}px repeat(${days.length},minmax(0,1fr))` };
+    let a = first, b = last; timed.forEach((l, i) => l.forEach(e => { a = Math.min(a, new Date(e.start).getHours()); b = Math.max(b, Math.ceil(hourOf(e.end, days[i]))); })); b = Math.min(24, b);
+    const H = bigger ? 46 : mode === 'day' ? 38 : 31, y = (t, d) => (hourOf(t, d) - a) * H, allDay = per.some(l => l.some(e => e.allDay)), cols = { gridTemplateColumns: `${bigger ? 46 : 22}px repeat(${days.length},minmax(0,1fr))` };
     const grid = h('div', { class: 'wk' + (mode === 'day' ? ' one' : '') },
       h('div', { class: 'wkh', style: cols }, h('span'), days.map(d => h('button', { class: ymd(d) === ymd(now) && 'now', title: fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }), onclick: () => { calAt = d; if (mode !== 'day') set('day'); } }, h('small', {}, fmt(d, { weekday: mode === 'day' ? 'long' : bigger ? 'short' : 'narrow' })), h('b', {}, d.getDate())))),
       allDay && h('div', { class: 'wka', style: cols }, h('span'), per.map(l => h('div', {}, l.filter(e => e.allDay).map(e => h('button', { title: e.title, onclick: x => info(e, x.currentTarget) }, e.title))))),
@@ -937,17 +956,17 @@ function calendarBody(p, bigger, start){
     box.replaceChildren(...head, h('div', { class: 'cal' }, ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h('span', {}, x)), [...Array(42)].map((_, i) => { const d = dayAt(a, i), k = ymd(d); return h('button', { class: [d.getMonth() !== calAt.getMonth() && 'out', k === ymd(now) && 'now', k === ymd(calAt) && 'pick', daily(list, d).length && 'has'].filter(Boolean).join(' '), 'aria-label': fmt(d, { day: 'numeric', month: 'long' }), onclick: () => { calAt = d; draw(); } }, d.getDate()); })),
       h('div', { class: 'evh' }, ymd(calAt) === ymd(now) ? 'Today' : fmt(calAt, { weekday: 'long', day: 'numeric', month: 'long' })), ...(daily(list, calAt).length ? daily(list, calAt).map(row) : [none('Nothing planned.')]));
   }
-  const load = async (a, b, key) => { evMem[key] = { ...(evMem[key] || {}), busy: true }; try { evMem[key] = { at: Date.now(), list: await askEvents(a, b) }; } catch (e){ evMem[key] = { at: Date.now(), list: evMem[key].list, bad: evMem[key].list ? '' : 'The calendar did not load: ' + e.message }; } if (box.isConnected) draw(); };
+  const load = async (a, b, key) => { evMem[key] = { ...(evMem[key] || {}), busy: true }; try { evMem[key] = { at: Date.now(), list: await askEvents(a, b) }; } catch (e){ evMem[key] = { at: Date.now(), list: evMem[key]?.list, bad: evMem[key]?.list ? '' : 'The calendar did not load: ' + e.message }; } if (box.isConnected) draw(); };
   draw(); box.redraw = draw; let min = new Date().getMinutes(); ticks.push(() => { const n = new Date().getMinutes(); if (n !== min){ min = n; if (!menuEl) draw(); } }); return box;
 }
-function bigCalendar(p, start){ p = p || live('panels').find(x => x.type === 'calendar') || { id: 'cal', options: '{}' }; const keepT = ticks; ticks = []; const d = dialog('Calendar', calendarBody(p, true, start)); ticks = keepT; d.classList.add('wide'); d.addEventListener('close', () => document.querySelectorAll('.panel .calbox').forEach(x => x.redraw())); }
+function bigCalendar(p, start){ p = p || live('panels').find(x => x.type === 'calendar') || { id: 'cal', options: '{}' }; const keepT = ticks; ticks = []; const d = dialog('Calendar', calendarBody(p, true, start)), mine = ticks, every1 = setInterval(() => mine.forEach(f => f()), 1000); ticks = keepT; d.addEventListener('close', () => clearInterval(every1)); d.classList.add('wide'); d.addEventListener('close', () => document.querySelectorAll('.panel .calbox').forEach(x => x.redraw())); }
 const feedMem = {};
 function feedBody(p){
   const o = opts(p), u = cleanUrl(o.address), box = h('div', { class: 'feed' }); if (!u) return h('div', { class: 'empty' }, h('button', { onclick: () => panelSettings(p) }, 'Choose a feed')); if (!LINK) return h('div', { class: 'empty' }, 'Connect your Sheet first: the script reads the feed for this page.');
   const draw = list => box.replaceChildren(...list.slice(0, +o.count || 6).map(x => h('a', { href: isWeb(x.u) ? x.u : '#', target: '_blank', rel: 'noopener' }, x.t, x.d && h('small', {}, x.d))));
   const c = feedMem[u]; if (c) draw(c.list); else say(box, 'Loading…');
   if (!c || Date.now() - c.at > 18e5) ask({ action: 'feed', address: u }).then(j => {
-    const x = new DOMParser().parseFromString(j.text, 'text/xml'), list = [...x.querySelectorAll('item,entry')].map(n => { const g = q => [...n.children].find(c => c.localName === q), l = g('link'), d = new Date((g('pubDate') || g('published') || g('updated') || g('date') || {}).textContent || NaN); return { t: (g('title')?.textContent || '(no title)').trim(), u: (l?.getAttribute('href') || l?.textContent || '').trim(), d: isNaN(d) ? '' : fmt(d, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }; });
+    const x = new DOMParser().parseFromString(j.text, 'text/xml'), full = a => { try { return a && new URL(a, u).href; } catch { return ''; } }, list = [...x.querySelectorAll('item,entry')].map(n => { const g = q => [...n.children].find(c => c.localName === q), ls = [...n.children].filter(c => c.localName === 'link'), page = c => /^(alternate)?$/.test(c.getAttribute('rel') || ''), l = ls.find(c => !c.prefix && page(c)) || ls.find(page) || ls[0], d = new Date((g('pubDate') || g('published') || g('updated') || g('date') || {}).textContent || NaN); return { t: (g('title')?.textContent || '(no title)').trim(), u: full((l?.getAttribute('href') || l?.textContent || '').trim()), d: isNaN(d) ? '' : fmt(d, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }; });
     if (!list.length) return say(box, 'That address is not a feed. Look for one ending in /rss or /feed.'); feedMem[u] = { at: Date.now(), list }; draw(list);
   }).catch(e => { if (!c) say(box, 'The feed did not load: ' + e.message); });
   return box;
@@ -989,9 +1008,9 @@ function panelBox(p){
 }
 const fold = p => { UI.shut[p.id] = !UI.shut[p.id]; saveUI(); render(); };
 function panelMenu(p, at, body){
-  const links = p.type === 'links' && inPanel('links', p.id), real = links && links.filter(l => l.kind === 'link' || !l.kind);
+  const links = p.type === 'links' && inPanel('links', p.id), real = links && links.filter(l => (l.kind === 'link' || !l.kind) && isWeb(l.address));
   menu(at, [
-    links && real.length > 0 && ['open', `Open all ${real.length} links`, () => { if (real.length > 8 && !confirm(`Open ${real.length} tabs?`)) return; let shut = 0; real.forEach(l => { const w = open(l.address, '_blank'); if (w) try { w.opener = null; } catch {} else shut++; }); if (shut) toast('The browser stopped ' + shut + ' tabs. Allow pop-ups for this page.'); }], links && '-',
+    links && real.length > 0 && ['open', `Open all ${real.length} links`, () => { if (real.length > 8 && !confirm(`Open ${real.length} tabs?`)) return; let shut = 0; real.forEach(l => { const w = open(l.address, '_blank'); if (w) try { w.opener = null; } catch {} else shut++; }); if (shut) toast('The browser stopped ' + shut + ' tabs. Allow pop-ups for this page.'); }], links && real.length > 0 && '-',
     links && ['plus', 'Add link', () => editLink(null, p)], links && ['pen', 'Edit links', () => editLinks(p)], links && ['sort', 'Sort links', () => menu(at, ['Sort links', ['', 'Name A → Z', () => sortLinks(p, 'az')], ['', 'Name Z → A', () => sortLinks(p, 'za')], ['', 'Newest first', () => sortLinks(p, 'new')], ['', 'Oldest first', () => sortLinks(p, 'old')], ['', 'By website', () => sortLinks(p, 'site')]])],
     links && ['group', 'Add group', () => editLink(null, p, { kind: 'group' })], links && ['line', 'Add divider line', () => { addDivider(p); render(); }],
     links && ['tiles', 'Show as', () => menu(at, ['Show as', ...VIEWS.map(([v, t]) => ['', t, () => { put('panels', p, { view: v }); render(); }, (p.view || 'list') === v ? 'now' : ''])])], p.type === 'notes' && ['pen', 'Rename or delete a note', () => body.editNote()], (links || p.type === 'notes') && '-',
@@ -1025,7 +1044,7 @@ function movePanel(p){
 function addWidget(){
   const pg = pageNow(), list = h('div', { class: 'wl' }), q = input('', { placeholder: 'Search', 'aria-label': 'Search panels', oninput: () => draw() });
   const make = type => { d.close(); const o = Object.fromEntries((WIDGETS[type].opts || []).map(x => [x[0], x[3]])), cols = widths(pg).length, counts = [...Array(cols)].map((_, i) => panelsOf(pg.id).filter(p => Math.min(p.column, cols) === i + 1).length), column = counts.indexOf(Math.min(...counts)) + 1;
-    const p = put('panels', { name: WIDGETS[type].name, type, page: pg.id, column, order: nextOrder(panelsOf(pg.id).filter(x => +x.column === column)), view: type === 'links' ? 'list' : '', colour: '', options: JSON.stringify(o) }); render(); if ((WIDGETS[type].opts || type === 'links')) panelSettings(p, true); else $(`[data-panel="${p.id}"]`)?.scrollIntoView({ block: 'center' }); };
+    const p = put('panels', { name: WIDGETS[type].name, type, page: pg.id, column, order: nextOrder(panelsOf(pg.id).filter(x => +x.column === column)), view: type === 'links' ? 'list' : '', colour: '', options: JSON.stringify(o) }); render(); if ((WIDGETS[type].opts || type === 'links')) panelSettings(p, true); else $(`[data-panel="${CSS.escape(p.id)}"]`)?.scrollIntoView({ block: 'center' }); };
   const draw = () => { const s = q.value.toLowerCase(); list.replaceChildren(...Object.entries(WIDGETS).filter(([, w]) => (w.name + ' ' + w.about).toLowerCase().includes(s)).map(([t, w]) => h('button', { onclick: () => make(t) }, ico(w.icon), h('b', {}, w.name), h('small', {}, w.about)))); };
   q.addEventListener('keydown', e => { if (e.key === 'Enter') $('button', list)?.click(); }); const d = dialog('Add a panel to ' + pg.name, [h('div', { class: 'f' }, q), list]); draw(); q.focus();
 }
@@ -1106,10 +1125,10 @@ function background(pg){
   document.body.classList.toggle('clear', !!(pg.clear)); 
 }
 function pageSettings(pg = pageNow()){
-  const was = { ...pg }, t = { ...pg }, name = input(pg.name), live = () => background(t); let done = false, w = widths(pg);
+  const was = { ...pg }, t = { ...pg }, name = input(pg.name), live = () => background(t); let done = false, w = widths(pg), soon, wait, probe = 0;
   const cols = h('div'), drawCols = () => { t.columns = w.join(','); cols.replaceChildren(seg(w.length, [1, 2, 3, 4, 5, 6].map(n => [n, String(n)]), n => { while (w.length < n) w.push(3); w.length = n; drawCols(); }), h('div', { class: 'seg', style: { marginTop: '8px' } }, w.map((x, i) => select(String(x <= 2 ? 2 : x >= 5 ? 5 : 3), [['2', 'Narrow'], ['3', 'Normal'], ['5', 'Wide']], { 'aria-label': 'Width of column ' + (i + 1), style: { background: 'var(--bg)', border: '1px solid var(--faint)', padding: '6px' }, onchange: e => { w[i] = +e.target.value; t.columns = w.join(','); } })))); };
-  const isPre = v => !v || v.startsWith('preset:'), url = input(isPre(t.background) ? '' : t.background, { inputMode: 'url', placeholder: 'https://…/picture.jpg', oninput: () => { t.background = url.value.trim(); say(); live(); } }), note = h('small', { class: 'hint' });
-  const say = () => { note.textContent = !url.value.trim() ? 'GitHub, Google Drive (shared with anyone), Dropbox and Imgur links are turned into the picture.' : imageUrl(url.value) ? '' : 'That is not a web address.'; if (imageUrl(url.value)){ const i = new Image(); i.referrerPolicy = 'no-referrer'; i.onerror = () => note.textContent = 'No picture there. Use the link to the image file itself.'; i.onload = () => note.textContent = `Found it: ${i.naturalWidth} × ${i.naturalHeight}`; i.src = imageUrl(url.value); } };
+  const isPre = v => !v || v.startsWith('preset:'), url = input(isPre(t.background) ? '' : t.background, { inputMode: 'url', placeholder: 'https://…/picture.jpg', oninput: () => { t.background = url.value.trim(); say(); clearTimeout(soon); soon = setTimeout(() => { if (d.open) live(); }, 300); } }), note = h('small', { class: 'hint' });
+  const say = () => { const id = ++probe, src = imageUrl(url.value), tell = x => { if (id === probe) note.textContent = x; }; clearTimeout(wait); note.textContent = !url.value.trim() ? 'GitHub, Google Drive (shared with anyone), Dropbox and Imgur links are turned into the picture.' : src ? '' : 'That is not a web address.'; if (src) wait = setTimeout(() => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.onerror = () => tell('No picture there. Use the link to the image file itself.'); i.onload = () => tell(`Found it: ${i.naturalWidth} × ${i.naturalHeight}`); i.src = src; }, 300); };
   const save = () => { done = true; put('pages', pg, { ...t, name: name.value.trim() || 'Page' }); const n = widths(pg).length; panelsOf(pg.id).filter(p => p.column > n).forEach(p => put('panels', p, { column: n, order: nextOrder(panelsOf(pg.id).filter(x => +x.column === n)) })); d.close(); render(); };
   const shift = s => { const l = pagesNow(), i = l.indexOf(DB.pages[pg.id]), j = i + s; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; reorder('pages', l); render(); live(); };
   const d = dialog('Page settings', [field('Name', name), h('div', { class: 'f' }, h('span', {}, 'Columns'), cols), h('h3', {}, 'Background'), field('Image link', url), note,
@@ -1137,7 +1156,7 @@ const ENGINES = {
 /* "!c run" or "run !c" searches there once, without changing the one in the bar */
 function banged(q){ const m = /^!(\S+)\s+(.+)$/.exec(q), n = m || /^(.+?)\s+!(\S+)$/.exec(q); if (!n) return null; const code = (m ? n[1] : n[2]).toLowerCase(), k = Object.keys(ENGINES).find(k => ENGINES[k][3] === code); return k && [k, m ? n[2] : n[1]]; }
 let hit = 0, hitList = [];
-const goTo = u => { const w = open(u, UI.newTab ? '_blank' : '_self'); if (w && UI.newTab) try { w.opener = null; } catch {} };
+const goTo = u => { if (!isWeb(u)) return toast('That address does not look right.'); const w = open(u, UI.newTab ? '_blank' : '_self'); if (w && UI.newTab) try { w.opener = null; } catch {} };
 function commands(){
   return [...pagesNow().map(p => ['Go to ' + p.name, 'page', () => goPage(p.id), 'tiles']), ...Object.entries(THEMES).map(([k, t]) => ['Theme: ' + t[0], 'theme', () => setTheme(k), 'palette']), ['Add link', 'command', () => editLink(null, null), 'plus'], ['Add panel', 'command', addWidget, 'plus'], ['New page', 'command', newPage, 'plus'], ['Calendar', 'command', () => bigCalendar(), 'cal'], ['Arrange', 'command', () => arrange(true), 'move'], ['Page settings', 'command', () => pageSettings(), 'set'], ['Settings', 'command', settings, 'set'], ['Keyboard shortcuts', 'command', shortcuts, 'keys']];
 }
@@ -1145,7 +1164,7 @@ function find(){
   const q = $('#q').value.trim(), box = $('#hits'); hit = 0; if (!q){ box.hidden = true; hitList = []; return; }
   const once = banged(q), list = /^!\S*$/.test(q);
   if (once || list){ hitList = once ? [{ t: once[1], s: 'search ' + ENGINES[once[0]][0], go: () => goTo(ENGINES[once[0]][1](once[1])), i: () => ico('find') }] : Object.values(ENGINES).filter(x => ('!' + x[3]).startsWith(q.toLowerCase())).map(x => ({ t: '!' + x[3], s: x[0], stay: '!' + x[3] + ' ', i: () => ico('find') })); return drawHits(); }
-  const words = q.toLowerCase().split(/\s+/), ok = s => words.every(w => s.toLowerCase().includes(w)), seen = new Set(), asUrl = /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(q) || isWeb(q);
+  const words = q.toLowerCase().split(/\s+/), ok = s => words.every(w => s.toLowerCase().includes(w)), seen = new Set(), asUrl = isWeb(cleanUrl(q)) && /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(q) || isWeb(q);
   const links = live('links').filter(l => l.address && DB.panels[l.panel] && !DB.panels[l.panel].deleted && ok(l.name + ' ' + short(l.address)) && !seen.has(l.address) && seen.add(l.address)).sort((a, b) => b.name.toLowerCase().startsWith(words[0]) - a.name.toLowerCase().startsWith(words[0])).slice(0, 7);
   hitList = [asUrl ? { t: 'Open ' + q, s: '', go: () => goTo(cleanUrl(q)), i: () => ico('globe') } : { t: q, s: 'search ' + ENGINES[UI.engine][0], go: () => goTo(ENGINES[UI.engine][1](q)), i: () => ico('find') },
     ...links.map(l => ({ t: l.name, s: DB.pages[DB.panels[l.panel].page]?.name || '', go: () => goTo(l.address), i: () => linkIcon(l) })), ...commands().filter(c => ok(c[0])).slice(0, 5).map(c => ({ t: c[0], s: c[1], go: c[2], i: () => ico(c[3]) }))]; drawHits();
@@ -1157,9 +1176,9 @@ function launcher(){ $('#cmd').hidden = false; document.body.classList.remove('n
 /* letters on every link: type them to open it */
 let keyed = null;
 function letters(){
-  dropLetters(); const all = [...document.querySelectorAll('#cols a[href],#tabs button')].filter(a => { const r = a.getBoundingClientRect(); return r.width && r.bottom > 44 && r.top < innerHeight - 38 || a.closest('#tabs'); }); if (!all.length) return;
+  dropLetters(); const bar = $('#tabs').getBoundingClientRect(), all = [...document.querySelectorAll('#cols a[href],#tabs button')].filter(a => { const r = a.getBoundingClientRect(); return !a.closest('#tabs') && r.width && r.bottom > 44 && r.top < innerHeight - 38 || a.closest('#tabs') && r.right > bar.left + 8 && r.left < bar.right - 8; }); if (!all.length) return;
   const abc = 'asdfghjklqwertyuiopzxcvbnm', n = all.length > abc.length ? 2 : 1; keyed = { typed: '', map: new Map() };
-  all.slice(0, abc.length ** n).forEach((a, i) => { const k = n === 1 ? abc[i] : abc[Math.floor(i / abc.length)] + abc[i % abc.length], r = a.getBoundingClientRect(), t = h('span', { class: 'key', style: { left: Math.max(2, r.left - 4 + scrollX) + 'px', top: r.top - 2 + scrollY + 'px' } }, k); if (a.closest('#tabs')){ t.style.position = 'fixed'; t.style.top = r.top + 'px'; } document.body.append(t); keyed.map.set(k, [a, t]); });
+  all.slice(0, abc.length ** n).forEach((a, i) => { const k = n === 1 ? abc[i] : abc[Math.floor(i / abc.length)] + abc[i % abc.length], r = a.getBoundingClientRect(), t = h('span', { class: 'key', style: { left: Math.max(2, r.left - 4 + scrollX) + 'px', top: r.top - 2 + scrollY + 'px' } }, k); if (a.closest('#tabs')){ t.style.position = 'fixed'; t.style.top = r.top + 'px'; t.style.left = Math.max(2, r.left - 4) + 'px'; } document.body.append(t); keyed.map.set(k, [a, t]); });
 }
 function dropLetters(){ if (keyed) for (const [, t] of keyed.map.values()) t.remove(); keyed = null; }
 function letterKey(e){
@@ -1208,14 +1227,28 @@ function backup(){ const a = h('a', { href: URL.createObjectURL(new Blob([JSON.s
 function pickFile(done){ const f = h('input', { type: 'file', accept: '.json,application/json', onchange: async () => { try { load(JSON.parse(await f.files[0].text())); done && done(); } catch (e){ alert(e && e.words || 'That file is not a Command Center file.'); } } }); f.click(); }
 function load(j){
   if (j?.app !== 'command-center' || !j.data || !Array.isArray(j.data.pages)) throw 0;
-  const old = DB; if (old && live('links').length && !confirm('Replace everything here with what is in the file?')) return;
+  const old = DB; if (old && (live('pages').length > 1 || KINDS.some(k => k !== 'pages' && live(k).length)) && !confirm('Replace everything here with what is in the file?')) return;
   DB = blank(); DIRTY = blank(); frame = ''; const now = Date.now();
   for (const k of KINDS){ for (const r of j.data[k] || []) if (r && r.id){ DB[k][r.id] = { ...r }; delete DB[k][r.id].u; DB[k][r.id].updated = old || LINK ? now : +r.updated || 1; if (old || LINK) DIRTY[k][r.id] = 1; } if (old) for (const r of Object.values(old[k])) if (!DB[k][r.id]){ DB[k][r.id] = { ...r, deleted: 'yes', updated: now }; DIRTY[k][r.id] = 1; } }
   UI.page = ''; saveUI(); keep(); later(); render();
 }
+/* the Sheet and this browser both have things: which ones stay? Closing it changes nothing */
+function bothFull(what){
+  return new Promise(ok => { let a = ''; const pick = x => () => { a = x; d.close(); }, both = big('Keep both', pick('both'), 'pri');
+    const d = dialog('This Sheet is not empty', [h('p', { style: { marginTop: 0 } }, 'This browser has things that are not in the Sheet: ' + what + '.'), h('p', {}, 'Keep both and they are added to it. Use only the Sheet and they are removed from this browser.')], [big('Use only the Sheet', pick('sheet'), 'del l'), both]);
+    d.addEventListener('close', () => ok(a)); both.focus(); });
+}
 async function connect(url, password){
   url = url.trim(); if (!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec/.test(url) && !/^http:\/\/(localhost|127\.)/.test(url)) throw new Error('The link should start with https://script.google.com and end in /exec.');
   const link = { url, password }, j = await ask({ action: 'sync', changes: {} }, link), empty = KINDS.every(k => !(j.data[k] || []).length);
+  if (DB && !empty){
+    const there = Object.fromEntries(KINDS.map(k => [k, new Map((j.data[k] || []).map(r => [r.id, r]))])), only = k => live(k).filter(r => !there[k].has(r.id)), pg = only('pages')[0];
+    if (pg && live('pages').length === 1 && pg.name === 'Main' && pg.background === 'preset:grid' && KINDS.every(k => k === 'pages' || !live(k).length)){ delete DB.pages[pg.id]; delete DIRTY.pages[pg.id]; }   /* the first page, made by itself and never used */
+    const more = KINDS.map(k => [k, only(k).length]).filter(x => x[1]), what = more.length ? await bothFull(more.map(([k, n]) => n + ' ' + (n === 1 ? k.slice(0, -1) : k)).join(', ')) : 'both';
+    if (!what) throw new Error('Not connected. Nothing has changed.');
+    if (what === 'sheet') more.forEach(([k]) => only(k).forEach(r => delete DIRTY[k][r.id]));
+    else for (const k of KINDS) for (const r of Object.values(DB[k])){ const o = there[k].get(r.id); if (o ? +r.updated > (+o.updated || 0) : !r.deleted) DIRTY[k][r.id] = 1; }
+  }
   LINK = link; store.set('sheet', LINK); if (!DB){ DB = blank(); DIRTY = blank(); }
   if (empty){ for (const k of KINDS) for (const id in DB[k]) DIRTY[k][id] = 1; } else merge(j.data, {});
   keep(); sheetBad = false; sheetSays = 'connected'; for (const k in evMem) delete evMem[k]; await sync(); frame = ''; render();
@@ -1244,10 +1277,17 @@ function settings(){
     h('h3', {}, 'Theme'), seg(UI.theme, Object.entries(THEMES).map(([k, t]) => [k, t[0], () => h('span', { class: 'sw', style: { background: `linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)`, border: '1px solid ' + t[3] } })]), setTheme),
     h('h3', {}, 'Links'), check('Open links in a new tab', UI.newTab, v => { UI.newTab = v; saveUI(); render(); }),
     h('h3', {}, 'Copy of everything'), h('div', { class: 'seg' }, big('Download', backup), big('Load a file', () => pickFile(() => d.close()))),
-    h('h3', {}, 'This device'), big('Forget everything here', () => { if (!confirm(LINK && !waiting() ? 'Remove the links and the password from this browser? Your Sheet keeps everything.' : 'Remove everything from this browser? What is not in a Sheet or a file will be lost.')) return; ['data', 'dirty', 'sheet', 'ui', 'newpw', 'wx'].forEach(k => localStorage.removeItem('cc.' + k)); location.href = location.pathname; }, 'del')]);
+    h('h3', {}, 'This device'), big('Forget everything here', () => { if (!confirm(LINK && !waiting() ? 'Remove the links and the password from this browser? Your Sheet keeps everything.' : 'Remove everything from this browser? What is not in a Sheet or a file will be lost.')) return; Object.keys(localStorage).filter(k => k.startsWith('cc.')).forEach(k => localStorage.removeItem(k)); location.href = location.pathname; }, 'del')]);
+}
+/* the address in a link copied for another device */
+function sheetIn(){ const m = /#sheet=(.+)/.exec(location.hash); try { return m ? decodeURIComponent(m[1]) : ''; } catch { return ''; } }
+function fromLink(){
+  const url = sheetIn(); if (!url) return; if (!DB) return gate(); history.replaceState(null, '', location.pathname);
+  if (LINK) return toast(LINK.url === url ? 'Already connected to that Sheet' : 'Another Sheet is connected here. Disconnect it in Settings first.');
+  const f = connectForm(url, '', () => { x.close(); toast('Connected to your Sheet'); }), x = dialog('Connect', f.el); f.pass.focus();
 }
 function gate(){
-  $('#app').hidden = true; const g = $('#gate'); g.hidden = false; const m = /#sheet=(.+)/.exec(location.hash); let url = ''; try { url = m ? decodeURIComponent(m[1]) : ''; } catch {}
+  $('#app').hidden = true; const g = $('#gate'); g.hidden = false; const url = sheetIn();
   const f = connectForm(url, '', () => { history.replaceState(null, '', location.pathname); render(); });
   g.replaceChildren(h('h1', {}, 'Command Center'), h('div', { class: 'box' }, h('h3', {}, 'Connect to your Sheet'), f.el), !url ? h('div', { class: 'box' }, h('h3', {}, 'First time here'), h('div', { class: 'seg' }, big('Load a file', () => pickFile()), big('Start empty', () => { DB = blank(); keep(); render(); }))) : ''); if (url) f.pass.focus();
 }
@@ -1272,7 +1312,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) retur
 /* another tab with this page open changed something */
 addEventListener('storage', e => { if (e.key === 'cc.data' && e.newValue){ DB = store.get('data', DB); DIRTY = store.get('dirty', blank()); frame = ''; render(true); } else if (e.key === 'cc.sheet') LINK = store.get('sheet', null); });
 document.addEventListener('focusout', () => setTimeout(() => { if (stale) render(true); }));
-applyTheme(); render(); sync();
+applyTheme(); render(); sync(); if (DB) fromLink(); addEventListener('hashchange', fromLink);
+if (DB) for (const k of Object.keys(localStorage)) if (k.startsWith('cc.pom.') && !(DB.panels[k.slice(7)] && !DB.panels[k.slice(7)].deleted)) localStorage.removeItem(k);
 document.fonts?.load('14px "IBM Plex Mono"').then(() => { painted = ''; if (DB) background(pageNow()); });
 </script>
 </body>
