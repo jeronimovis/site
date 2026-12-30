@@ -230,6 +230,7 @@ footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:12px;font:40
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1267,6 +1268,7 @@ function saveFile(filename, data, type) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   toast(u().saved(filename));
+  window.umami?.track('character-workshop-export');
 }
 function importFile(e) {
   const file = e.target.files && e.target.files[0]; if (!file) return;

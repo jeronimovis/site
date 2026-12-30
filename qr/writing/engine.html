@@ -252,6 +252,8 @@ body.writer.clean .wed p.vacio{display:none}
 }
 
 </style>
+<script>function umamiCleanTitle(type, payload) { if (payload) payload.title = 'Motor de cuentos · Story Engine'; return payload; }</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true" data-before-send="umamiCleanTitle"></script>
 </head>
 <body>
 <header class="mast">
@@ -1440,6 +1442,7 @@ function fname(ext) { const d = new Date(); return `${L() === 'es' ? 'motor-de-c
 function download(name, text, type) {
   const blob = new Blob([text], { type: type + ';charset=utf-8' }), a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  window.umami?.track('story-engine-export');
 }
 let tt; function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
 
