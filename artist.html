@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jerónimo Visñovezky | Artist mode</title>
+<meta name="description" content="Drawings and paintings by Jerónimo Visñovezky.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<script>
+/* Theme: black leading by default, like the mockup. "White" swaps it for paper. */
+(function(){var t='dark';try{t=localStorage.getItem('jv-art-theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+:root{--lead:#0d0d0d;--ink:#fff;--link:#f7c617;--gap:11px;color-scheme:dark}
+:root[data-theme="light"]{--lead:#f7f3ea;--ink:#14110d;--link:#a11d1d;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lead);color:var(--ink);font-family:'Londrina Solid',Impact,'Arial Narrow Bold',sans-serif;transition:background-color .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:12px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.glass{position:relative;flex:1;min-height:max(600px,50vw)}
+.pane,.flat{position:absolute;display:block;overflow:hidden}
+.pane{background:#2a2a2a;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.pane img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.pane{animation:lit .7s calc(var(--i)*55ms) backwards}
+@keyframes lit{from{opacity:0}}
+@media (hover:hover){
+  .glass:hover .pane img{opacity:.72}
+  .glass .pane:hover img{transform:scale(1.07);opacity:1}
+}
+.pane:focus-visible{outline:0}
+.pane:focus-visible img{transform:scale(1.07);opacity:1}
+.pane:focus-visible::after{content:"";position:absolute;inset:0;border:12px solid #fff;pointer-events:none}
+.flat{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900}
+.T{background:#f7c617;color:#111;padding-top:2.4%}
+.T h1{margin:0;font-weight:900;font-size:min(5.3vw,9.2vh);line-height:.86;text-align:left;user-select:none}
+.T h1 a{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.08em}
+.T h1 a:hover{color:#a11d1d}
+.O{background:#1789b8;color:#071016;font-size:min(2.7vw,4.8vh);line-height:.98;text-decoration:none}
+.O:hover{background:#e23b2e;color:#fff}
+.lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:var(--lead);stroke-width:var(--gap);stroke-linejoin:round;transition:stroke .3s}
+.lead polygon{vector-effect:non-scaling-stroke}
+.tall{display:none}
+.A{left:0.00%;top:0.00%;width:17.59%;height:52.21%;clip-path:polygon(0.0% 0.0%,50.0% 0.0%,100.0% 0.0%,95.7% 32.8%,98.9% 69.6%,84.4% 99.3%,52.8% 100.0%,0.0% 89.9%,0.0% 66.0%,0.0% 27.2%)}
+.B{left:16.83%;top:0.00%;width:18.18%;height:36.32%;clip-path:polygon(4.1% 0.0%,51.1% 0.0%,100.0% 0.0%,86.1% 53.2%,87.9% 85.9%,53.1% 88.2%,3.1% 100.0%,0.0% 47.2%)}
+.C{left:32.50%;top:0.00%;width:34.04%;height:34.47%;clip-path:polygon(7.4% 0.0%,29.6% 0.0%,56.1% 0.0%,70.6% 0.0%,100.0% 0.0%,94.8% 55.2%,98.6% 93.2%,70.4% 100.0%,49.2% 98.6%,23.0% 88.6%,0.9% 90.5%,0.0% 56.1%)}
+.D{left:64.77%;top:0.00%;width:20.39%;height:51.76%;clip-path:polygon(8.6% 0.0%,58.4% 0.0%,93.8% 0.0%,100.0% 36.8%,87.6% 64.2%,83.7% 99.7%,50.6% 100.0%,6.4% 94.8%,6.3% 62.0%,0.0% 36.8%)}
+.E{left:82.63%;top:0.00%;width:17.37%;height:36.37%;clip-path:polygon(7.3% 0.0%,60.8% 0.0%,100.0% 0.0%,100.0% 46.5%,100.0% 100.0%,56.5% 83.8%,0.0% 91.3%,14.6% 52.4%)}
+.F{left:14.84%;top:31.20%;width:18.67%;height:38.19%;clip-path:polygon(13.7% 13.4%,62.5% 2.2%,96.3% 0.0%,89.1% 41.6%,100.0% 89.7%,51.2% 100.0%,12.1% 99.9%,0.0% 54.1%)}
+.G{left:31.47%;top:30.55%;width:17.78%;height:34.92%;clip-path:polygon(7.5% 1.8%,49.8% 0.0%,100.0% 9.9%,97.8% 60.4%,95.2% 97.0%,53.5% 97.5%,11.5% 100.0%,0.0% 47.4%)}
+.H{left:48.40%;top:33.99%;width:11.57%;height:35.85%;clip-path:polygon(7.3% 0.0%,69.6% 1.3%,100.0% 52.5%,92.1% 100.0%,0.0% 84.9%,3.9% 49.2%)}
+.I{left:81.84%;top:30.50%;width:18.16%;height:38.26%;clip-path:polygon(4.3% 7.1%,58.4% 0.0%,100.0% 15.4%,100.0% 43.2%,100.0% 93.8%,56.1% 100.0%,6.2% 90.1%,0.0% 55.1%)}
+.J{left:0.00%;top:46.95%;width:17.09%;height:53.05%;clip-path:polygon(0.0% 0.0%,54.3% 9.9%,86.8% 9.2%,100.0% 42.2%,87.1% 68.5%,95.4% 100.0%,44.1% 100.0%,0.0% 100.0%,0.0% 67.6%,0.0% 42.5%)}
+.K{left:65.38%;top:49.07%;width:19.76%;height:36.52%;clip-path:polygon(3.5% 0.0%,49.2% 7.4%,83.3% 6.9%,89.0% 43.6%,100.0% 93.0%,58.3% 100.0%,2.6% 93.0%,0.0% 40.3%)}
+.L{left:40.97%;top:64.42%;width:18.08%;height:35.58%;clip-path:polygon(0.0% 0.5%,41.1% 0.0%,100.0% 15.3%,88.7% 59.4%,98.7% 100.0%,59.6% 100.0%,14.1% 100.0%,6.6% 58.3%)}
+.M{left:57.00%;top:63.78%;width:9.66%;height:36.22%;clip-path:polygon(21.2% 16.8%,86.7% 0.0%,92.0% 53.2%,100.0% 100.0%,18.8% 100.0%,0.0% 60.1%)}
+.N{left:81.77%;top:64.99%;width:18.23%;height:35.01%;clip-path:polygon(6.6% 0.0%,56.2% 10.8%,100.0% 4.0%,100.0% 52.0%,100.0% 100.0%,49.5% 100.0%,0.0% 100.0%,18.5% 51.6%)}
+.O{left:65.89%;top:83.03%;width:19.26%;height:16.97%;clip-path:polygon(0.0% 0.0%,57.2% 15.1%,100.0% 0.0%,82.5% 100.0%,44.1% 100.0%,4.0% 100.0%)}
+.P{left:56.45%;top:32.12%;width:9.63%;height:37.73%;clip-path:polygon(0.0% 6.2%,99.7% 0.0%,100.0% 44.9%,92.8% 83.9%,27.1% 100.0%,36.6% 54.9%)}
+.T{left:14.89%;top:64.60%;width:28.63%;height:35.40%;clip-path:polygon(7.7% 13.4%,33.2% 13.5%,65.0% 2.4%,91.1% 0.0%,95.2% 58.1%,100.0% 100.0%,62.8% 100.0%,30.6% 100.0%,4.9% 100.0%,0.0% 52.8%)}
+.A img{object-position:50% 45%}.C img{object-position:30% 60%}.I img{object-position:50% 30%}.K img{object-position:50% 30%}.M img{object-position:60% 95%}.F img{object-position:45% 55%}.E img{object-position:50% 75%}.G img{object-position:50% 45%}.D img{object-position:50% 40%}.J img{object-position:50% 40%}.H img{object-position:50% 60%}.N img{object-position:50% 10%}.L img{object-position:50% 80%}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:8px 8px 0;font-size:21px;line-height:1.2}
+footer span{margin-right:auto;padding:10px 0}
+footer a{color:var(--link);padding:10px 0;text-underline-offset:4px}
+footer button{font:inherit;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:820px){
+  :root{--gap:9px}
+  .glass{flex:none;min-height:0;height:auto;aspect-ratio:100/500}
+  .wide{display:none}.tall{display:block}
+  .T h1{font-size:15vw}.T{padding:0 0 3.5%}
+  .O{font-size:7.4vw}
+  .A{left:0.00%;top:9.49%;width:51.53%;height:16.09%;clip-path:polygon(0.0% 2.1%,51.2% 2.7%,100.0% 0.0%,95.5% 36.6%,94.0% 62.6%,95.4% 96.3%,53.5% 92.2%,0.0% 100.0%,0.0% 67.4%,0.0% 38.2%)}
+.B{left:48.41%;top:9.42%;width:51.59%;height:11.05%;clip-path:polygon(6.0% 0.6%,48.1% 0.0%,100.0% 5.4%,100.0% 52.9%,100.0% 91.7%,48.7% 100.0%,0.0% 91.9%,1.5% 53.9%)}
+.C{left:0.00%;top:34.38%;width:100.00%;height:11.37%;clip-path:polygon(0.0% 6.0%,21.7% 0.0%,50.0% 11.0%,74.5% 4.1%,100.0% 7.3%,100.0% 50.9%,100.0% 90.0%,76.4% 99.4%,53.4% 88.5%,23.4% 100.0%,0.0% 88.8%,0.0% 44.1%)}
+.D{left:48.41%;top:19.55%;width:51.59%;height:16.08%;clip-path:polygon(0.0% 0.1%,48.7% 5.7%,100.0% 0.0%,100.0% 37.7%,100.0% 61.1%,100.0% 97.4%,50.5% 95.1%,3.0% 100.0%,4.1% 68.7%,1.5% 33.8%)}
+.E{left:0.00%;top:44.43%;width:53.39%;height:11.30%;clip-path:polygon(0.0% 0.4%,43.9% 11.6%,100.0% 0.0%,95.9% 50.5%,92.4% 100.0%,47.9% 92.9%,0.0% 98.4%,0.0% 50.8%)}
+.F{left:0.00%;top:24.33%;width:50.54%;height:11.30%;clip-path:polygon(0.0% 11.0%,54.6% 0.0%,97.3% 5.8%,100.0% 55.4%,98.9% 100.0%,43.0% 88.9%,0.0% 94.9%,0.0% 45.0%)}
+.G{left:49.33%;top:44.43%;width:50.67%;height:15.76%;clip-path:polygon(8.0% 0.0%,53.4% 7.9%,100.0% 1.1%,100.0% 33.9%,100.0% 69.9%,100.0% 95.0%,45.1% 100.0%,0.6% 97.1%,0.0% 71.7%,3.7% 36.2%)}
+.H{left:0.00%;top:54.93%;width:25.57%;height:15.77%;clip-path:polygon(0.0% 3.9%,100.0% 0.0%,96.0% 29.4%,85.1% 66.5%,90.6% 100.0%,0.0% 94.9%,0.0% 66.6%,0.0% 30.5%)}
+.I{left:49.33%;top:59.40%;width:50.67%;height:10.85%;clip-path:polygon(0.6% 3.1%,45.1% 7.3%,100.0% 0.0%,100.0% 54.9%,100.0% 100.0%,55.5% 95.9%,0.0% 95.9%,5.5% 51.5%)}
+.J{left:0.00%;top:69.81%;width:49.33%;height:15.27%;clip-path:polygon(0.0% 0.5%,47.0% 5.8%,100.0% 0.0%,95.2% 38.6%,97.3% 65.6%,95.7% 100.0%,51.5% 95.9%,0.0% 95.9%,0.0% 67.8%,0.0% 30.8%)}
+.K{left:46.94%;top:69.80%;width:53.06%;height:10.90%;clip-path:polygon(4.5% 0.0%,57.5% 0.0%,100.0% 4.1%,100.0% 54.4%,100.0% 91.6%,54.3% 100.0%,2.0% 92.0%,0.0% 54.2%)}
+.L{left:47.19%;top:79.78%;width:52.81%;height:10.79%;clip-path:polygon(1.6% 0.5%,54.1% 8.5%,100.0% 0.0%,100.0% 47.7%,100.0% 100.0%,55.4% 98.5%,10.3% 90.1%,0.0% 49.1%)}
+.M{left:46.69%;top:89.50%;width:53.31%;height:10.50%;clip-path:polygon(11.2% 0.0%,55.9% 8.6%,100.0% 10.2%,100.0% 56.4%,100.0% 100.0%,49.0% 100.0%,0.0% 100.0%,6.6% 47.7%)}
+.N{left:0.00%;top:84.46%;width:52.63%;height:10.54%;clip-path:polygon(0.0% 0.0%,48.3% 0.0%,89.7% 6.0%,100.0% 47.9%,95.4% 95.4%,42.3% 93.7%,0.0% 100.0%,0.0% 55.5%)}
+.O{left:0.00%;top:94.32%;width:50.20%;height:5.68%;clip-path:polygon(0.0% 11.8%,44.4% 0.0%,100.0% 3.3%,93.0% 100.0%,46.0% 100.0%,0.0% 100.0%)}
+.P{left:21.77%;top:54.93%;width:30.32%;height:15.77%;clip-path:polygon(12.5% 0.0%,90.9% 5.1%,91.8% 30.5%,100.0% 63.9%,90.9% 94.4%,4.6% 100.0%,0.0% 66.5%,9.2% 29.4%)}
+.T{left:0.00%;top:0.00%;width:100.00%;height:10.01%;clip-path:polygon(0.0% 0.0%,24.7% 0.0%,49.1% 0.0%,72.5% 0.0%,100.0% 0.0%,100.0% 43.1%,100.0% 100.0%,73.2% 94.1%,51.5% 94.8%,26.4% 99.2%,0.0% 98.1%,0.0% 55.4%)}
+  .H img{object-position:50% 50%}.L img{object-position:50% 60%}
+}
+
+/* one piece at a time */
+.view{position:fixed;inset:0;z-index:20;background:#0d0d0d;color:#fff;display:none;flex-direction:column}
+.view.on{display:flex}
+.view figure{flex:1;min-height:0;margin:0;display:flex;align-items:center;justify-content:center;padding:20px 76px 0;touch-action:pan-y pinch-zoom}
+.view figure img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:center/100% 100% no-repeat;animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:.3;transform:scale(.975)}}
+.view .bar{display:flex;align-items:center;gap:18px;padding:12px 24px max(16px,env(safe-area-inset-bottom))}
+.view h2{margin:0 auto 0 0;font-weight:900;font-size:clamp(28px,3.4vw,46px);line-height:1}
+.view .num{font-size:21px;color:#b8b8b8;white-space:nowrap}
+.view button{background:none;border:0;color:#fff;cursor:pointer;min-width:52px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.view button:hover{color:#f7c617}
+.view button svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:square}
+.view .side{position:absolute;top:50%;transform:translateY(-50%)}
+.view .prev{left:12px}.view .next{right:12px}
+@media (max-width:820px){
+  .view figure{padding:14px 12px 0}
+  .view .side{position:static;transform:none}
+  .view .bar{flex-wrap:wrap;gap:0 8px;padding-inline:14px}
+  .view h2{flex:1 0 100%;padding-top:4px}
+  .view .num{margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){.pane,.view figure img{animation:none}.pane img,.lead,body{transition:none}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <main class="glass">
+    <div class="flat T"><h1 id="title">I draw.<br>I paint.<br>I <a href="https://jeronimovis.github.io/txtworm/antology/" data-umami-event="art_stories">write.</a></h1></div>
+    <a class="pane A" style="--i:0" href="images/art/yellow-girl.webp" data-id="yellow-girl" data-w="1057" data-h="1500" data-umami-event="art_yellow_girl"><img src="images/art/yellow-girl-s.webp" alt="Yellow girl v2: A yellow girl in a black sweater in front of a colored mosaic" data-title="Yellow girl v2" decoding="async"></a>
+    <a class="pane F" style="--i:1" href="images/art/left-to-rot.webp" data-id="left-to-rot" data-w="1061" data-h="1500" data-umami-event="art_left_to_rot"><img src="images/art/left-to-rot-s.webp" alt="Left to rot: A friendly rusty robot sinking into the grass" data-title="Left to rot" decoding="async"></a>
+    <a class="pane J" style="--i:2" href="images/art/sky-station.webp" data-id="sky-station" data-w="1100" data-h="1500" data-umami-event="art_sky_station"><img src="images/art/sky-station-s.webp" alt="Sky Station: People living on a floating machine under a glass dome" data-title="Sky Station" decoding="async"></a>
+    <a class="pane B" style="--i:3" href="images/art/2-pac.webp" data-id="2-pac" data-w="995" data-h="1500" data-umami-event="art_2_pac"><img src="images/art/2-pac-s.webp" alt="2 pac face pac 2: A red and orange mosaic full of faces" data-title="2 pac face pac 2" decoding="async"></a>
+    <a class="pane G" style="--i:4" href="images/art/hotel.webp" data-id="hotel" data-w="1057" data-h="1500" data-umami-event="art_hotel"><img src="images/art/hotel-s.webp" alt="Hotel with mispelling: A narrow Japanese hotel in watercolor, with a sign that says No vacants" data-title="Hotel with mispelling" decoding="async"></a>
+    <a class="pane C" style="--i:5" href="images/art/trek.webp" data-id="trek" data-w="1920" data-h="1080" data-umami-event="art_trek"><img src="images/art/trek-s.webp" alt="Trek: A black sun over black hills with pale rivers" data-title="Trek" decoding="async"></a>
+    <a class="pane H" style="--i:6" href="images/art/sky-hair.webp" data-id="sky-hair" data-w="998" data-h="1500" data-umami-event="art_sky_hair"><img src="images/art/sky-hair-s.webp" alt="Sky hair: A sleeping face whose twisted blue hair climbs through red clouds" data-title="Sky hair" decoding="async"></a>
+    <a class="pane P" style="--i:7" href="images/art/tactics.webp" data-id="tactics" data-w="994" data-h="1500" data-umami-event="art_tactics"><img src="images/art/tactics-s.webp" alt="Understanding tactics: An abstract watercolor mosaic crossed by black lines" data-title="Understanding tactics" decoding="async"></a>
+    <a class="pane D" style="--i:8" href="images/art/colaz.webp" data-id="colaz" data-w="1055" data-h="1500" data-umami-event="art_colaz"><img src="images/art/colaz-s.webp" alt="colaz: A pink face under a huge blue patchwork head" data-title="colaz" decoding="async"></a>
+    <a class="pane E" style="--i:9" href="images/art/3-birds.webp" data-id="3-birds" data-w="1009" data-h="1500" data-umami-event="art_3_birds"><img src="images/art/3-birds-s.webp" alt="3 birds: Three round green, yellow and orange birds" data-title="3 birds" loading="lazy" decoding="async"></a>
+    <a class="pane I" style="--i:10" href="images/art/skull.webp" data-id="skull" data-w="1050" data-h="1500" data-umami-event="art_skull"><img src="images/art/skull-s.webp" alt="Skull: A droopy-eyed skull in black ink with splashes" data-title="Skull" loading="lazy" decoding="async"></a>
+    <a class="pane K" style="--i:11" href="images/art/small-giant.webp" data-id="small-giant" data-w="992" data-h="1500" data-umami-event="art_small_giant"><img src="images/art/small-giant-s.webp" alt="small giant: A giant walking figure made of many little faces" data-title="small giant" loading="lazy" decoding="async"></a>
+    <a class="pane M" style="--i:12" href="images/art/ponderer.webp" data-id="ponderer" data-w="1003" data-h="1500" data-umami-event="art_ponderer"><img src="images/art/ponderer-s.webp" alt="Ponderer: A sleeping face with red and orange hair rising like fire through blue circles" data-title="Ponderer" loading="lazy" decoding="async"></a>
+    <a class="pane N" style="--i:13" href="images/art/monsters.webp" data-id="monsters" data-w="934" data-h="1500" data-umami-event="art_monsters"><img src="images/art/monsters-s.webp" alt="Monsters: Six small ink monsters pinned on a white page" data-title="Monsters" loading="lazy" decoding="async"></a>
+    <a class="pane L" style="--i:14" href="images/art/no-faces.webp" data-id="no-faces" data-w="988" data-h="1500" data-umami-event="art_no_faces"><img src="images/art/no-faces-s.webp" alt="Still I see no faces: A mosaic of shouting, sleeping and laughing faces" data-title="Still I see no faces" loading="lazy" decoding="async"></a>
+    <a class="flat O" href="https://www.deviantart.com/jeronimov/gallery" data-umami-event="art_deviantart">More on<br>DeviantArt</a>
+    <svg class="lead wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0.00,0.00 8.80,0.00 17.59,0.00 16.83,17.14 17.39,36.32 14.84,51.84 9.28,52.21 0.00,46.95 0.00,34.47 0.00,14.19"/><polygon points="17.59,0.00 26.12,0.00 35.01,0.00 32.50,19.33 32.81,31.20 26.50,32.05 17.39,36.32 16.83,17.14"/><polygon points="35.01,0.00 42.58,0.00 51.60,0.00 56.54,0.00 66.54,0.00 64.77,19.04 66.05,32.12 56.45,34.47 49.25,33.99 40.32,30.55 32.81,31.20 32.50,19.33"/><polygon points="66.54,0.00 76.68,0.00 83.90,0.00 85.17,19.05 82.63,33.21 81.84,51.59 75.09,51.76 66.08,49.07 66.05,32.12 64.77,19.04"/><polygon points="83.90,0.00 93.19,0.00 100.00,0.00 100.00,16.92 100.00,36.37 92.44,30.50 82.63,33.21 85.17,19.05"/><polygon points="17.39,36.32 26.50,32.05 32.81,31.20 31.47,47.10 33.50,65.47 24.39,69.38 17.09,69.34 14.84,51.84"/><polygon points="32.81,31.20 40.32,30.55 49.25,33.99 48.85,51.64 48.40,64.42 40.97,64.60 33.50,65.47 31.47,47.10"/><polygon points="49.25,33.99 56.45,34.47 59.97,52.83 59.05,69.85 48.40,64.42 48.85,51.64"/><polygon points="82.63,33.21 92.44,30.50 100.00,36.37 100.00,47.03 100.00,66.38 92.02,68.75 82.98,64.99 81.84,51.59"/><polygon points="0.00,46.95 9.28,52.21 14.84,51.84 17.09,69.34 14.89,83.29 16.30,100.00 7.54,100.00 0.00,100.00 0.00,82.83 0.00,69.52"/><polygon points="66.08,49.07 75.09,51.76 81.84,51.59 82.98,64.99 85.14,83.04 76.90,85.59 65.89,83.03 65.38,63.78"/><polygon points="40.97,64.60 48.40,64.42 59.05,69.85 57.00,85.54 58.82,100.00 51.75,100.00 43.52,100.00 42.16,85.18"/><polygon points="59.05,69.85 65.38,63.78 65.89,83.03 66.66,100.00 58.82,100.00 57.00,85.54"/><polygon points="82.98,64.99 92.02,68.75 100.00,66.38 100.00,83.20 100.00,100.00 90.80,100.00 81.77,100.00 85.14,83.04"/><polygon points="65.89,83.03 76.90,85.59 85.14,83.04 81.77,100.00 74.39,100.00 66.66,100.00"/><polygon points="56.45,34.47 66.05,32.12 66.08,49.07 65.38,63.78 59.05,69.85 59.97,52.83"/><polygon points="17.09,69.34 24.39,69.38 33.50,65.47 40.97,64.60 42.16,85.18 43.52,100.00 32.87,100.00 23.66,100.00 16.30,100.00 14.89,83.29"/></svg>
+    <svg class="lead tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0.00,9.82 26.38,9.93 51.53,9.49 49.21,15.37 48.41,19.56 49.18,24.99 27.58,24.33 0.00,25.58 0.00,20.34 0.00,15.64"/><polygon points="51.53,9.49 73.22,9.42 100.00,10.01 100.00,15.26 100.00,19.55 73.51,20.46 48.41,19.56 49.21,15.37"/><polygon points="0.00,35.06 21.72,34.38 49.98,35.63 74.46,34.85 100.00,35.21 100.00,40.16 100.00,44.61 76.40,45.68 53.39,44.43 23.42,45.74 0.00,44.47 0.00,39.39"/><polygon points="48.41,19.56 73.51,20.46 100.00,19.55 100.00,25.61 100.00,29.38 100.00,35.21 74.46,34.85 49.98,35.63 50.54,30.59 49.18,24.99"/><polygon points="0.00,44.47 23.42,45.74 53.39,44.43 51.18,50.14 49.33,55.73 25.57,54.93 0.00,55.55 0.00,50.17"/><polygon points="0.00,25.58 27.58,24.33 49.18,24.99 50.54,30.59 49.98,35.63 21.72,34.38 0.00,35.06 0.00,29.42"/><polygon points="53.39,44.43 76.40,45.68 100.00,44.61 100.00,49.77 100.00,55.45 100.00,59.40 72.20,60.19 49.62,59.74 49.33,55.73 51.18,50.14"/><polygon points="0.00,55.55 25.57,54.93 24.55,59.57 21.77,65.42 23.17,70.70 0.00,69.89 0.00,65.43 0.00,59.74"/><polygon points="49.62,59.74 72.20,60.19 100.00,59.40 100.00,65.36 100.00,70.25 77.45,69.80 49.33,69.81 52.09,65.00"/><polygon points="0.00,69.89 23.17,70.70 49.33,69.81 46.94,75.71 48.02,79.83 47.19,85.08 25.42,84.46 0.00,84.46 0.00,80.16 0.00,74.51"/><polygon points="49.33,69.81 77.45,69.80 100.00,70.25 100.00,75.73 100.00,79.78 75.76,80.70 48.02,79.83 46.94,75.71"/><polygon points="48.02,79.83 75.76,80.70 100.00,79.78 100.00,84.93 100.00,90.57 76.47,90.41 52.63,89.50 47.19,85.08"/><polygon points="52.63,89.50 76.47,90.41 100.00,90.57 100.00,95.42 100.00,100.00 72.80,100.00 46.69,100.00 50.20,94.51"/><polygon points="0.00,84.46 25.42,84.46 47.19,85.08 52.63,89.50 50.20,94.51 22.27,94.32 0.00,94.99 0.00,90.31"/><polygon points="0.00,94.99 22.27,94.32 50.20,94.51 46.69,100.00 23.11,100.00 0.00,100.00"/><polygon points="25.57,54.93 49.33,55.73 49.62,59.74 52.09,65.00 49.33,69.81 23.17,70.70 21.77,65.42 24.55,59.57"/><polygon points="0.00,0.00 24.75,0.00 49.14,0.00 72.54,0.00 100.00,0.00 100.00,4.31 100.00,10.01 73.22,9.42 51.53,9.49 26.38,9.93 0.00,9.82 0.00,5.55"/></svg>
+  </main>
+  <footer>
+    <span>Jerónimo Visñovezky</span>
+    <button type="button" id="theme" data-umami-event="art_theme"></button>
+    <a href="index.html" data-umami-event="art_home">Back to the serious website</a>
+  </footer>
+</div>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="v-title">
+  <figure><img id="v-img" alt=""></figure>
+  <div class="bar">
+    <h2 id="v-title"></h2>
+    <span class="num" id="v-num"></span>
+    <button type="button" class="side prev" id="v-prev" aria-label="Previous piece"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M21 6 10 17l11 11"/></svg></button>
+    <button type="button" class="side next" id="v-next" aria-label="Next piece"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M13 6l11 11-11 11"/></svg></button>
+    <button type="button" id="v-close" aria-label="Close"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 8l18 18M26 8 8 26"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)}, root=document.documentElement;
+
+  /* theme: the lines between the panes, black or white */
+  var tb=$('theme');
+  function label(){tb.textContent=root.getAttribute('data-theme')==='light'?'Dark':'Light'}
+  label();
+  tb.onclick=function(){
+    var t=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',t);try{localStorage.setItem('jv-art-theme',t)}catch(e){}label();
+  };
+
+  /* viewer: the address keeps the piece (artist.html#trek), so Back closes it and links can be shared */
+  var panes=Array.prototype.slice.call(document.querySelectorAll('.pane'));
+  var view=$('view'), img=$('v-img'), page=$('page'), cur=-1, pushed=false, from=null;
+  function find(id){for(var i=0;i<panes.length;i++)if(panes[i].dataset.id===id)return i;return -1}
+  function show(i){
+    cur=(i+panes.length)%panes.length;
+    var p=panes[cur], small=p.querySelector('img');
+    var fresh=img.cloneNode(false);                      /* a new element, so the entrance plays again */
+    fresh.width=p.dataset.w;fresh.height=p.dataset.h;fresh.alt=small.alt;
+    fresh.style.backgroundImage='url("'+small.src+'")';  /* the small version shows until the large one arrives */
+    fresh.src=p.href;
+    img.replaceWith(fresh);img=fresh;
+    $('v-title').textContent=small.dataset.title;
+    $('v-num').textContent=(cur+1)+' / '+panes.length;
+    if(!view.classList.contains('on')){view.classList.add('on');page.inert=true;document.body.style.overflow='hidden';$('v-next').focus({preventScroll:true})}
+    img.addEventListener('load',function(){new Image().src=panes[(cur+1)%panes.length].href},{once:true});
+  }
+  function hide(){
+    if(!view.classList.contains('on'))return;
+    view.classList.remove('on');page.inert=false;document.body.style.overflow='';
+    if(from){from.focus({preventScroll:true});from=null}
+    cur=-1;
+  }
+  function route(){var i=find(location.hash.slice(1));if(i<0)hide();else if(i!==cur)show(i)}
+  function go(step){var i=(cur+step+panes.length)%panes.length;history.replaceState(null,'','#'+panes[i].dataset.id);show(i)}
+  function shut(){if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);hide()}}
+  panes.forEach(function(p){p.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    e.preventDefault();from=p;pushed=true;location.hash=p.dataset.id;
+  })});
+  window.addEventListener('hashchange',route);route();
+  $('v-prev').onclick=function(){go(-1)};$('v-next').onclick=function(){go(1)};$('v-close').onclick=shut;
+  view.querySelector('figure').addEventListener('click',function(e){if(e.target===e.currentTarget)shut()});
+  document.addEventListener('keydown',function(e){
+    if(cur<0||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('#mode-box[open]'))return;
+    if(e.key==='Escape')shut();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+  });
+  var x0=null,y0=0;
+  view.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+  view.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+})();
+</script>
+<script defer src="modes.js" data-ask="Do you want to go back to normal mode?" data-yes="index.html" data-tap="#title" data-event="mode_normal"></script>
+</body>
+</html>

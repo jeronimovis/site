@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jeronimo@jeronimov.org: ~</title>
+<meta name="description" content="Free tools for teachers, vibe coded by Jerónimo Visñovezky, who can't code.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<script>
+/* Theme: green on black by default (it's hacker mode). "light" is the paper printout. */
+(function(){var t='dark';try{t=localStorage.getItem('jv-hacker-theme')||t}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f0c;--fg:#d5e6d9;--dim:#a0b8a7;--hi:#fff;--key:#8df0a4;--path:#9cc3ff;--on:#0b0f0c;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f7f1;--fg:#1d2a21;--dim:#4c5f52;--hi:#0b0f0c;--key:#0f6b32;--path:#1f4f9c;--on:#f4f7f1;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.7 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none;transition:background-color .25s,color .25s}
+.page{max-width:1440px;margin:0 auto;padding:22px max(18px,4vw,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(18px,4vw,env(safe-area-inset-left))}
+a{color:var(--key)}a:hover{color:var(--hi)}
+::selection{background:var(--key);color:var(--on)}
+:focus-visible{outline:1px solid var(--key);outline-offset:3px}
+p,h1,ul,pre,figure,dl,dd{margin:0;padding:0}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;font-size:13px;color:var(--dim)}
+.top>span{padding:8px 0}
+.top div{display:flex;gap:24px}
+.top a,.top button{padding:8px 0;font:inherit;color:var(--key);background:none;border:0;text-decoration:underline;cursor:pointer}
+.top button:hover{color:var(--hi)}
+
+.cmd{margin:34px 0 18px}
+.cmd i,label i{font-style:normal;color:var(--key)}
+.cmd u,label u{text-decoration:none;color:var(--path)}
+
+.who{display:flex;flex-wrap:wrap;gap:36px 64px;align-items:center}
+.who pre{flex:none;font:400 10.5px/11.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;color:var(--key);user-select:none;-webkit-user-select:none;cursor:default;animation:draw 1.3s steps(43) backwards}
+@keyframes draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.who .l{display:none}
+:root[data-theme="light"] .who .l{display:block}
+:root[data-theme="light"] .who .d{display:none}
+.bio{flex:1 1 420px;min-width:0}
+h1{font-size:clamp(29px,3.6vw,50px);line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--hi);text-wrap:balance}
+.bio p{margin:20px 0 26px;max-width:58ch}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 22px}
+dt{color:var(--key)}
+
+.ls{display:flex;gap:28px 64px;align-items:flex-start}
+ul{list-style:none;flex:1 1 auto;min-width:0;max-width:860px}
+li a{display:flex;align-items:baseline;gap:0 22px;padding:10px;color:var(--fg);text-decoration:none}
+li b{flex:0 0 160px;font-weight:700}
+li span{font-size:14px;color:var(--dim)}
+li img{display:none}
+li a:hover,li a:focus-visible,li a.on{background:var(--key);color:var(--on);outline:0}
+li a:hover span,li a:focus-visible span,li a.on span{color:var(--on)}
+.cover{flex:0 0 290px;position:sticky;top:20px}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover}
+
+#log{margin-top:28px;white-space:pre-wrap;overflow-wrap:anywhere}
+#log b{color:var(--key);font-weight:400}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:6px}
+label input{flex:1 1 240px;min-width:0;min-height:44px;background:none;border:0;outline:0;color:var(--hi);font:inherit;caret-color:var(--key);padding:0;border-radius:0}
+label input:focus-visible{outline:0}
+label input::placeholder{color:var(--dim);opacity:1}
+.foot{margin-top:44px;font-size:13px;color:var(--dim)}
+
+@media (max-width:900px){
+  .cover{display:none}
+  li a{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto 1fr;gap:2px 16px;align-items:start;padding:10px 0}
+  li img{display:block;grid-row:1/3;width:76px;height:auto}
+  li b{padding-top:4px;font-size:16px}
+  li a:hover,li a:focus-visible,li a.on{background:none;color:var(--key)}
+  li a:hover span,li a:focus-visible span,li a.on span{color:var(--dim)}
+}
+@media (max-width:480px){
+  .who pre{font-size:min(10.5px,2.28vw);line-height:1.095}
+  .who{gap:26px}
+  label input{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.who pre{animation:none}body{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <span>jeronimov.org, tty2 (hacker mode)</span>
+    <div><button type="button" id="theme" data-umami-event="hk_theme"></button><a href="index.html" data-umami-event="hk_exit">exit to normal mode</a></div>
+  </header>
+
+  <main>
+    <p class="cmd"><i>visitor@jeronimov.org</i>:<u>~</u>$ whois jeronimo</p>
+    <section class="who">
+      <div id="portrait" role="img" aria-label="Portrait of Jerónimo made of keyboard characters, based on his own self-portrait"><pre class="d" aria-hidden="true">
+
+                            .....:::::::::::.
+                       ..::::::::::::::::::::-.
+                   ::::::::...::::::.::...:::.:-.
+                 .-:::.....:::...:::.::....:::.::::::
+               :-:::::......::....:::::::..:..:.:-..:::.
+             .=-:.::::::::.....:::::::.::.:::..::::....=:
+             -:.:::::::::::::::::::::..:::.:::::..:..::=.
+             -::---:.::..::::::::.................. .:=-
+            :=:--:..:...::::.....:--=++=--:::::..:::::.-.
+            -:..:.::::::::::--=+++=+=--.. .:.:-:::...::-
+            -::::::::::--:-#*+=:.               :-: .:::
+            :::.-:..:..:-+#=                      *=:.:.
+            .-:.-: .:..:+##                       .*: :.
+            :::.-:..:.:=###:.                      :- -
+            =::.::....-###%=.                       -.:
+            --..::.....=##+                         .=:       :--=
+          =- -. .:.....-*%+                         .+.     --:.
+             =::.:....:-:--==-::..         ::::::--:-=
+            .::::..... ..::::::::::--     .---::......
+           ::::::..... .:=*+-.:-.:=:+-     --..=*=--       ---===+
+          .--=-::::.   ... ::-%@%++::+.    .-++:==::
+          ::.:-::.:..::..:+#%@@@@%=..=*       .            .
+           -.::::...:=***#%@@@@@@#::::#.                   :-=-
+           :-:::.:.::+##%@@@@@@@@*::::*.                     .-==-
+            ::::.::::=##@@@@@@@@%=.:::#:                        .-
+:           .::::::::.=#@@@@@@@@*::::.=+     ::
+=:           ::::::::.=#@@@@@@@@=:::::.+= ....=:
+#@*          .:::::.:.=#@@@@@@#+-:::::.-#-::-::=:
+=@%           :::::...-#@@@@#:...:.... ++ ....:+=:
++@-           .::.::.::#@@@*..:...:....#@**+=-..:-  .=.
+=#            ::::.:.:.+@@@+.....:::=*@@@@@@@@#.+# .++
+              -:::..:...=%@=.-=+***##@@@@@@@@@%=%=:::-
+            ..::.:. ::::.-=:+%#############@@@@#++:..=
+          ..::::-:...::::::.+########%%@@@@@@@#+::..:-...:
+         .:..::::... .:.::::.:-=+###%@@@@@@@*-:::.:....:::::..:.
+       .::.:::::.::...::....:::.:-+##%%%#+=-...:::... ..:::::.::..
+...::::::.:::::::..:::..:..:.:..:..:::::....::.:....:::..:::::::..
+:::::::::::::.......:.  ...::::::::.....::::::.......:.::......:..
+::::::::::::::...:..::..:......:::::::.:.......  .. .  ..::::.....
+:::.::.::::::::::::..-:-+***+=-:......:::..  .....    ......:::...
+::..:::::::::....:::.:--:=#@@@@@%#*===--:.  ........ ...:.::...:::
+:::::::::::::::.....:..--::-=+*+===-:::......... .....:::.::......</pre><pre class="l" aria-hidden="true">
+
+                            ::..:-+=++++=++-.
+                       .:=+*%%##%%%%%%%%%%%%#+.
+                   .-=*#%%%%%%%#####%%%%%%##%%%:
+                  =%%%%%%%%%%%%%%##%%%%%%%%%%#%%##*-.
+               .-#%###%%%%%%%%%%%%##%%%##%%%%%%%##%@%*=.
+              =#%%##%%%%%%%%%%%%%%%%#%%%%%%%%%%##%#%%%@=
+             =%%%###%%%%%%###%%%#####%%#%%%%%%%#%%#%%##:
+             -%#**#%%##%%%%%%##%%%%%%%%%%%%%%%%%%%%@%#*
+             =#**#%%%%%%%%#%%%%%%#**+---+**#%%%%%##%%#%+
+            :%%%%%%%#####%%#**+-:          ..:=#%%%%%#%-
+            -%%%#######**#+                     .-#@%%%.
+            :%%%*#%%%%%%*:                         =%%#
+             *%%*#@%%%%#:                           #@*
+            :##%##@%%%%=                            +@:
+            -%#%##%%%%*                             =@.
+             *%%##%%%%%=   .                        .*.       ...:
+             -%@%#%%%%%#                             -.     ...
+             =##%%%%%%%#**=--::...         :+***#***+-
+           .+%###%%%%%@%%%%%%%%%##*+       +*+#*--. ..
+          .#%%###%%%%@@%%+-=*%#*%#*%-      .*%%*:-+:       ....:::
+          :#***#%%%%@@@%%%@%#*: :+=#%:      ..::  ::
+          -%%###%%#%%#%%%#+-:    :+%%+
+           *%###%%%%%+---:..    .-#%%*                     ....
+           =###%%#%%#+--:       .=##%#                        .:..
+            *%##%###%*--.       .*%%%#                           .
+*.          :%##%#%##%*:        =#%%%%+       .
++.           +%#%#%%#%+:       .+###%#%-  .:  -.
+             :%#%##%%%*:      -=*##%%%%+ +%%#=.-:
+              *%%%#%%%#-    -#%%%%%%%%@-:@%%%@#-*:
+              -%#%##%##-.  =%%%%%%#%%%#. --=+*%%%:
+              +%#%%#%#%=.  +%%%%%%%#+-        :%-   .
+              -%##%%#%%%+:.+%*=-...           .=  .*%-
+            :=*%%#%@##%#%*+#-                   ::#%%-
+          :+%%%#*%%%%####%%%=.                .-%%%%%+..
+        .+%%%####%%%@%#%####%%*=:           :+%%#%%%%@%%##*+*=:
+      .+#%%#%%%%%%%%%%##%%%%%%%%%*:     :=+*%%%#%%%%%@@%%#%%%%%#+-
+-=+*+#%%%%%%%%%#%%%%##%%%%%%%%%%%%%#*#*#%%%%%#%#%%%%%#%%%%#####%%%
+%%%%%%##%%%%%%%%%%%%#%@@@%%###%%%##%%%%%%%%#%%%%%%%%%%%##%%%%%%%%%
+####%%%%%%%%%%%%%%%%##@%#%%%%%%%#####%%%%%%%%%%@@%%@%@@%%###%%%%%%
+##%%%%%%%%%%%%%%%%%%%*##=--==+##%%%%%%%%%%@@@%%%%%@@@@%%%%%%%##%%%
+%%%%%%##%%#%%%%%%%%%%%*##*-    .:--+++*##@@@%%%%%@%%@%%%%%%%%%%%%%
+%%#%####%%%%#%%%%%%%%%%###%*++=+++*###%%%%%%%%%%@%%%@%%%%%%#%%%%%%</pre></div>
+      <div class="bio">
+        <h1>I couldn’t code if my life depended on it.</h1>
+        <p>So I vibe code instead. Making tools for teachers is one of my favorite activities, and you can use every one of them for free.</p>
+        <dl>
+          <dt>Name</dt><dd>Jerónimo Visñovezky</dd>
+          <dt>Job</dt><dd>English teacher</dd>
+          <dt>Languages</dt><dd>Spanish, English. Not Python.</dd>
+          <dt>Shell</dt><dd>Draftshell</dd>
+          <dt>Tools</dt><dd>9 installed, 0 understood</dd>
+          <dt>Bugs</dt><dd>Features</dd>
+        </dl>
+      </div>
+    </section>
+
+    <p class="cmd" id="tools" style="margin-top:44px"><i>visitor@jeronimov.org</i>:<u>~</u>$ ls tools/</p>
+    <section class="ls">
+    <!-- To add a tool, copy one <li> line and change its link, name, text and the picture (twice). -->
+    <ul id="list">
+      <li><a href="https://jeronimovis.github.io/lessonrender/" target="_blank" rel="noopener" data-img="images/tool-lessonrender.webp" data-umami-event="hk_lessonrender"><img src="images/tool-lessonrender.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>LessonRender</b><span>Turn a simple text file into an interactive English lesson</span></a></li>
+      <li><a href="https://jeronimovis.github.io/homeworkrender/" target="_blank" rel="noopener" data-img="images/tool-homeworkrender.webp" data-umami-event="hk_homeworkrender"><img src="images/tool-homeworkrender.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>HomeworkRender</b><span>Make homework that corrects itself, with a PDF if you need one</span></a></li>
+      <li><a href="https://jeronimovis.github.io/worddealer/" target="_blank" rel="noopener" data-img="images/tool-worddealer.webp" data-umami-event="hk_worddealer"><img src="images/tool-worddealer.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>WordDealer</b><span>Pick a game, a level and a look, and get a word game for class</span></a></li>
+      <li><a href="https://jeronimovis.github.io/listeningxl/" target="_blank" rel="noopener" data-img="images/tool-listeningxl.webp" data-umami-event="hk_listeningxl"><img src="images/tool-listeningxl.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>ListeningXL</b><span>Turn a YouTube song or video into a listening game</span></a></li>
+      <li><a href="https://jeronimovis.github.io/handeescreen/" target="_blank" rel="noopener" data-img="images/tool-handeescreen.webp" data-umami-event="hk_handeescreen"><img src="images/tool-handeescreen.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>HandeeScreen</b><span>A big pointing hand and a red pen over anything you share</span></a></li>
+      <li><a href="https://jeronimovis.github.io/ahapdf/reference.html" target="_blank" rel="noopener" data-img="images/tool-ahapdf.webp" data-umami-event="hk_ahapdf"><img src="images/tool-ahapdf.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>aha!pdf</b><span>A PDF reader for teachers who share their screen</span></a></li>
+      <li><a href="https://jeronimovis.github.io/htmlayer/" target="_blank" rel="noopener" data-img="images/tool-htmlayer.webp" data-umami-event="hk_htmlayer"><img src="images/tool-htmlayer.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>HTMLayer</b><span>Make your own website without writing code</span></a></li>
+      <li><a href="https://jeronimovis.github.io/draftshell/reference.html" target="_blank" rel="noopener" data-img="images/hobby-draftshell.webp" data-umami-event="hk_draftshell"><img src="images/hobby-draftshell.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>Draftshell</b><span>Proofread your writing in the browser</span></a></li>
+      <li><a href="https://jeronimovis.github.io/unbind/reference.html" target="_blank" rel="noopener" data-img="images/hobby-unbind.webp" data-umami-event="hk_unbind"><img src="images/hobby-unbind.webp" alt="" width="600" height="840" loading="lazy" decoding="async"><b>Unbind</b><span>Take one story or chapter out of a book and save it</span></a></li>
+    </ul>
+    <div class="cover" aria-hidden="true"><img id="cover" src="images/tool-lessonrender.webp" alt="" width="600" height="840"></div>
+    </section>
+
+    <div id="log" role="log" aria-live="polite"></div>
+    <label><span><i>visitor@jeronimov.org</i>:<u>~</u>$</span><input id="in" type="text" aria-label="Type a command" placeholder="type help and press Enter" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="80"></label>
+  </main>
+  <p class="foot">I made this website myself. Kinda.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)}, root=document.documentElement;
+
+  var tb=$('theme');
+  function light(){return root.getAttribute('data-theme')==='light'}
+  function label(){tb.textContent=light()?'dark':'light'}
+  function flip(){var t=light()?'dark':'light';root.setAttribute('data-theme',t);try{localStorage.setItem('jv-hacker-theme',t)}catch(e){}label()}
+  label();tb.onclick=flip;
+
+  /* the cover on the right follows the mouse and the keyboard */
+  var links=Array.prototype.slice.call(document.querySelectorAll('#list a')), cover=$('cover');
+  links.forEach(function(a){
+    function f(){if(cover.getAttribute('src')!==a.dataset.img)cover.src=a.dataset.img}
+    a.addEventListener('mouseenter',f);a.addEventListener('focus',f);
+  });
+
+  /* the prompt */
+  var log=$('log'), input=$('in'), past=[], at=0;
+  function name(a){return a.querySelector('b').textContent}
+  function say(cmd,text){
+    var l=document.createElement('div'), b=document.createElement('b');
+    b.textContent='$ ';l.appendChild(b);l.appendChild(document.createTextNode(cmd+(text?'\n'+text:'')));
+    log.appendChild(l);
+  }
+  function run(raw){
+    var c=raw.toLowerCase(), w=c.split(/\s+/), arg=w.slice(1).join(' ').replace(/[^a-z0-9]/g,'');
+    switch(w[0]){
+      case 'help':return 'ls             the tools\nopen <tool>    opens one, for example: open worddealer\nwhois          who made this\ncode           watch me write code\ntheme          light or dark\nart            something completely different\nclear          a clean slate\nexit           back to the respectable website';
+      case 'ls':return links.map(name).join('   ');
+      case 'open':
+        if(!arg)return 'Open what? Try ls.';
+        var hit=links.filter(function(a){return name(a).toLowerCase().replace(/[^a-z0-9]/g,'').indexOf(arg)===0})[0];
+        if(!hit)return 'No tool called that. Not yet.';
+        hit.click();return 'Opening '+name(hit)+'.';
+      case 'whois':case 'whoami':return w[0]==='whoami'?'A visitor with excellent taste.':'Jerónimo. Teaches English, writes, draws, does not code.';
+      case 'code':return 'jeronimo: command not found';
+      case 'theme':flip();return 'Done. I think.';
+      case 'art':if(window.askMode)window.askMode();return '';
+      case 'sudo':return 'Nice try. I don’t know what that does either.';
+      case 'python':case 'node':case 'git':case 'vim':return 'I’ve heard of it.';
+      case 'hello':case 'hi':case 'hola':return 'Hi! Type help if you’re lost. I usually am.';
+      case 'exit':case 'quit':setTimeout(function(){location.href='index.html'},600);return 'Goodbye. Act normal.';
+    }
+    return w[0]+': no idea. I told you I can’t code. Try help.';
+  }
+  input.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      if(!past.length)return;e.preventDefault();
+      at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));input.value=past[at]||'';return;
+    }
+    if(e.key!=='Enter')return;
+    var c=input.value.trim();input.value='';if(!c)return;
+    past.push(c);at=past.length;
+    if(c.toLowerCase()==='clear'){log.textContent='';return}
+    say(c,run(c));input.placeholder='';input.scrollIntoView({block:'nearest'});
+  });
+})();
+</script>
+<script defer src="modes.js" data-ask="Do you want to activate artist mode?" data-yes="artist.html" data-tap="#portrait" data-event="mode_artist"></script>
+</body>
+</html>
