@@ -296,21 +296,17 @@ h2{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06}
 @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
 @media (max-width:520px){.stats{grid-template-columns:1fr}.stats div,.stats div:first-child{padding:1.25rem 0}.stats div+div{border-left:0;border-top:1px solid var(--rule)}}
 
-/* tools: each tile takes its picture and colours from the tool's own page.
-   To add one: copy a tile, add its picture to images/ (600x420) and set its colours in style="".
-   --t-dot is optional (dotted background). Keep an even number of tiles. */
-.tool-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
-.tool{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:var(--t-ink);background:radial-gradient(circle,var(--t-dot,transparent) 0 1.3px,transparent 1.8px) 0 0/10px 10px,var(--t-bg);box-shadow:0 14px 30px -18px #0007;transition:transform .35s var(--ease),box-shadow .35s}
-.tool:hover{transform:translateY(-6px);box-shadow:0 24px 44px -24px #000a}
-.tool img{display:block;width:100%;height:auto}
-.tool-text{display:flex;flex-direction:column;gap:.55rem;flex:1;padding:1.1rem 1.25rem 1.35rem}
-.tool h3{font-size:1.5rem;line-height:1.08;font-weight:600;letter-spacing:-.015em;color:inherit}
-.tool p{color:inherit;font-size:1.03rem;line-height:1.38}
-.tool .visit{margin-top:auto;padding-top:.75rem;font:600 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--t-hi);transition:letter-spacing .35s var(--ease)}
-.tool:hover .visit{letter-spacing:.16em}
-:root[data-theme="dark"] .tool.tool-layer{--t-bg:#242628!important;--t-ink:#ededed!important;--t-hi:#74d3e0!important}
+/* tools: a quiet list for teachers, kept small on purpose so students scroll past it.
+   To add one: copy an item, add its picture to images/ (600x420) and set --t-bg, the colour behind the picture. */
+.tool-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 1.75rem}
+.tool{display:grid;grid-template-columns:68px minmax(0,1fr);gap:.85rem;align-items:start;min-width:0;text-decoration:none;color:var(--ink)}
+.tool img{display:block;width:100%;height:auto;margin-top:.2rem;border-radius:2px;background:var(--t-bg);filter:saturate(.55);opacity:.72;transition:filter .3s,opacity .3s}
+.tool:hover img,.tool:focus-visible img{filter:none;opacity:1}
+.tool h3{font-size:1.08rem;line-height:1.2;font-weight:600;letter-spacing:-.005em}
+.tool:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.tool p{margin-top:.2rem;color:var(--muted);font-size:.92rem;line-height:1.35}
 @media (max-width:960px){.tool-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.tool-row{gap:.875rem}.tool-text{padding:.8rem .85rem 1.1rem;gap:.45rem}.tool h3{font-size:clamp(.94rem,4.4vw,1.5rem)}.tool p{font-size:.94rem}}
+@media (max-width:600px){.tool-row{grid-template-columns:1fr;gap:1rem}.tool{grid-template-columns:60px minmax(0,1fr)}}
 
 /* contact */
 .contact{position:relative;overflow:hidden;background:var(--box);color:var(--on-box);border-top:4px solid var(--accent);text-align:center;display:grid;justify-items:center;gap:1.1rem;padding:clamp(3rem,7vw,5rem) 1.25rem;margin-block:clamp(1rem,3vw,2rem) clamp(3rem,6vw,4.5rem)}
@@ -574,68 +570,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   <section id="tools">
     <div class="label"><h2><span>Things I built</span></h2><i>For teachers</i></div>
     <div class="tool-row" data-stagger>
-      <a class="tool" data-umami-event="lessonrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/lessonrender/" style="--t-bg:#e3f90c;--t-ink:#0b0b0b;--t-hi:#0b0b0b">
+      <a class="tool" data-umami-event="lessonrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/lessonrender/" style="--t-bg:#e3f90c">
         <img src="images/tile-lessonrender.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>LessonRender</h3>
           <p>Turn a text file into an interactive English lesson.</p>
-          <span class="visit">Visit →</span>
         </div>
       </a>
-      <a class="tool" data-umami-event="course_builder" target="_blank" rel="noopener" href="https://jeronimovis.github.io/lessonrender/online/course-builder.html" style="--t-bg:#0b0b0b;--t-ink:#fefefc;--t-hi:#e3f90c">
+      <a class="tool" data-umami-event="course_builder" target="_blank" rel="noopener" href="https://jeronimovis.github.io/lessonrender/online/course-builder.html" style="--t-bg:#0b0b0b">
         <img src="images/tile-course-builder.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>Course Builder</h3>
           <p>Put your LessonRender lessons in order and download a course.</p>
-          <span class="visit">Open →</span>
         </div>
       </a>
-      <a class="tool" data-umami-event="homeworkrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/homeworkrender/reference.html" style="--t-bg:#22375a;--t-ink:#f4f1e8;--t-hi:#ff8b80;--t-dot:#2f4a78">
+      <a class="tool" data-umami-event="homeworkrender" target="_blank" rel="noopener" href="https://jeronimovis.github.io/homeworkrender/reference.html" style="--t-bg:#22375a">
         <img src="images/tile-homeworkrender.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>HomeworkRender</h3>
           <p>Homework that corrects itself, on a phone or a computer.</p>
-          <span class="visit">Visit →</span>
         </div>
       </a>
-      <a class="tool" data-umami-event="worddealer" target="_blank" rel="noopener" href="https://jeronimovis.github.io/worddealer/reference.html" style="--t-bg:#1f5a44;--t-ink:#f3ead2;--t-hi:#e6c871;--t-dot:#2a6f55">
+      <a class="tool" data-umami-event="worddealer" target="_blank" rel="noopener" href="https://jeronimovis.github.io/worddealer/reference.html" style="--t-bg:#1f5a44">
         <img src="images/tile-worddealer.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>WordDealer</h3>
           <p>Crosswords, hangman and more, ready to play in class.</p>
-          <span class="visit">Visit →</span>
         </div>
       </a>
-      <a class="tool" data-umami-event="listeningxl" target="_blank" rel="noopener" href="https://jeronimovis.github.io/listeningxl/reference.html" style="--t-bg:#79a8ff;--t-ink:#0b0e18;--t-hi:#0b0e18">
+      <a class="tool" data-umami-event="listeningxl" target="_blank" rel="noopener" href="https://jeronimovis.github.io/listeningxl/reference.html" style="--t-bg:#79a8ff">
         <img src="images/tile-listeningxl.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>ListeningXL</h3>
           <p>Turn a YouTube song or video into a listening game.</p>
-          <span class="visit">Visit →</span>
         </div>
       </a>
-      <a class="tool" data-umami-event="handeescreen" target="_blank" rel="noopener" href="https://jeronimovis.github.io/handeescreen/" style="--t-bg:#000;--t-ink:#fff;--t-hi:#9db8ff">
+      <a class="tool" data-umami-event="handeescreen" target="_blank" rel="noopener" href="https://jeronimovis.github.io/handeescreen/" style="--t-bg:#000">
         <img src="images/tile-handeescreen.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>HandeeScreen</h3>
           <p>Point, write and correct over anything you share on a call.</p>
-          <span class="visit">Visit →</span>
         </div>
       </a>
-      <a class="tool tool-layer" data-umami-event="htmlayer" target="_blank" rel="noopener" href="https://jeronimovis.github.io/htmlayer/" style="--t-bg:#fff;--t-ink:#14191b;--t-hi:#00606e">
+      <a class="tool" data-umami-event="htmlayer" target="_blank" rel="noopener" href="https://jeronimovis.github.io/htmlayer/" style="--t-bg:#fff">
         <img src="images/tile-htmlayer.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3>HTMLayer</h3>
           <p>Make your own website without writing any code.</p>
-          <span class="visit">Open →</span>
         </div>
       </a>
-      <a class="tool" data-umami-event="una_pagina" target="_blank" rel="noopener" href="https://jeronimov.neocities.org/" style="--t-bg:#ff4f9a;--t-ink:#0b0b0b;--t-hi:#0b0b0b">
+      <a class="tool" data-umami-event="una_pagina" target="_blank" rel="noopener" href="https://jeronimov.neocities.org/" style="--t-bg:#ff4f9a">
         <img src="images/tile-una-pagina.webp" alt="" width="600" height="420" loading="lazy">
-        <div class="tool-text">
+        <div>
           <h3 lang="es">Una página con tu nombre</h3>
           <p>Put your website online, step by step. In Spanish.</p>
-          <span class="visit">Open →</span>
         </div>
       </a>
     </div>
