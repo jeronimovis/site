@@ -90,11 +90,86 @@ The menus still need filling in.
 - **Build once, use many times.** Someone who joins in March starts at lesson one, like someone who joined in January. *(Claude)*
 - **Stay a few weeks ahead of the fastest student.** That is enough. *(Claude)*
 - **Plan the unit, not each pill.** The careful thinking happens once, then it's divided into pills with a known shape. *(Claude)*
-- **My work per unit:** find 4 videos and build 8 pills, about 2 pills a week.
+- **My work per unit:** find 4 videos, build 8 pills (about 2 a week) and record my own pieces in one afternoon (see section 7).
 - **Quality:** no automatic lessons. I want to think about the content and make sure everything in a lesson works together.
 - **What grows with each student** is only the corrections. *(Claude)*
 
-## 7. Price and access
+## 7. My own videos and audio
+
+**Why:** the course shouldn't feel like a bunch of YouTube links and AI exercises. Students should see and hear a teacher explaining things to them. Short pieces of me also add variety.
+
+- **Length:** a couple of minutes each, 5 at most.
+- **Made in batches:** record one afternoon, cut it into small pieces and spread them through the course.
+- **Where:** always at the beginning and the end of the month. In between, in places students can't predict.
+
+### Types of content
+
+| Type | What I talk about | Where it goes |
+| --- | --- | --- |
+| Grammar | The grammar the course covers | Some of the grammar references |
+| Spanish traps (calques) | "I assisted the meeting", "I have 25 years", "actually" for "currently" | Anywhere, maybe near the end of the unit |
+| Vocabulary | The words of the topic | With the vocabulary |
+| Pronunciation *(Claude)* | Tech words people say wrong (cache, queue, width, SQL, Linux), word stress, hard sounds for Spanish speakers | Before or after a clip |
+| Useful phrases *(Claude)* | Meetings, disagreeing, asking someone to repeat, buying time | With the speaking and work topics |
+| Writing walkthrough *(Claude)* | How to do that month's writing, with a model | Just before the writing |
+| Listening tips *(Claude)* | Fast speech, accents (Indian, American, British), what to do when you're lost | Before a hard clip |
+| Work culture *(Claude)* | Small talk, being polite but direct, job interviews | Anywhere |
+| Welcome *(Claude)* | How the course works and how to study alone | Start of the course; recorded once |
+| Monthly mistakes *(Claude)* | The most common errors in the writings I corrected, with no names | End of the month; new every month |
+
+### Three layers, so I can reuse things
+
+I want most of it to work in any course, an accounting one for example. The student should still feel that I'm always explaining something for their course.
+
+| Layer | What's in it | Reused in |
+| --- | --- | --- |
+| The bank | Grammar, Spanish traps, general phrases, hard sounds | Every course |
+| The niche | IT words and how to say them, IT phrases | Every IT course |
+| The course | Week intros, opening and closing of the month, writing walkthrough | Only that course |
+
+**How a general video feels made for them:** the week intro connects it. "This week you'll hear a developer talk about sprints, and I'll show you the present perfect you need for standups." Then the general present perfect video plays. *(Claude)*
+
+**Rules for bank videos** *(Claude)*
+
+- Never say "this course", "this week" or "IT".
+- Use examples from any office: emails, meetings, deadlines.
+- No dates and no holidays.
+- Always the same background and framing, so old and new videos fit together.
+
+### Three formats, for variety
+
+| Format | Good for |
+| --- | --- |
+| Me on camera | Opening and closing of the month, a grammar point now and then. Not too often, so it feels special. |
+| Only my voice | Week intros, a warning before a fast clip, a comment after an exercise, pronunciation |
+| Screen with my voice *(Claude)* | Grammar and emails, where they need to see the words |
+
+- Audio is easy for me: I have a good microphone in front of me all day. If a lesson changes, redoing 30 seconds of audio is nothing.
+- In each unit, use all three formats and never the same one twice in a row. *(Claude)*
+
+### The process
+
+The lessons come first. I can't say "this week we'll see..." until the week exists.
+
+1. Build the lessons in LessonRender, with none of my videos yet.
+2. Go through them and mark the spots: a grammar point, a Spanish trap, a hard word, a writing task. Give each spot a format: camera, voice or screen.
+3. Compare the list with the bank. What's missing goes on a "to record" list.
+4. Record the missing bank pieces, following the rules.
+5. Record the pieces for that course last: week intros, opening, closing and writing walkthrough.
+6. Put everything into the lessons.
+
+**Rhythm:** one recording afternoon a month, with that unit's own pieces plus three or four for the bank. The bank grows by itself. *(Claude)*
+
+### First six bank videos *(Claude)*
+
+- [ ] Present perfect or past simple: "I've finished" and "I finished yesterday"
+- [ ] The future: plans and estimates, "it should be ready by Friday"
+- [ ] Spanish traps at work: "assist", "actually", "discuss", "make a question"
+- [ ] Polite requests: "Could you...?", "Would you mind...?"
+- [ ] Surviving a meeting: disagreeing, asking someone to repeat, buying time
+- [ ] Emails: how to open, close and follow up
+
+## 8. Price and access
 
 - **Price:** at least 30,000 pesos a month.
 - **Free:** Unit 1, including its correction.
@@ -107,7 +182,7 @@ The menus still need filling in.
 
 A hidden link is not a real lock: anyone who has it can share it. The paid lessons also can't sit in a public repo.
 
-## 8. Marketing
+## 9. Marketing
 
 - **The website alone won't do it.** It gets almost no visits. It's the home of the courses, not the way people find them.
 - **Word of mouth:** my students tell their friends about the free part.
@@ -116,26 +191,30 @@ A hidden link is not a real lock: anyone who has it can share it. The paid lesso
 - **LinkedIn:** one short post a week, such as a tricky word from that week's lesson, with the link. *(Claude)*
 - **My current students first:** they try the course before anyone pays, and tell me what's missing. *(Claude)*
 
-## 9. Extras
+## 10. Extras
 
 - **Certificate** at the end, with the student's name, the course and the date.
 - **Level test:** the result shows the courses I offer for that level. No contact button, because they're already on my site.
 - **Progress on the course page:** see `lessonrender-lesson-check.md`.
 
-## 10. Still to decide
+## 11. Still to decide
 
 - [ ] Free part: the whole first unit (8 pills and a correction), or only 2 or 3 lessons? With the whole unit, I correct a writing for every free student, even if they never pay.
 - [ ] How many free corrections can I do in a month? Maybe a limit on places.
 - [ ] What happens when someone finishes the last unit that exists?
 - [ ] Is one corrected writing a month enough? I also thought of one a week.
 - [ ] With two pills a week, how is "watch, language, use it" divided between them?
+- [ ] Build the whole course before recording, or go unit by unit? I lean towards the whole course.
+- [ ] Students start at different times, so which month does the "monthly mistakes" video belong to?
+- [ ] Where do my videos live? YouTube (unlisted) is one option.
 - [ ] How do people pay?
 - [ ] Theme and four videos for Unit 1. Agile is the first candidate.
 
-## 11. Possible order of work *(Claude)*
+## 12. Possible order of work *(Claude)*
 
 1. Choose the theme and the four videos for Unit 1.
 2. Build Unit 1: 8 pills.
-3. Try it with my current students and fix what doesn't work.
-4. Build Unit 2, so there is something to pay for.
-5. Share Unit 1 for free.
+3. Mark the spots for my own videos and audio, record them and add them.
+4. Try it with my current students and fix what doesn't work.
+5. Build Unit 2, so there is something to pay for.
+6. Share Unit 1 for free.
