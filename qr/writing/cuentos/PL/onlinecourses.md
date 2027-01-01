@@ -156,9 +156,49 @@ The lessons come first. I can't say "this week we'll see..." until the week exis
 3. Compare the list with the bank. What's missing goes on a "to record" list.
 4. Record the missing bank pieces, following the rules.
 5. Record the pieces for that course last: week intros, opening, closing and writing walkthrough.
-6. Put everything into the lessons.
+6. Put everything into the lessons (see "How to put them in a lesson", below).
 
 **Rhythm:** one recording afternoon a month, with that unit's own pieces plus three or four for the bank. The bank grows by itself. *(Claude)*
+
+### How to put them in a lesson
+
+LessonRender can already do this. It's the usual `[play]` line, without the start and end times, so the whole video or audio plays. It goes across the full width of the page, with no exercise number and no questions.
+
+**A video of me before a grammar box and an exercise**
+
+```
+# Language focus
+
+[play https://youtu.be/VIDEO "Present perfect in two minutes"]
+
+[note "Present perfect"]
+The grammar explanation.
+[/note]
+
+## The exercise
+```
+
+**Only my voice** (the mp3 goes in the same folder as the lesson)
+
+```
+# Week 1
+
+[play week1-intro.mp3 "What we'll do this week"]
+```
+
+**Screen with my voice** is a video too, so it goes in like the first example.
+
+- Put the line right after a part title, the line with a single `#`.
+- Straight after an exercise, it becomes part of that exercise, and "Check answers" ends up below it. To avoid that, start a new part with `#` first.
+- Always give it a title in quotes. Without one, it's called "Extract 1", "Extract 2"...
+- It says "full recording" in small grey letters next to the title. That's normal.
+- Students can change the speed with the slider under the video or audio.
+
+### Where the videos live
+
+- **Bank videos: public on YouTube.** They never mention a course, so anyone can watch them. The description links to the free unit.
+- **Course videos: unlisted on YouTube.** Only people with the link see them. *(Claude)*
+- **Audio:** mp3 files in the lesson's folder.
 
 ### First six bank videos *(Claude)*
 
@@ -188,6 +228,7 @@ A hidden link is not a real lock: anyone who has it can share it. The paid lesso
 - **Word of mouth:** my students tell their friends about the free part.
 - **Free hook:** a whole unit, not one lesson. They feel the routine and see how the course works.
 - **Something easy to forward:** a link that opens straight from WhatsApp. At the end it says there's a whole course like this. *(Claude)*
+- **YouTube:** the bank videos are public and may bring a small audience. The explanations are free there. The exercises, the practice and my corrections are only in the course.
 - **LinkedIn:** one short post a week, such as a tricky word from that week's lesson, with the link. *(Claude)*
 - **My current students first:** they try the course before anyone pays, and tell me what's missing. *(Claude)*
 
@@ -206,7 +247,6 @@ A hidden link is not a real lock: anyone who has it can share it. The paid lesso
 - [ ] With two pills a week, how is "watch, language, use it" divided between them?
 - [ ] Build the whole course before recording, or go unit by unit? I lean towards the whole course.
 - [ ] Students start at different times, so which month does the "monthly mistakes" video belong to?
-- [ ] Where do my videos live? YouTube (unlisted) is one option.
 - [ ] How do people pay?
 - [ ] Theme and four videos for Unit 1. Agile is the first candidate.
 
