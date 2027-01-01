@@ -1,4 +1,4 @@
-# Idea: a soundboard and hub for online teachers
+# Idea: a control center for online teachers
 
 Idea from 1 January 2027. Nothing here is built yet.
 
@@ -6,9 +6,18 @@ Items marked *(Claude)* were Claude's suggestions. The rest are my own ideas.
 
 ## In short
 
-One HTML page with a grid of buttons. Each button does something in class with one click or one key: play a funny sound, or open the book I use with a student.
+A side panel for the teacher: one HTML page with a grid of buttons. Each button does something in class with one click or one key: play a funny sound, or open the book I use with a student.
 
 **Is it possible?** Yes, as a single HTML file, with no server and no account.
+
+## Where it sits during class
+
+It's for the teacher. Students don't see it.
+
+- **With two screens:** I share one, and the panel is on the other.
+- **With one screen:** I share a portion of the screen, and the panel sits next to it.
+
+I click the buttons, so keys are a bonus for when the panel is the active window. *(Claude)*
 
 ## The basics
 
@@ -56,7 +65,7 @@ One HTML page with a grid of buttons. Each button does something in class with o
 
 ## Limits to know about
 
-- **Keys only work while the soundboard is the active window.** If I'm in Zoom, the keys go to Zoom. A web page can't change that. Possible ways around it:
+- **Keys only work while the panel is the active window.** If I'm in Zoom, the keys go to Zoom. A web page can't change that. It matters less now, because I'll mostly click. If I ever need it:
   - A small window that stays on top of the others, to click on. Works in Chrome and Edge.
   - A Windows version, like HandeeScreen has, with keys that work everywhere.
 - **Students only hear the sounds if Zoom shares the computer's sound.** In Zoom that's "Share sound" when sharing the screen, or sharing only the computer audio.
@@ -81,6 +90,10 @@ Timer, picker, scoreboard and the rest come later.
 ## Still to decide
 
 - [ ] Only for me, or for other teachers too?
-- [ ] A new tool, or part of one I already have? Command Center already opens links, but it's personal. HandeeScreen is already open during class and has a Windows version.
-- [ ] Do I need keys that work while I'm in Zoom? If so, a web page isn't enough.
+- [ ] A new tool, or part of Class Desk? They could be the same tool: Class Desk is already a control center for teaching. If they are, students' payments and notes must never be on the panel I use during class, in case I share it by mistake. *(Claude)*
 - [ ] Name.
+
+## Decided
+
+- **Not part of HandeeScreen.** HandeeScreen is for showing things to students. This is the teacher's own panel.
+- **No screenshot tool in HandeeScreen.** I thought of a key combination to capture part of the screen with the hand or the magnifier in it. Windows already does it with Win + Shift + S, so there's no need to build it. *(Claude)*
