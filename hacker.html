@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>jeronimo@jeronimov.org: ~ (v2)</title>
-<meta name="description" content="Free tools for teachers and writers, plus short-story forensics and tension-curve analyses, vibe coded by Jerónimo Visñovezky, who can't code.">
+<title>jeronimo@jeronimov.org: ~</title>
+<meta name="description" content="Free tools for teachers and writers, plus short-story charts I stare at and pretend to understand — vibe coded by Jerónimo Visñovezky, who can't code.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
+  --desk:#030604;
   --bg:#070b08;
   --panel:#0c120e;
   --panel-hi:#111b15;
@@ -31,9 +32,11 @@
   --red:#f08178;
   --on:#070b08;
   --scan:rgba(128,242,156,.032);
+  --glow:rgba(128,242,156,.15);
   color-scheme:dark;
 }
 :root[data-theme="light"]{
+  --desk:#e4eadc;
   --bg:#f3f6ef;
   --panel:#eaeede;
   --panel-hi:#dfe7d3;
@@ -48,13 +51,14 @@
   --red:#b4332a;
   --on:#f3f6ef;
   --scan:transparent;
+  --glow:rgba(12,106,48,.12);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--bg);
+  background:var(--desk);
   color:var(--fg);
   font:400 15px/1.68 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-variant-ligatures:none;
@@ -70,9 +74,21 @@ body::after{
   background:repeating-linear-gradient(0deg,var(--scan) 0 1px,transparent 1px 3px);
 }
 .page{
-  max-width:1420px;
+  max-width:1440px;
   margin:0 auto;
-  padding:20px max(18px,4vw,env(safe-area-inset-right)) max(64px,env(safe-area-inset-bottom)) max(18px,4vw,env(safe-area-inset-left));
+  padding:16px max(12px,2.4vw,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(12px,2.4vw,env(safe-area-inset-left));
+}
+.term-window{
+  background:var(--bg);
+  border:1px solid var(--line-hi);
+  box-shadow:0 24px 72px rgba(0,0,0,.55),0 0 0 1px var(--line);
+  transition:background-color .25s,border-color .25s;
+}
+:root[data-theme="light"] .term-window{
+  box-shadow:0 16px 42px rgba(24,37,28,.12),0 0 0 1px var(--line);
+}
+.win-body{
+  padding:20px clamp(16px,3vw,34px) 28px;
 }
 a{color:var(--key)}
 a:hover{color:var(--hi)}
@@ -81,25 +97,58 @@ a:hover{color:var(--hi)}
 p,h1,h2,h3,ul,ol,pre,figure,dl,dd{margin:0;padding:0}
 button{font:inherit;color:inherit}
 
-/* ---------- top session bar ---------- */
+/* ---------- terminal window titlebar & status bar ---------- */
+.dots{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
+.dots i{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--line-hi);
+  font-style:normal;
+}
+.dots i:nth-child(1){background:var(--red)}
+.dots i:nth-child(2){background:var(--amber)}
+.dots i:nth-child(3){background:var(--key)}
+
 .top{
+  position:sticky;
+  top:0;
+  z-index:35;
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
-  gap:8px 24px;
-  font-size:13px;
+  gap:8px 20px;
+  font-size:12.5px;
   color:var(--dim);
-  padding-bottom:14px;
-  border-bottom:1px solid var(--line);
+  padding:9px clamp(14px,2.4vw,24px);
+  background:var(--panel-hi);
+  border-bottom:1px solid var(--line-hi);
 }
-.top-id{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.top-id{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .top-id b{color:var(--key);font-weight:700}
-.blink{display:inline-block;width:.58em;height:1.05em;background:var(--key);vertical-align:-.14em;animation:bl 1.15s steps(1) infinite}
+.top-jump{
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  padding:2px 4px;
+  margin:-2px -4px;
+}
+.top-jump:hover{color:var(--hi)}
+.top-jump:hover b{text-decoration:underline;text-underline-offset:4px}
+.top-uptime{font-size:11.5px;opacity:.85}
+#shell,#tools,#fiction,#scope,#analyses{scroll-margin-top:58px}
+.blink{display:inline-block;width:.55em;height:1.05em;background:var(--key);vertical-align:-.14em;animation:bl 1.15s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.top-nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.top-nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .top-nav a,.top-nav button{
-  padding:6px 0;
+  padding:4px 0;
   font:inherit;
   color:var(--dim);
   background:none;
@@ -110,9 +159,39 @@ button{font:inherit;color:inherit}
 .top-nav a:hover,.top-nav button:hover{color:var(--hi);text-decoration:underline;text-underline-offset:4px}
 .top-nav .act{color:var(--key);text-decoration:underline;text-underline-offset:4px}
 
+.win-status{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px 18px;
+  padding:7px clamp(14px,2.4vw,24px);
+  background:var(--panel-hi);
+  border-top:1px solid var(--line-hi);
+  font-size:11.5px;
+  color:var(--dim);
+}
+.status-badge{
+  display:inline-block;
+  background:var(--key);
+  color:var(--on);
+  font-weight:700;
+  padding:1px 7px;
+  margin-right:8px;
+  letter-spacing:.04em;
+}
+.win-status kbd{
+  font:inherit;
+  color:var(--amber);
+  border:1px solid var(--line-hi);
+  background:var(--bg);
+  padding:0 5px;
+  font-size:11px;
+}
+
 /* ---------- terminal command headers ---------- */
 .cmd{
-  margin:46px 0 18px;
+  margin:44px 0 18px;
   display:flex;
   flex-wrap:wrap;
   align-items:baseline;
@@ -121,14 +200,43 @@ button{font:inherit;color:inherit}
   padding-bottom:10px;
   border-bottom:1px solid var(--line);
 }
-.cmd.first{margin-top:28px;border-bottom:0;padding-bottom:0}
+.cmd.first{margin-top:6px;border-bottom:0;padding-bottom:0}
 .cmd-line{font-size:15px}
-.cmd i,label i{font-style:normal;color:var(--key)}
-.cmd u,label u{text-decoration:none;color:var(--path)}
+.cmd i,label i,.prompt-prefix i{font-style:normal;color:var(--key)}
+.cmd u,label u,.prompt-prefix u{text-decoration:none;color:var(--path)}
 .cmd-meta{font-size:12.5px;color:var(--dim)}
 
-/* ---------- whois hero ---------- */
-.who{display:flex;flex-wrap:wrap;gap:32px 60px;align-items:center}
+/* ---------- whois hero + clickable ASCII portrait ---------- */
+.who{display:flex;flex-wrap:wrap;gap:28px 52px;align-items:center}
+.portrait-link{
+  flex:none;
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:8px 14px 10px;
+  cursor:pointer;
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.portrait-link:hover,.portrait-link:focus-visible{
+  border-color:var(--key);
+  box-shadow:0 0 22px var(--glow);
+  outline:0;
+}
+.portrait-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-size:11px;
+  color:var(--dim);
+  padding-bottom:6px;
+  margin-bottom:4px;
+  border-bottom:1px solid var(--line);
+}
+.portrait-go{color:var(--dim);transition:color .15s}
+.portrait-link:hover .portrait-go,.portrait-link:focus-visible .portrait-go{color:var(--key)}
 .who pre{
   flex:none;
   font:400 10.5px/11.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -136,23 +244,25 @@ button{font:inherit;color:inherit}
   color:var(--key);
   user-select:none;
   -webkit-user-select:none;
-  cursor:default;
+  cursor:pointer;
   animation:draw 1.3s steps(43) backwards;
+  transition:filter .18s;
 }
+.portrait-link:hover pre,.portrait-link:focus-visible pre{filter:brightness(1.16)}
 @keyframes draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .who .l{display:none}
 :root[data-theme="light"] .who .l{display:block}
 :root[data-theme="light"] .who .d{display:none}
-.bio{flex:1 1 430px;min-width:0}
+.bio{flex:1 1 420px;min-width:0}
 h1{
-  font-size:clamp(28px,3.5vw,48px);
+  font-size:clamp(28px,3.5vw,46px);
   line-height:1.18;
   font-weight:700;
   letter-spacing:-.02em;
   color:var(--hi);
   text-wrap:balance;
 }
-.bio p{margin:18px 0 24px;max-width:60ch;color:var(--fg)}
+.bio p{margin:16px 0 22px;max-width:60ch;color:var(--fg)}
 .bio p em{font-style:normal;color:var(--amber)}
 .bio dl{
   display:grid;
@@ -330,36 +440,157 @@ h1{
 .scope-btn[aria-selected="true"]{background:var(--key);border-color:var(--key);color:var(--on);font-weight:700}
 
 .story-bar{
-  display:none;
+  display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:8px 14px;
+  gap:10px 16px;
   padding:10px 16px;
   border-bottom:1px solid var(--line);
   font-size:13px;
   color:var(--dim);
+  background:var(--panel);
 }
-.story-bar.show{display:flex}
-.story-bar label{display:flex;align-items:center;gap:8px;margin:0;min-width:0;max-width:100%}
-.story-bar select{
+.story-bar.is-idle{opacity:.9}
+.story-bar.is-idle .combo-lbl{color:var(--dim)}
+.story-bar:not(.is-idle) .combo-lbl{color:var(--key)}
+.combo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:1 1 280px;
+  min-width:0;
+}
+.combo-lbl{flex:none;font-size:12.5px;white-space:nowrap}
+.combo-box{
+  position:relative;
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:stretch;
   background:var(--bg);
-  color:var(--hi);
   border:1px solid var(--line-hi);
-  padding:5px 10px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.combo-box:focus-within{
+  border-color:var(--key);
+  box-shadow:0 0 0 1px var(--key);
+}
+.combo-input{
+  flex:1 1 auto;
+  min-width:0;
+  width:100%;
+  background:transparent;
+  color:var(--hi);
+  border:0;
+  outline:0;
+  padding:6px 10px;
+  min-height:34px;
   font:inherit;
   font-size:13px;
-  cursor:pointer;
-  min-width:0;
-  max-width:100%;
-  flex:1 1 auto;
+  caret-color:var(--key);
 }
-.story-bar select:focus-visible{outline:1px solid var(--key);outline-offset:1px}
+.combo-input::placeholder{color:var(--dim);opacity:.85}
+.combo-hint{
+  display:none;
+  align-items:center;
+  padding:0 8px 0 4px;
+  font-size:11.5px;
+  color:var(--amber);
+  white-space:nowrap;
+  pointer-events:none;
+  max-width:46%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.combo-hint.show{display:flex}
+.combo-btn{
+  flex:none;
+  background:var(--panel-hi);
+  border:0;
+  border-left:1px solid var(--line);
+  color:var(--dim);
+  padding:0 10px;
+  cursor:pointer;
+  font-size:12px;
+  line-height:1;
+}
+.combo-btn:hover{color:var(--key);background:var(--panel)}
+.combo-list{
+  position:absolute;
+  left:-1px;
+  right:-1px;
+  top:calc(100% + 2px);
+  z-index:45;
+  list-style:none;
+  margin:0;
+  padding:4px 0;
+  background:var(--panel);
+  border:1px solid var(--key);
+  box-shadow:0 16px 38px rgba(0,0,0,.6);
+  max-height:270px;
+  overflow-y:auto;
+}
+:root[data-theme="light"] .combo-list{box-shadow:0 12px 28px rgba(24,37,28,.16)}
+.combo-list[hidden]{display:none}
+.combo-opt{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  padding:7px 10px;
+  cursor:pointer;
+  font-size:12.5px;
+  border-bottom:1px solid var(--line);
+}
+.combo-opt:last-child{border-bottom:0}
+.combo-opt-main{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--hi);
+}
+.combo-opt-sub{
+  flex:none;
+  font-size:11.5px;
+  color:var(--dim);
+  white-space:nowrap;
+}
+.combo-opt mark{
+  background:none;
+  color:var(--amber);
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.combo-opt.is-selected .combo-opt-main::before{
+  content:"● ";
+  color:var(--key);
+}
+.combo-opt.is-active{
+  background:var(--key);
+  color:var(--on);
+}
+.combo-opt.is-active .combo-opt-main,
+.combo-opt.is-active .combo-opt-sub,
+.combo-opt.is-active mark,
+.combo-opt.is-active.is-selected .combo-opt-main::before{
+  color:var(--on);
+}
+.combo-tag{
+  display:inline-block;
+  margin-left:6px;
+  font-size:10.5px;
+  opacity:.85;
+}
 .story-bar .rand-btn{
   margin-left:auto;
-  background:none;
+  flex:none;
+  background:var(--bg);
   border:1px solid var(--line-hi);
   color:var(--amber);
-  padding:5px 10px;
+  padding:6px 11px;
+  min-height:36px;
   font-size:12.5px;
   cursor:pointer;
 }
@@ -509,37 +740,150 @@ h1{
 .law-stat.bl{color:var(--path)}
 .law-desc{font-size:12.5px;color:var(--dim);margin-top:2px;line-height:1.45}
 
-/* ---------- interactive shell prompt ---------- */
-.shell-box{
-  margin-top:42px;
-  padding:16px 18px 14px;
+/* ---------- interactive terminal frame ---------- */
+.term-frame{
+  margin-top:28px;
   background:var(--panel);
-  border:1px solid var(--line);
+  border:1px solid var(--line-hi);
+  box-shadow:0 12px 34px rgba(0,0,0,.35);
 }
-.shell-hint{font-size:12.5px;color:var(--dim);margin-bottom:8px}
-.shell-hint code{color:var(--amber);font:inherit}
-#log{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.6}
+:root[data-theme="light"] .term-frame{box-shadow:0 8px 22px rgba(24,37,28,.08)}
+.term-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 14px;
+  padding:8px 14px;
+  background:var(--panel-hi);
+  border-bottom:1px solid var(--line-hi);
+  font-size:12px;
+  color:var(--dim);
+}
+.term-head-l{display:flex;align-items:center;gap:10px;min-width:0}
+.term-head-l b{color:var(--hi);font-weight:700}
+.term-head-r{display:flex;align-items:center;gap:10px}
+.term-mini-btn{
+  background:var(--bg);
+  border:1px solid var(--line-hi);
+  color:var(--dim);
+  padding:2px 8px;
+  font-size:11.5px;
+  cursor:pointer;
+}
+.term-mini-btn:hover{border-color:var(--key);color:var(--key)}
+.term-screen{
+  background:var(--bg);
+  padding:14px 16px 12px;
+  cursor:text;
+}
+#log{
+  max-height:280px;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13.5px;
+  line-height:1.58;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line-hi) var(--bg);
+}
 #log>div{margin-bottom:8px}
-#log b{color:var(--key);font-weight:700}
-.prompt-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:4px}
-.prompt-row input{
-  flex:1 1 240px;
+#log>div:last-child{margin-bottom:4px}
+#log .motd{color:var(--dim);font-size:13px;border-left:2px solid var(--line-hi);padding-left:10px;margin-bottom:10px}
+#log .motd b{color:var(--key)}
+#log .motd code{color:var(--amber);font:inherit}
+#log b.ps{color:var(--key);font-weight:700}
+#log .cmd-echo{color:var(--hi)}
+#log .log-jump{
+  display:inline-block;
+  margin-top:4px;
+  background:none;
+  border:1px solid var(--line-hi);
+  color:var(--amber);
+  padding:2px 8px;
+  font-size:12px;
+  cursor:pointer;
+}
+#log .log-jump:hover{background:var(--amber);color:var(--on);border-color:var(--amber)}
+.prompt-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 10px;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.prompt-prefix{white-space:nowrap;font-size:13.5px}
+.prompt-wrap{
+  flex:1 1 220px;
   min-width:0;
-  min-height:42px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.prompt-row input{
+  flex:1 1 140px;
+  min-width:0;
+  min-height:36px;
   background:none;
   border:0;
   outline:0;
   color:var(--hi);
   font:inherit;
+  font-size:14px;
   caret-color:var(--key);
   padding:0;
   border-radius:0;
 }
 .prompt-row input:focus-visible{outline:0}
-.prompt-row input::placeholder{color:var(--dim);opacity:1}
+.prompt-row input::placeholder{color:var(--dim);opacity:.9}
+.in-hint{
+  display:none;
+  font-size:11.5px;
+  color:var(--amber);
+  white-space:nowrap;
+  opacity:.9;
+}
+.in-hint.show{display:inline}
+.run-btn{
+  flex:none;
+  background:var(--panel);
+  border:1px solid var(--line-hi);
+  color:var(--key);
+  padding:4px 10px;
+  min-height:32px;
+  font-size:12px;
+  cursor:pointer;
+}
+.run-btn:hover{background:var(--key);color:var(--on);border-color:var(--key)}
+.term-chips{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  padding:9px 14px;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--dim);
+}
+.term-chips>span{margin-right:2px}
+.chip{
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--fg);
+  padding:3px 9px;
+  font-size:12px;
+  cursor:pointer;
+  transition:background-color .12s,color .12s,border-color .12s;
+}
+.chip:hover{background:var(--key);border-color:var(--key);color:var(--on)}
 
 .foot{
   margin-top:34px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
@@ -585,17 +929,22 @@ h1{
   .ls-list li a:hover .tag,.ls-list li a:focus-visible .tag,.ls-list li a.on .tag{color:var(--path)}
 }
 @media (max-width:680px){
-  .story-bar label{width:100%}
+  .page{padding:8px max(8px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  .top-uptime{display:none}
+  .combo{flex:1 1 100%}
   .story-bar .rand-btn{margin-left:0}
+  .term-head-r span{display:none}
 }
 @media (max-width:520px){
-  .who pre{font-size:min(10.5px,2.28vw);line-height:1.095}
-  .who{gap:24px}
+  .portrait-link{max-width:100%;padding:6px 8px 8px}
+  .who pre{font-size:min(10.5px,1.98vw);line-height:1.095}
+  .who{gap:22px}
   .kpi-grid{grid-template-columns:1fr}
   .kpi{border-right:0}
   .kpi:nth-last-child(2){border-bottom:1px solid var(--line)}
   .bar-row{grid-template-columns:86px minmax(0,1fr) 56px;font-size:12px}
-  .prompt-row input{font-size:16px}
+  .prompt-row input,.combo-input{font-size:16px}
+  .combo-hint,.in-hint{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -607,25 +956,28 @@ h1{
 </head>
 <body>
 <div class="page">
+<div class="term-window">
   <header class="top">
     <div class="top-id">
-      <span><b>jeronimov.org</b> / tty2 (hacker mode v2) <span class="blink" aria-hidden="true"></span></span>
-      <span>uptime: 20+ yrs teaching · 0 yrs coding</span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a href="#shell" class="top-jump" title="Jump to the interactive terminal"><b>visitor@jeronimov.org</b> — tty2 (hacker mode) <span class="blink" aria-hidden="true"></span></a>
+      <span class="top-uptime">uptime: 20+ yrs teaching · 0 yrs coding · 331 stories overanalyzed</span>
     </div>
     <nav class="top-nav" aria-label="Quick navigation">
+      <a href="#shell">terminal</a>
       <a href="#tools">tools/</a>
       <a href="#fiction">fiction/</a>
-      <a href="#shell">prompt</a>
       <button type="button" id="theme" class="act" data-umami-event="hk2_theme"></button>
-      <a href="index.html" class="act" data-umami-event="hk2_exit">exit to normal mode</a>
+      <a href="index.html" class="act" data-umami-event="hk2_exit">exit</a>
     </nav>
   </header>
 
+  <div class="win-body">
   <main>
     <!-- ==================== WHOIS ==================== -->
     <p class="cmd first"><span class="cmd-line"><i>visitor@jeronimov.org</i>:<u>~</u>$ whois jeronimo</span></p>
     <section class="who">
-      <div id="portrait" role="img" aria-label="Portrait of Jerónimo made of keyboard characters, based on his own self-portrait"><pre class="d" aria-hidden="true">
+      <a id="portrait" class="portrait-link" href="artist.html" title="Click to enter artist mode" aria-label="Portrait of Jerónimo made of keyboard characters — click to visit artist mode" data-umami-event="mode_artist"><div class="portrait-bar" aria-hidden="true"><span>portrait.asc</span><span class="portrait-go">./artist.html ↗</span></div><pre class="d" aria-hidden="true">
 
                             .....:::::::::::.
                        ..::::::::::::::::::::-.
@@ -711,26 +1063,66 @@ h1{
 ####%%%%%%%%%%%%%%%%##@%#%%%%%%%#####%%%%%%%%%%@@%%@%@@%%###%%%%%%
 ##%%%%%%%%%%%%%%%%%%%*##=--==+##%%%%%%%%%%@@@%%%%%@@@@%%%%%%%##%%%
 %%%%%%##%%#%%%%%%%%%%%*##*-    .:--+++*##@@@%%%%%@%%@%%%%%%%%%%%%%
-%%#%####%%%%#%%%%%%%%%%###%*++=+++*###%%%%%%%%%%@%%%@%%%%%%#%%%%%%</pre></div>
+%%#%####%%%%#%%%%%%%%%%###%*++=+++*###%%%%%%%%%%@%%%@%%%%%%#%%%%%%</pre></a>
       <div class="bio">
         <h1>I couldn’t code if my life depended on it.</h1>
-        <p>So I vibe code instead. Making free tools for teachers and writers is one of my favorite rabbit holes. The other one: <em>taking short stories apart with AI</em> to see what makes tension tick.</p>
+        <p>So I vibe code instead. Making free tools for teachers and writers is one of my favorite rabbit holes. The other one: <em>feeding hundreds of great short stories to AI</em>, staring at all the data without understanding half of it, and watching my own writing still suck.</p>
         <dl>
           <dt>Name</dt><dd>Jerónimo Visñovezky</dd>
           <dt>Job</dt><dd>English teacher <span>(Argentina · Zoom)</span></dd>
           <dt>Languages</dt><dd>Spanish, English. Not Python.</dd>
           <dt>Shell</dt><dd>Draftshell</dd>
-          <dt>Tools</dt><dd>15 installed, 0 understood <span>(10 teaching · 5 writing)</span></dd>
-          <dt>Side quest</dt><dd>Dissecting short stories into tension curves &amp; seeds</dd>
+          <dt>Tools</dt><dd>No, thank you.</dd>
+          <dt>Side quest</dt><dd>Dissecting masterpieces into charts I can’t apply</dd>
+          <dt>Writing</dt><dd>Still sucks <span>(despite 3,202 scored scenes)</span></dd>
           <dt>Bugs</dt><dd>Features</dd>
         </dl>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TERMINAL ==================== -->
+    <section class="term-frame" id="shell" aria-label="Interactive terminal">
+      <div class="term-head">
+        <div class="term-head-l">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>bash — visitor@jeronimov.org: ~</b>
+        </div>
+        <div class="term-head-r">
+          <span>type help · Tab completes · ↑↓ history</span>
+          <button type="button" class="term-mini-btn" id="term-clear">clear</button>
+        </div>
+      </div>
+      <div class="term-screen" id="term-screen">
+        <div id="log" role="log" aria-live="polite"><div class="motd"><b>Welcome to jeronimov.org tty2</b> (Draftshell 0.0.1-vibecoded)
+Last login: still don’t know Python. 331+ stories dissected; my own drafts still suck.
+Type <code>help</code> to list commands — or click any chip below.</div></div>
+        <div class="prompt-row">
+          <label class="prompt-prefix" for="in"><i>visitor@jeronimov.org</i>:<u>~</u>$</label>
+          <div class="prompt-wrap">
+            <input id="in" type="text" aria-label="Type a terminal command" placeholder="type help and press Enter" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="90">
+            <span class="in-hint" id="in-hint" aria-hidden="true"></span>
+            <button type="button" class="run-btn" id="term-run" aria-label="Run command">↵</button>
+          </div>
+        </div>
+      </div>
+      <div class="term-chips" aria-label="Example commands">
+        <span>try:</span>
+        <button type="button" class="chip" data-cmd="help">help</button>
+        <button type="button" class="chip" data-cmd="ls">ls</button>
+        <button type="button" class="chip" data-cmd="dissect tomada">dissect tomada</button>
+        <button type="button" class="chip" data-cmd="compare">compare</button>
+        <button type="button" class="chip" data-cmd="laws">laws</button>
+        <button type="button" class="chip" data-cmd="write">write</button>
+        <button type="button" class="chip" data-cmd="understand">understand</button>
+        <button type="button" class="chip" data-cmd="whois">whois</button>
+        <button type="button" class="chip" data-cmd="theme">theme</button>
       </div>
     </section>
 
     <!-- ==================== TOOLS ==================== -->
     <div class="cmd" id="tools">
       <span class="cmd-line"><i>visitor@jeronimov.org</i>:<u>~</u>$ ls -la tools/<span id="tools-path"></span></span>
-      <span class="cmd-meta" id="tools-count">15 items · hover or focus to inspect</span>
+      <span class="cmd-meta" id="tools-count">15 items · hover or focus to inspect · 0 lines written by hand</span>
     </div>
 
     <div class="flags" role="group" aria-label="Filter tools directory">
@@ -769,23 +1161,23 @@ h1{
     <!-- ==================== FICTION FORENSICS ==================== -->
     <div class="cmd" id="fiction">
       <span class="cmd-line"><i>visitor@jeronimov.org</i>:<u>~/fiction</u>$ ./dissect --corpus all --plot tension</span>
-      <span class="cmd-meta">hobby · literary forensics · real corpus telemetry</span>
+      <span class="cmd-meta">hobby · overthinking fiction · data I stare at and don’t understand</span>
     </div>
 
     <section class="forensics-intro">
       <div>
-        <h2>I also geek out <span>reverse-engineering short stories</span>.</h2>
-        <p>When I’m not teaching or vibe-coding classroom apps, I try to figure out how great short stories actually work. Instead of guessing, I built a rubric and ran hundreds of stories through AI-assisted structural analyses (with Claude and Gemini): scoring scene-by-scene tension from 0 to 5, mapping planted seeds to their payoffs, and pinning down the exact percentage where the hidden story breaks through.</p>
-        <p>Every graph below is drawn from real numbers in the datasets on this site — Enríquez, Schweblin, Casciari, Cortázar, Carver, Hemingway, Shirley Jackson, Ursula K. Le Guin, and more.</p>
+        <h2>All this data, and <span>my writing still sucks</span>.</h2>
+        <p>When I’m not teaching or vibe-coding classroom apps, I hand Claude and Gemini a rubric and ask them to take great short stories apart for me: scoring scene-by-scene tension from 0 to 5, mapping planted seeds to their payoffs, and pinning down the exact percentage where the hidden story breaks through. Then I stare at all the charts, nod like I understand what I’m looking at, and go back to writing bad drafts.</p>
+        <p>Every graph below is drawn from real numbers in the datasets on this site — Enríquez, Schweblin, Casciari, Cortázar, Carver, Hemingway, Shirley Jackson, Ursula K. Le Guin, and more. Turns out taking a watch apart doesn’t make you a watchmaker.</p>
       </div>
       <div class="kpi-grid" aria-label="Corpus summary statistics">
         <div class="kpi">
           <div class="kpi-val">331+</div>
-          <div class="kpi-lbl">stories &amp; texts mapped interactively across 4 datasets (plus 5 PDF anatomies)</div>
+          <div class="kpi-lbl">stories &amp; texts fed to AI across 4 datasets (plus 5 PDF autopsies)</div>
         </div>
         <div class="kpi">
           <div class="kpi-val am">3,202</div>
-          <div class="kpi-lbl">individual scenes scored on a 0–5 tension scale</div>
+          <div class="kpi-lbl">individual scenes scored 0–5 for tension (my drafts: ~0.3)</div>
         </div>
         <div class="kpi">
           <div class="kpi-val bl">526</div>
@@ -793,15 +1185,15 @@ h1{
         </div>
         <div class="kpi">
           <div class="kpi-val rd">82.5%</div>
-          <div class="kpi-lbl">of canon stories (33/40) drop tension before the climax</div>
+          <div class="kpi-lbl">of canon stories (33/40) ease off before the climax — I still forget to</div>
         </div>
       </div>
     </section>
 
     <!-- Interactive Oscilloscope -->
-    <section class="scope" aria-label="Interactive short story tension oscilloscope">
+    <section class="scope" id="scope" aria-label="Interactive short story tension oscilloscope">
       <div class="scope-head">
-        <div class="scope-title">TENSION_OSCILLOSCOPE.svg <span id="scope-sub">106 stories · Enríquez vs Schweblin vs 40-story canon</span></div>
+        <div class="scope-title"><span class="dots" aria-hidden="true" style="margin-right:8px"><i></i><i></i><i></i></span>TENSION_OSCILLOSCOPE.svg <span id="scope-sub">106 stories · Enríquez vs Schweblin vs 40-story canon</span></div>
         <div class="scope-modes" role="tablist" aria-label="Oscilloscope comparison mode">
           <button type="button" class="scope-btn" role="tab" data-mode="authors" aria-selected="true">--authors</button>
           <button type="button" class="scope-btn" role="tab" data-mode="genres" aria-selected="false">--genres</button>
@@ -809,13 +1201,25 @@ h1{
         </div>
       </div>
 
-      <div class="story-bar" id="story-bar">
-        <label for="story-a">trace A:
-          <select id="story-a"></select>
-        </label>
-        <label for="story-b">compare:
-          <select id="story-b"></select>
-        </label>
+      <div class="story-bar is-idle" id="story-bar">
+        <div class="combo" id="combo-a">
+          <span class="combo-lbl" id="lbl-a">trace A:</span>
+          <div class="combo-box">
+            <input type="text" id="story-a" class="combo-input" role="combobox" aria-labelledby="lbl-a" aria-autocomplete="both" aria-expanded="false" aria-controls="list-a" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type a story (e.g. tomada)...">
+            <span class="combo-hint" id="hint-a" aria-hidden="true"></span>
+            <button type="button" class="combo-btn" id="btn-a" tabindex="-1" aria-label="Toggle trace A story list">▾</button>
+            <ul class="combo-list" id="list-a" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="combo" id="combo-b">
+          <span class="combo-lbl" id="lbl-b">compare:</span>
+          <div class="combo-box">
+            <input type="text" id="story-b" class="combo-input" role="combobox" aria-labelledby="lbl-b" aria-autocomplete="both" aria-expanded="false" aria-controls="list-b" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="compare with...">
+            <span class="combo-hint" id="hint-b" aria-hidden="true"></span>
+            <button type="button" class="combo-btn" id="btn-b" tabindex="-1" aria-label="Toggle comparison story list">▾</button>
+            <ul class="combo-list" id="list-b" role="listbox" hidden></ul>
+          </div>
+        </div>
         <button type="button" class="rand-btn" id="rand-story">shuffle pair</button>
       </div>
 
@@ -847,7 +1251,7 @@ h1{
       <div class="pane">
         <div class="pane-head">
           <h3>diff enriquez.dat schweblin.dat canon.dat</h3>
-          <span>author stylometry</span>
+          <span>stylometry I can’t imitate</span>
         </div>
 
         <div class="bar-group">
@@ -879,7 +1283,7 @@ h1{
       <div class="pane">
         <div class="pane-head">
           <h3>./stats --mechanisms --verified</h3>
-          <span>empirical findings</span>
+          <span>rules I know &amp; still break</span>
         </div>
         <ul class="law-list">
           <li class="law-item">
@@ -909,7 +1313,7 @@ h1{
     <!-- Fiction Analyses Directory -->
     <div class="cmd" id="analyses" style="margin-top:34px">
       <span class="cmd-line"><i>visitor@jeronimov.org</i>:<u>~/fiction</u>$ ls -la analyses/</span>
-      <span class="cmd-meta">9 datasets &amp; studies · interactive apps + PDFs (mostly ES)</span>
+      <span class="cmd-meta">9 datasets &amp; studies · made with Claude &amp; Gemini so I could learn · mostly ES</span>
     </div>
 
     <section class="ls">
@@ -934,18 +1338,19 @@ h1{
       </aside>
     </section>
 
-    <!-- ==================== INTERACTIVE SHELL ==================== -->
-    <section class="shell-box" id="shell" aria-label="Interactive terminal prompt">
-      <p class="shell-hint">Try <code>help</code>, <code>dissect cortazar</code>, <code>dissect hemingway</code>, <code>laws</code>, <code>compare</code>, or <code>open unbind</code>.</p>
-      <div id="log" role="log" aria-live="polite"></div>
-      <label class="prompt-row"><span><i>visitor@jeronimov.org</i>:<u>~</u>$</span><input id="in" type="text" aria-label="Type a command" placeholder="type help and press Enter" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="90"></label>
-    </section>
   </main>
 
   <footer class="foot">
-    <span>I made this website myself. Kinda. (And Claude/Gemini helped me dissect the stories.)</span>
-    <span><a href="resources.html">full catalog (normal mode)</a> · <a href="hacker.html">hacker v1</a></span>
+    <span>I made this website myself. Kinda. Claude and Gemini took the stories apart; I just stare at the charts and keep writing bad drafts.</span>
+    <span><a href="resources.html">full catalog (normal mode)</a> · <a href="artist.html">artist mode</a></span>
   </footer>
+  </div><!-- /.win-body -->
+
+  <div class="win-status" aria-hidden="true">
+    <span><b class="status-badge">TTY2</b>visitor@jeronimov.org:~ · 0% coding skill · 100% vibes</span>
+    <span>press <kbd>/</kbd> for terminal · click portrait for artist mode · UTF-8</span>
+  </div>
+</div><!-- /.term-window -->
 </div>
 
 <script>
@@ -1141,21 +1546,308 @@ h1{
 
   var CANON_AVG=AUTHORS[2].pts;
 
-  /* Populate story dropdowns */
-  var selA=$('story-a'), selB=$('story-b');
-  STORIES.forEach(function(s,idx){
-    var o1=document.createElement('option');
-    o1.value=s.id; o1.textContent=s.t+' — '+s.a;
-    selA.appendChild(o1);
-    var o2=document.createElement('option');
-    o2.value=s.id; o2.textContent=s.t+' — '+s.a;
-    selB.appendChild(o2);
+  /* =====================================================================
+     FUZZY MATCHING & AUTOCOMPLETE COMBOBOX (trace A & compare)
+     Handles substrings ("tomada"), accents ("loteria"), authors ("cortazar"),
+     and typos ("tomanda", "hemingwey") — always highlights the closest match.
+     ===================================================================== */
+  function escHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function normWords(s){
+    return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function lev(a,b){
+    var m=a.length, n=b.length;
+    if(!m)return n; if(!n)return m;
+    var prev=[], cur=[], i, j;
+    for(j=0;j<=n;j++)prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur[0]=i;
+      var ca=a.charCodeAt(i-1);
+      for(j=1;j<=n;j++){
+        var cost=ca===b.charCodeAt(j-1)?0:1;
+        cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+cost);
+      }
+      var tmp=prev; prev=cur; cur=tmp;
+    }
+    return prev[n];
+  }
+  function subseq(q,t){
+    var qi=0;
+    for(var i=0;i<t.length&&qi<q.length;i++)if(t.charCodeAt(i)===q.charCodeAt(qi))qi++;
+    return qi===q.length;
+  }
+  function prepItem(raw){
+    var nt=normWords(raw.title), na=normWords(raw.sub||''), nx=normWords(raw.extra||'');
+    var tw=nt?nt.split(' '):[], aw=na?na.split(' '):[], xw=nx?nx.split(' '):[];
+    return {
+      value:raw.value,
+      title:raw.title,
+      sub:raw.sub||'',
+      label:raw.label,
+      _nt:nt, _na:na, _nid:normWords(raw.value),
+      _nfull:(nt+' '+na+' '+nx).trim(),
+      _tw:tw, _aw:aw, _w:tw.concat(aw,xw)
+    };
+  }
+  function scoreItem(nq,it){
+    var nt=it._nt, na=it._na, nf=it._nfull, tw=it._tw, aw=it._aw, all=it._w;
+    var i, w, best=0;
+    if(nt===nq||it._nid===nq)return {s:1000,d:0};
+    if(nt.indexOf(nq)===0)return {s:920-Math.min(40,nt.length-nq.length),d:0};
+    for(i=0;i<tw.length;i++){
+      if(tw[i]===nq)return {s:890,d:0};
+      if(tw[i].indexOf(nq)===0)best=Math.max(best,845);
+    }
+    if(best)return {s:best,d:0};
+    for(i=0;i<aw.length;i++){
+      if(aw[i]===nq)return {s:810,d:0};
+      if(aw[i].indexOf(nq)===0)best=Math.max(best,780);
+    }
+    if(best)return {s:best,d:0};
+    var ti=nt.indexOf(nq);
+    if(ti>-1)return {s:740-Math.min(40,ti),d:0};
+    var fi=nf.indexOf(nq);
+    if(fi>-1)return {s:680-Math.min(50,fi),d:0};
+
+    var qWords=nq.split(' '), matched=0, sum=0, minDist=999, maxWDist=0;
+    for(var qi=0;qi<qWords.length;qi++){
+      var qw=qWords[qi], wBest=0, wDist=999;
+      var maxD=qw.length<=2?0:(qw.length<=5?1:Math.min(3,Math.floor(qw.length/2.4)));
+      for(i=0;i<all.length;i++){
+        w=all[i];
+        var inTitle=i<tw.length?6:0;
+        if(w===qw){wBest=Math.max(wBest,100+inTitle);wDist=0;continue}
+        if(w.indexOf(qw)===0){wBest=Math.max(wBest,90+inTitle);wDist=0;continue}
+        if(w.indexOf(qw)>-1){wBest=Math.max(wBest,76+inTitle);wDist=0;continue}
+        var d=lev(qw,w);
+        if(qw.length>=3&&w.length>=qw.length)d=Math.min(d,lev(qw,w.slice(0,qw.length)));
+        if(d<wDist)wDist=d;
+        if(d<=maxD)wBest=Math.max(wBest,68-d*17+inTitle);
+        else if(qw.length>=3&&subseq(qw,w))wBest=Math.max(wBest,28+inTitle);
+      }
+      if(wDist<minDist)minDist=wDist;
+      if(wDist>maxWDist)maxWDist=wDist;
+      if(wBest>0){matched++;sum+=wBest}
+    }
+    var fullD=lev(nq,nt);
+    minDist=Math.min(minDist,fullD);
+    if(matched===qWords.length)return {s:350+(sum/qWords.length)*2.5,d:maxWDist};
+    if(matched>0)return {s:120*(matched/qWords.length)+sum*0.55,d:minDist};
+    if(nq.length>=3&&subseq(nq,nf.replace(/\s+/g,'')))return {s:90,d:minDist};
+    return {s:0,d:minDist};
+  }
+  function rankItems(query,items){
+    var nq=normWords(query);
+    if(!nq)return items.map(function(it){return {item:it,s:1,d:0,fuzzy:false}});
+    var scored=items.map(function(it,idx){
+      var r=scoreItem(nq,it);
+      return {item:it,s:r.s,d:r.d,idx:idx,fuzzy:r.d>0||r.s<400};
+    });
+    var hits=scored.filter(function(x){return x.s>0});
+    if(hits.length){
+      hits.sort(function(a,b){return b.s-a.s||a.d-b.d||a.idx-b.idx});
+      return hits;
+    }
+    scored.sort(function(a,b){return a.d-b.d||a.idx-b.idx});
+    return scored.slice(0,5).map(function(x){x.fuzzy=true;return x});
+  }
+  function highlightMatch(text,query){
+    var nq=normWords(query);
+    if(!nq)return escHtml(text);
+    var map=[], flat='';
+    for(var i=0;i<text.length;i++){
+      var ch=text[i].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      for(var k=0;k<ch.length;k++){flat+=ch[k];map.push(i)}
+    }
+    var terms=[nq].concat(nq.split(' ').filter(function(t){return t.length>=2}));
+    var start=-1, len=0;
+    for(var t=0;t<terms.length;t++){
+      var pos=flat.indexOf(terms[t]);
+      if(pos>-1){start=pos;len=terms[t].length;break}
+    }
+    if(start<0)return escHtml(text);
+    var origStart=map[start], origEnd=map[start+len-1]+1;
+    return escHtml(text.slice(0,origStart))+'<mark>'+escHtml(text.slice(origStart,origEnd))+'</mark>'+escHtml(text.slice(origEnd));
+  }
+
+  function createCombo(cfg){
+    var input=$(cfg.inputId), list=$(cfg.listId), hint=$(cfg.hintId), btn=$(cfg.btnId);
+    var items=cfg.items.map(prepItem);
+    var val=cfg.initialValue;
+    var open=false, dirty=false, activeIdx=0, matches=[];
+
+    function byVal(v){return items.filter(function(it){return it.value===v})[0]||items[0]}
+    function updateHint(){
+      if(open&&dirty&&input.value.trim()&&matches.length){
+        hint.textContent='Tab → '+matches[activeIdx].item.title;
+        hint.classList.add('show');
+      }else{
+        hint.textContent='';
+        hint.classList.remove('show');
+      }
+    }
+    function renderList(){
+      var q=dirty?input.value:'';
+      matches=rankItems(q,items);
+      if(!dirty){
+        var curIdx=0;
+        for(var i=0;i<matches.length;i++)if(matches[i].item.value===val){curIdx=i;break}
+        activeIdx=curIdx;
+      }else{
+        activeIdx=0;
+      }
+      list.innerHTML=matches.map(function(m,idx){
+        var it=m.item, sel=it.value===val, act=idx===activeIdx;
+        var tag=(dirty&&idx===0)?'<span class="combo-tag">'+(m.fuzzy?'[closest ↵]':'[↵]')+'</span>':'';
+        return '<li class="combo-opt'+(sel?' is-selected':'')+(act?' is-active':'')+'" id="'+cfg.listId+'-o'+idx+'" role="option" aria-selected="'+(sel?'true':'false')+'" data-idx="'+idx+'">'
+          +'<span class="combo-opt-main">'+highlightMatch(it.title,q)+tag+'</span>'
+          +'<span class="combo-opt-sub">'+highlightMatch(it.sub,q)+'</span>'
+          +'</li>';
+      }).join('');
+      syncActive();
+      updateHint();
+    }
+    function syncActive(){
+      var opts=list.querySelectorAll('.combo-opt');
+      for(var i=0;i<opts.length;i++){
+        var on=i===activeIdx;
+        opts[i].classList.toggle('is-active',on);
+        if(on){
+          input.setAttribute('aria-activedescendant',opts[i].id);
+          if(open&&opts[i].scrollIntoView)opts[i].scrollIntoView({block:'nearest'});
+        }
+      }
+      updateHint();
+    }
+    function openList(){
+      open=true;
+      list.hidden=false;
+      input.setAttribute('aria-expanded','true');
+      renderList();
+    }
+    function closeList(){
+      open=false;
+      list.hidden=true;
+      input.setAttribute('aria-expanded','false');
+      input.removeAttribute('aria-activedescendant');
+      hint.textContent='';
+      hint.classList.remove('show');
+    }
+    function commit(m){
+      if(!m)return;
+      val=m.item.value;
+      dirty=false;
+      input.value=m.item.label;
+      closeList();
+      if(cfg.onSelect)cfg.onSelect(val);
+    }
+
+    input.value=byVal(val).label;
+
+    input.addEventListener('focus',function(){
+      dirty=false;
+      openList();
+      setTimeout(function(){try{input.select()}catch(e){}},0);
+    });
+    input.addEventListener('click',function(){
+      if(!open){dirty=false;openList()}
+    });
+    input.addEventListener('input',function(){
+      dirty=true;
+      if(!open)openList();
+      else renderList();
+    });
+    input.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'){
+        e.preventDefault();
+        if(!open){openList();return}
+        if(matches.length){activeIdx=(activeIdx+1)%matches.length;syncActive()}
+        return;
+      }
+      if(e.key==='ArrowUp'){
+        e.preventDefault();
+        if(!open){openList();return}
+        if(matches.length){activeIdx=(activeIdx-1+matches.length)%matches.length;syncActive()}
+        return;
+      }
+      if(e.key==='Enter'){
+        if(open&&matches[activeIdx]){
+          e.preventDefault();
+          commit(matches[activeIdx]);
+          input.blur();
+        }
+        return;
+      }
+      if(e.key==='Tab'){
+        if(open&&dirty&&matches[activeIdx]){
+          e.preventDefault();
+          commit(matches[activeIdx]);
+        }
+        return;
+      }
+      if(e.key==='Escape'){
+        e.preventDefault();
+        dirty=false;
+        input.value=byVal(val).label;
+        closeList();
+        input.blur();
+      }
+    });
+    input.addEventListener('blur',function(){
+      if(dirty&&input.value.trim()&&matches[activeIdx]){
+        commit(matches[activeIdx]);
+      }else{
+        dirty=false;
+        input.value=byVal(val).label;
+        closeList();
+      }
+    });
+
+    btn.addEventListener('mousedown',function(e){e.preventDefault()});
+    btn.addEventListener('click',function(){
+      if(open){dirty=false;input.value=byVal(val).label;closeList()}
+      else{dirty=false;input.focus();openList();try{input.select()}catch(e){}}
+    });
+
+    list.addEventListener('mousedown',function(e){e.preventDefault()});
+    list.addEventListener('mousemove',function(e){
+      var li=e.target.closest('.combo-opt');
+      if(!li)return;
+      var idx=parseInt(li.dataset.idx,10);
+      if(!isNaN(idx)&&idx!==activeIdx){activeIdx=idx;syncActive()}
+    });
+    list.addEventListener('click',function(e){
+      var li=e.target.closest('.combo-opt');
+      if(!li)return;
+      var idx=parseInt(li.dataset.idx,10);
+      if(matches[idx]){commit(matches[idx]);input.blur()}
+    });
+
+    return {
+      getValue:function(){return val},
+      setValue:function(v){
+        val=byVal(v).value;
+        dirty=false;
+        input.value=byVal(val).label;
+        closeList();
+      }
+    };
+  }
+
+  var STORY_ALIASES={
+    noche:'night face up', casatomada:'house taken over', loteria:'lottery',
+    asesinos:'killers', catedral:'cathedral', chico:'dirty boy',
+    ojo:'eye in the throat', omelas:'walk away', fiesta:'stolen party',
+    nadador:'swimmer', esamujer:'that woman', lovecraft:'colour out of space'
+  };
+  var storyItemsA=STORIES.map(function(s){
+    return {value:s.id, title:s.t, sub:s.a+' · '+s.y, label:s.t+' — '+s.a, extra:s.id+' '+(STORY_ALIASES[s.id]||'')};
   });
-  var avgOpt=document.createElement('option');
-  avgOpt.value='__avg__'; avgOpt.textContent='40-Story Canon Average';
-  selB.insertBefore(avgOpt,selB.firstChild);
-  selA.value='noche';
-  selB.value='omelas';
+  var storyItemsB=[{
+    value:'__avg__', title:'40-Story Canon Average', sub:'40 classic stories', label:'40-Story Canon Average', extra:'avg average canon mean'
+  }].concat(storyItemsA);
 
   /* Oscilloscope state & renderer */
   var oscMode='authors';
@@ -1164,20 +1856,37 @@ h1{
   var modeBtns=[].slice.call(document.querySelectorAll('.scope-btn'));
   var activeSeries=[];
 
+  function setOscMode(mode){
+    oscMode=mode;
+    modeBtns.forEach(function(x){x.setAttribute('aria-selected',x.dataset.mode===mode?'true':'false')});
+    renderOsc();
+  }
+
+  var comboA=createCombo({
+    inputId:'story-a', listId:'list-a', hintId:'hint-a', btnId:'btn-a',
+    items:storyItemsA, initialValue:'noche',
+    onSelect:function(){setOscMode('stories')}
+  });
+  var comboB=createCombo({
+    inputId:'story-b', listId:'list-b', hintId:'hint-b', btnId:'btn-b',
+    items:storyItemsB, initialValue:'omelas',
+    onSelect:function(){setOscMode('stories')}
+  });
+
   function getStory(id){return STORIES.filter(function(s){return s.id===id})[0]||STORIES[0]}
 
   function buildSeries(){
     if(oscMode==='authors'){
       scopeSub.textContent='106 stories · Enríquez (36) vs Schweblin (35) vs 40-story canon';
-      scopeIns.innerHTML='<b>Notice the shapes:</b> <span class="rd">Mariana Enríquez</span> holds a slow burn until 85% (median PSR <b>75%</b>), then spikes vertically from 3.31 to 4.39. <b>Samanta Schweblin</b> tightens earlier (PSR <b>65%</b>) and climbs steadily to 4.46.';
+      scopeIns.innerHTML='<b>Notice the shapes (I pretend I do):</b> <span class="rd">Mariana Enríquez</span> holds a slow burn until 85% (median PSR <b>75%</b>), then spikes vertically from 3.31 to 4.39. <b>Samanta Schweblin</b> tightens earlier (PSR <b>65%</b>) and climbs steadily to 4.46. My own drafts look like a flatline.';
       return AUTHORS;
     }
     if(oscMode==='genres'){
       scopeSub.textContent='125 texts by Hernán Casciari · Short story vs Chronicle vs Essay';
-      scopeIns.innerHTML='<b>Genre signatures:</b> Halfway through (50%), a <b>short story</b> is already at tension <b>2.98</b>, while a <span class="am">chronicle</span> (2.17) and an <span class="bl">essay</span> (2.03) stay low — then ambush the reader in the final 15%.';
+      scopeIns.innerHTML='<b>Genre signatures:</b> Halfway through (50%), a <b>short story</b> is already at tension <b>2.98</b>, while a <span class="am">chronicle</span> (2.17) and an <span class="bl">essay</span> (2.03) act completely innocent — then ambush you in the final 15%.';
       return GENRES;
     }
-    var sa=getStory(selA.value), sbId=selB.value;
+    var sa=getStory(comboA.getValue()), sbId=comboB.getValue();
     var list=[{id:sa.id, name:sa.t+' ('+sa.a+')', col:'--key', dash:false, pts:sa.pts, psr:sa.psr, clx:sa.cli, hs:sa.hs}];
     if(sbId==='__avg__'){
       list.push({id:'avg', name:'40-Story Canon Avg', col:'--path', dash:true, pts:CANON_AVG});
@@ -1188,16 +1897,16 @@ h1{
       list.push({id:'avg', name:'40-Story Canon Avg', col:'--dim', dash:true, pts:CANON_AVG});
       scopeSub.textContent=sa.t+' vs '+sb.t;
     }
-    scopeIns.innerHTML='<b>Trace A:</b> '+sa.t+' ('+sa.y+') · '+sa.w.toLocaleString()+' words · PSR at <span class="bl">'+Math.round(sa.psr)+'%</span> · Climax at <span class="rd">'+Math.round(sa.cli)+'%</span> · Secret story emerges at <span class="am">'+Math.round(sa.hs)+'%</span>.';
+    scopeIns.innerHTML='<b>Trace A:</b> '+sa.t+' ('+sa.y+') · '+sa.w.toLocaleString()+' words · PSR at <span class="bl">'+Math.round(sa.psr)+'%</span> · Climax at <span class="rd">'+Math.round(sa.cli)+'%</span> · Secret story emerges at <span class="am">'+Math.round(sa.hs)+'%</span>. (Still doesn’t help me finish my own story.)';
     return list;
   }
 
   function renderStoryCard(){
     var show=oscMode==='stories';
-    storyBar.classList.toggle('show',show);
+    storyBar.classList.toggle('is-idle',!show);
     storyCard.classList.toggle('show',show);
     if(!show)return;
-    var s=getStory(selA.value);
+    var s=getStory(comboA.getValue());
     storyKv.innerHTML=
       '<dt>Story</dt><dd>'+s.t+' ('+s.a+', '+s.y+')</dd>'
       +'<dt>Length</dt><dd>'+s.w.toLocaleString()+' words · '+s.po+' w/sentence</dd>'
@@ -1249,7 +1958,7 @@ h1{
 
     /* Milestone vertical markers above plot frame (never collides with curves or right edge) */
     if(oscMode==='stories'){
-      var st=getStory(selA.value);
+      var st=getStory(comboA.getValue());
       var pxP=xAt(st.psr), pxC=xAt(st.cli), cP=cssVar('--path'), cC=cssVar('--red');
       out+='<line x1="'+pxP.toFixed(1)+'" y1="'+PAD.t+'" x2="'+pxP.toFixed(1)+'" y2="'+(PAD.t+PH)+'" stroke="'+cP+'" stroke-dasharray="2 3" opacity=".6"/>';
       out+='<line x1="'+pxC.toFixed(1)+'" y1="'+PAD.t+'" x2="'+pxC.toFixed(1)+'" y2="'+(PAD.t+PH)+'" stroke="'+cC+'" stroke-dasharray="2 3" opacity=".6"/>';
@@ -1327,29 +2036,30 @@ h1{
   });
 
   modeBtns.forEach(function(b){
-    b.addEventListener('click',function(){
-      oscMode=b.dataset.mode;
-      modeBtns.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-      renderOsc();
-    });
+    b.addEventListener('click',function(){setOscMode(b.dataset.mode)});
   });
-  selA.addEventListener('change',renderOsc);
-  selB.addEventListener('change',renderOsc);
   $('rand-story').addEventListener('click',function(){
     var i=Math.floor(Math.random()*STORIES.length);
     var j=(i+1+Math.floor(Math.random()*(STORIES.length-1)))%STORIES.length;
-    selA.value=STORIES[i].id;
-    selB.value=STORIES[j].id;
-    renderOsc();
+    comboA.setValue(STORIES[i].id);
+    comboB.setValue(STORIES[j].id);
+    setOscMode('stories');
   });
 
   renderOsc();
 
   /* =====================================================================
-     INTERACTIVE TERMINAL PROMPT
+     INTERACTIVE TERMINAL EMULATOR
      ===================================================================== */
   var allLinks=toolLinks.concat(anLinks);
-  var log=$('log'), input=$('in'), past=[], at=0;
+  var linkItems=allLinks.map(function(a,idx){
+    var n=a.querySelector('b').textContent;
+    return prepItem({value:String(idx), title:n, sub:'', label:n, extra:a.dataset.cap||''});
+  });
+  var preppedStories=storyItemsA.map(prepItem);
+  var CMDS=['help','ls','open','dissect','stories','compare','laws','write','understand','scope','piglia','whois','whoami','code','theme','art','clear','exit'];
+
+  var log=$('log'), input=$('in'), inHint=$('in-hint'), termScreen=$('term-screen'), past=[], at=0;
   function linkName(a){return a.querySelector('b').textContent}
   function spark(pts){
     var chars='▁▂▃▄▅▆▇█';
@@ -1358,29 +2068,84 @@ h1{
       return chars[idx];
     }).join('');
   }
-  function say(cmd,text){
-    var l=document.createElement('div'), b=document.createElement('b');
+  function say(cmd,res){
+    var text=typeof res==='string'?res:(res&&res.text)||'';
+    var l=document.createElement('div');
+    var b=document.createElement('b');
+    b.className='ps';
     b.textContent='$ ';
+    var ce=document.createElement('span');
+    ce.className='cmd-echo';
+    ce.textContent=cmd;
     l.appendChild(b);
-    l.appendChild(document.createTextNode(cmd+(text?'\n'+text:'')));
+    l.appendChild(ce);
+    if(text)l.appendChild(document.createTextNode('\n'+text));
+    if(res&&res.jump){
+      l.appendChild(document.createTextNode('\n'));
+      var jb=document.createElement('button');
+      jb.type='button';
+      jb.className='log-jump';
+      jb.textContent=res.jump.label;
+      jb.onclick=function(){
+        var el=$(res.jump.id);
+        if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      l.appendChild(jb);
+    }
     log.appendChild(l);
+    log.scrollTop=log.scrollHeight;
   }
-  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+
+  function suggestCmd(raw){
+    var t=raw.replace(/^\s+/,'');
+    if(!t)return '';
+    var sp=t.indexOf(' ');
+    if(sp<0){
+      var low=t.toLowerCase();
+      var hit=CMDS.filter(function(c){return c.indexOf(low)===0&&c!==low})[0];
+      if(!hit)return '';
+      return (hit==='dissect'||hit==='open')?hit+' ':hit;
+    }
+    var head=t.slice(0,sp).toLowerCase(), rest=t.slice(sp+1).trim();
+    if(!rest)return '';
+    if(head==='dissect'){
+      var m=rankItems(rest,preppedStories)[0];
+      return m?'dissect '+m.item.title:'';
+    }
+    if(head==='open'){
+      var ml=rankItems(rest,linkItems)[0];
+      return (ml&&ml.s>0)?'open '+ml.item.title:'';
+    }
+    return '';
+  }
+  function updateInHint(){
+    var s=suggestCmd(input.value);
+    if(s&&s.toLowerCase()!==input.value.trim().toLowerCase()){
+      inHint.textContent='Tab → '+s;
+      inHint.classList.add('show');
+    }else{
+      inHint.textContent='';
+      inHint.classList.remove('show');
+    }
+  }
 
   function run(raw){
-    var c=raw.trim().toLowerCase(), w=c.split(/\s+/), arg=norm(w.slice(1).join(' '));
-    switch(w[0]){
+    var trimmed=raw.trim(), parts=trimmed.split(/\s+/), cmd=parts[0].toLowerCase(), rawArg=parts.slice(1).join(' '), arg=normWords(rawArg);
+    switch(cmd){
       case 'help':
         return 'ls [tools|fiction]   list installed tools or fiction analyses\n'
           +'open <name>          open any tool or analysis (e.g. open unbind, open atlas)\n'
-          +'dissect <story>      ASCII curve + telemetry (e.g. dissect cortazar, dissect omelas)\n'
+          +'dissect <story>      ASCII curve + telemetry (e.g. dissect tomada, dissect omelas)\n'
           +'stories              list the 12 stories loaded in the oscilloscope\n'
           +'compare              Enríquez vs Schweblin & Hemingway vs Lovecraft\n'
-          +'laws                 5 empirical laws of short-story tension\n'
+          +'laws                 5 rules of short-story tension I know & still break\n'
+          +'write                try writing a great story with all this data\n'
+          +'understand           check how much of these charts I actually get\n'
+          +'scope                jump down to TENSION_OSCILLOSCOPE.svg\n'
           +'whois                who made this\n'
           +'code                 watch me write code\n'
           +'theme                toggle phosphor dark / paper light\n'
-          +'art                  something completely different\n'
+          +'art                  artist mode (or just click my ASCII face)\n'
           +'clear                a clean slate\n'
           +'exit                 back to the respectable website';
       case 'ls':
@@ -1389,67 +2154,138 @@ h1{
         return 'tools/     '+toolLinks.map(linkName).join('  ·  ')+'\nanalyses/  '+anLinks.map(linkName).join('  ·  ');
       case 'open':
         if(!arg)return 'Open what? Try ls.';
-        var hit=allLinks.filter(function(a){var n=norm(linkName(a));return n.indexOf(arg)===0||n.indexOf(arg)>-1})[0];
-        if(!hit)return 'Nothing called that. Not yet.';
-        hit.click();
-        return 'Opening '+linkName(hit)+'.';
+        var lHit=rankItems(rawArg,linkItems)[0];
+        if(!lHit||lHit.s<=0)return 'Nothing called that. Not yet.';
+        var targetLink=allLinks[parseInt(lHit.item.value,10)];
+        targetLink.click();
+        return 'Opening '+linkName(targetLink)+'.';
       case 'stories':
         return STORIES.map(function(s){return s.id.padEnd(11)+' '+s.t+' ('+s.a+', '+s.y+')'}).join('\n');
       case 'dissect':
-        if(!arg)return 'Dissect which story? Try: dissect cortazar, dissect omelas, dissect hemingway, or type stories.';
-        var st=STORIES.filter(function(s){return norm(s.id+s.t+s.a).indexOf(arg)>-1})[0];
-        if(!st)return 'Not in the 12-story quick bank. Try "stories" or open Cuentos por dentro.';
-        oscMode='stories';
-        modeBtns.forEach(function(x){x.setAttribute('aria-selected',x.dataset.mode==='stories'?'true':'false')});
-        selA.value=st.id;
-        selB.value='__avg__';
-        renderOsc();
-        return st.t+' — '+st.a+' ('+st.y+')\n'
-          +'curve 0..100%: '+spark(st.pts)+'  (max '+Math.max.apply(null,st.pts)+'/5)\n'
-          +'words: '+st.w+' | sent: '+st.po+'w | dialogue: '+st.dia+'/1k | PSR: '+st.psr+'% | Climax: '+st.cli+'% | Secret: '+st.hs+'%\n'
-          +'loaded onto TENSION_OSCILLOSCOPE.svg above.';
+        if(!arg)return 'Dissect which story? Try: dissect tomada, dissect omelas, dissect hemingway, or type stories.';
+        var sHit=rankItems(rawArg,preppedStories)[0];
+        var st=getStory(sHit.item.value);
+        comboA.setValue(st.id);
+        comboB.setValue('__avg__');
+        setOscMode('stories');
+        return {
+          text:st.t+' — '+st.a+' ('+st.y+')'+(sHit.fuzzy?'  [closest match]':'')+'\n'
+            +'curve 0..100%: '+spark(st.pts)+'  (max '+Math.max.apply(null,st.pts)+'/5)\n'
+            +'words: '+st.w+' | sent: '+st.po+'w | dialogue: '+st.dia+'/1k | PSR: '+st.psr+'% | Climax: '+st.cli+'% | Secret: '+st.hs+'%\n'
+            +'secret: '+st.hs_txt+'\n'
+            +'(Loaded onto oscilloscope below. Still won’t fix my next draft.)',
+          jump:{id:'scope',label:'↓ jump to TENSION_OSCILLOSCOPE.svg'}
+        };
       case 'compare':
         return 'Enríquez (36)  '+spark(AUTHORS[0].pts)+'  16.0w/sent · 4.7 dia/1k · PSR 75% (late cliff)\n'
           +'Schweblin (35) '+spark(AUTHORS[1].pts)+'  13.0w/sent · 12.7 dia/1k · PSR 65% (steady vise)\n'
           +'Hemingway      '+spark(getStory('asesinos').pts)+'   7.1w/sent · 75.6 dia/1k (pure dialogue)\n'
-          +'Lovecraft      '+spark(getStory('lovecraft').pts)+'  23.9w/sent ·  0.3 dia/1k (cosmic wall of prose)';
+          +'Lovecraft      '+spark(getStory('lovecraft').pts)+'  23.9w/sent ·  0.3 dia/1k (cosmic wall of prose)\n'
+          +'Jerónimo       ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁  stares at chart, opens blank doc, panics';
       case 'laws':
         return '1. "But" lifts tension 2x more than "and then" (+0.75 vs +0.37).\n'
           +'2. Dramatic irony (reader knows more) adds +0.96 tension (3.34 vs 2.38).\n'
           +'3. Median seed planted at 22.9%, collected at 90.2%.\n'
           +'4. 33 of 40 classic stories drop tension before the climax.\n'
-          +'5. Point of No Return: 68% · Climax: 94% · Secret Story: 95%.';
+          +'5. Point of No Return: 68% · Climax: 94% · Secret Story: 95%.\n'
+          +'(I know all five. I still break at least four per draft.)';
+      case 'write':
+        return 'Loading 331+ story autopsies, 3,202 scored scenes, and 526 seeds...\n'
+          +'Opening blank document...\n'
+          +'Writing: "He walked into the room. Something felt weird."\n'
+          +'Aborting. Maybe I should analyze 40 more stories first.';
+      case 'understand':
+        return 'Datasets loaded: 331+ stories\n'
+          +'Graphs rendered: 100%\n'
+          +'Actual comprehension: ~12% (and dropping)\n'
+          +'Writing improvement: 0.00%';
+      case 'talent':
+        return 'talent: No such file or directory';
+      case 'scope':
+        var sc=$('scope'); if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'});
+        return 'Scrolling down to TENSION_OSCILLOSCOPE.svg...';
       case 'piglia':
-        return 'Tesis sobre el cuento: a short story always tells two stories. In our 106-story atlas, the secret one surfaces at a median 95%.';
+        return 'Tesis sobre el cuento: a short story always tells two stories. In our 106-story atlas, the secret one surfaces at a median 95%. (Mine usually forgets to show up at all.)';
       case 'whois':case 'whoami':
-        return w[0]==='whoami'?'A visitor with excellent taste (and probably a fondness for short stories).':'Jerónimo. Teaches English, writes, draws, dissects short stories, does not code.';
+        return cmd==='whoami'?'A visitor with excellent taste (and probably better drafts than mine).':'Jerónimo. Teaches English, writes badly despite 331+ spreadsheets, draws, does not code.';
       case 'code':return 'jeronimo: command not found';
+      case 'pwd':return '/home/jeronimo/still-cant-code';
       case 'theme':flip();return 'Done. I think.';
-      case 'art':if(window.askMode)window.askMode();return '';
+      case 'art':if(window.askMode)window.askMode();return 'Psst — you can also just click my ASCII face above.';
       case 'sudo':return 'Nice try. I don’t know what that does either.';
+      case 'rm':return 'Whoa there. I definitely don’t know how to undo that.';
       case 'python':case 'node':case 'git':case 'vim':return 'I’ve heard of it.';
       case 'hello':case 'hi':case 'hola':return 'Hi! Type help if you’re lost. I usually am.';
       case 'exit':case 'quit':setTimeout(function(){location.href='index.html'},600);return 'Goodbye. Act normal.';
     }
-    return w[0]+': no idea. I told you I can’t code. Try help.';
+    return cmd+': no idea. I told you I can’t code. Try help.';
   }
 
-  input.addEventListener('keydown',function(e){
-    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
-      if(!past.length)return;e.preventDefault();
-      at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));
-      input.value=past[at]||'';return;
-    }
-    if(e.key!=='Enter')return;
-    var c=input.value.trim();input.value='';if(!c)return;
-    past.push(c);at=past.length;
+  function execCommand(raw){
+    var c=raw.trim();
+    if(!c)return;
+    past.push(c); at=past.length;
+    input.value='';
+    updateInHint();
     if(c.toLowerCase()==='clear'){log.textContent='';return}
     say(c,run(c));
     input.placeholder='';
-    input.scrollIntoView({block:'nearest'});
+  }
+
+  input.addEventListener('input',updateInHint);
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){
+      var s=suggestCmd(input.value);
+      if(s){e.preventDefault();input.value=s;updateInHint()}
+      return;
+    }
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      if(!past.length)return; e.preventDefault();
+      at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));
+      input.value=past[at]||'';
+      updateInHint();
+      return;
+    }
+    if(e.key!=='Enter')return;
+    execCommand(input.value);
+  });
+
+  $('term-run').addEventListener('click',function(){execCommand(input.value);input.focus()});
+  $('term-clear').addEventListener('click',function(){log.textContent='';input.focus()});
+  termScreen.addEventListener('click',function(e){
+    if(e.target.closest('button,a,input'))return;
+    var sel=window.getSelection&&window.getSelection().toString();
+    if(!sel)input.focus();
+  });
+  [].slice.call(document.querySelectorAll('.chip[data-cmd]')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      execCommand(btn.dataset.cmd);
+      input.focus();
+    });
+  });
+
+  function focusTerminal(){
+    var sh=$('shell');
+    if(sh)sh.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){try{input.focus({preventScroll:true})}catch(e){input.focus()}},120);
+  }
+  [].slice.call(document.querySelectorAll('a[href="#shell"]')).forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      focusTerminal();
+    });
+  });
+
+  /* Press "/" anywhere outside an input to jump straight into the terminal */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
+    var tag=(document.activeElement&&document.activeElement.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||tag==='select')return;
+    e.preventDefault();
+    focusTerminal();
   });
 })();
 </script>
-<script defer src="modes.js" data-ask="Do you want to activate artist mode?" data-yes="artist.html" data-tap="#portrait" data-event="mode_artist"></script>
+<script defer src="modes.js" data-ask="Do you want to activate artist mode?" data-yes="artist.html" data-event="mode_artist"></script>
 </body>
 </html>
