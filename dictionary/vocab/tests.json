@@ -1,0 +1,936 @@
+{
+ "low": [
+  {
+   "level": "A1",
+   "items": [
+    {
+     "stem": "___ you a student?",
+     "opts": [
+      "Am",
+      "Is",
+      "Are",
+      "Do"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "My sister ___ in a bank.",
+     "opts": [
+      "work",
+      "working",
+      "is work",
+      "works"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "I have ___ apple and a banana.",
+     "opts": [
+      "a",
+      "an",
+      "the",
+      "some"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "'What's your phone number?' '___ 351 482 7790.'",
+     "opts": [
+      "This",
+      "It",
+      "It's",
+      "Is"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "We don't have ___ milk.",
+     "opts": [
+      "a",
+      "any",
+      "some",
+      "many"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "Those are ___ books.",
+     "opts": [
+      "I",
+      "mine",
+      "my",
+      "me"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "I go to bed ___ eleven o'clock.",
+     "opts": [
+      "in",
+      "to",
+      "on",
+      "at"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "'___ does the film start?' 'At nine.'",
+     "opts": [
+      "Who",
+      "When",
+      "Where",
+      "What"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "She ___ coffee. She prefers tea.",
+     "opts": [
+      "don't like",
+      "not likes",
+      "doesn't like",
+      "isn't like"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "There ___ two chairs in the kitchen.",
+     "opts": [
+      "is",
+      "has",
+      "be",
+      "are"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "I can ___ the guitar.",
+     "opts": [
+      "plays",
+      "play",
+      "playing",
+      "to play"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "My birthday is ___ May.",
+     "opts": [
+      "by",
+      "on",
+      "at",
+      "in"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "'Is this your bag?' 'No, it's ___ bag.'",
+     "opts": [
+      "Annas'",
+      "Annas",
+      "Anna's",
+      "Anna"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "Look! The children ___ in the garden.",
+     "opts": [
+      "play",
+      "playing",
+      "are playing",
+      "plays"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "We ___ at home last night.",
+     "opts": [
+      "was",
+      "did",
+      "are",
+      "were"
+     ],
+     "a": 3
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "items": [
+    {
+     "stem": "Yesterday I ___ my grandparents.",
+     "opts": [
+      "visited",
+      "visit",
+      "visiting",
+      "was visit"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "___ you see the match on Sunday?",
+     "opts": [
+      "Did",
+      "Have",
+      "Do",
+      "Were"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "My brother is ___ than me.",
+     "opts": [
+      "tallest",
+      "taller",
+      "tall",
+      "more tall"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "It's the ___ restaurant in town.",
+     "opts": [
+      "most good",
+      "best",
+      "good",
+      "better"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "I'm ___ to buy a new phone next month.",
+     "opts": [
+      "want",
+      "go",
+      "will",
+      "going"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "How ___ money do you have?",
+     "opts": [
+      "much",
+      "lot",
+      "many",
+      "few"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "You ___ smoke in the hospital. It's not allowed.",
+     "opts": [
+      "don't have to",
+      "mustn't",
+      "aren't",
+      "needn't"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "I've never ___ sushi.",
+     "opts": [
+      "eating",
+      "eat",
+      "ate",
+      "eaten"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "He drives very ___.",
+     "opts": [
+      "care",
+      "carefully",
+      "more careful",
+      "careful"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "I'd like ___ a table for two, please.",
+     "opts": [
+      "booking",
+      "to book",
+      "book",
+      "booked"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "'I'm hungry.' 'I ___ make you a sandwich.'",
+     "opts": [
+      "do",
+      "'m",
+      "am going",
+      "'ll"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "She ___ TV when the phone rang.",
+     "opts": [
+      "was watching",
+      "watched",
+      "has watched",
+      "watches"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "There aren't ___ people here today.",
+     "opts": [
+      "many",
+      "much",
+      "a lot",
+      "any of"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "Can you turn ___ the light? It's dark.",
+     "opts": [
+      "up",
+      "in",
+      "at",
+      "on"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "I enjoy ___ to music.",
+     "opts": [
+      "listen",
+      "listening",
+      "to listen",
+      "listened"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  {
+   "level": "B1",
+   "items": [
+    {
+     "stem": "I ___ here since 2019.",
+     "opts": [
+      "lived",
+      "live",
+      "am living",
+      "have lived"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "If it rains tomorrow, we ___ at home.",
+     "opts": [
+      "'ll stay",
+      "would stay",
+      "stay",
+      "stayed"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "This bridge ___ in 1890.",
+     "opts": [
+      "is building",
+      "built",
+      "was built",
+      "has built"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "I ___ play football every weekend, but now I don't.",
+     "opts": [
+      "use to",
+      "am used to",
+      "used to",
+      "was used to"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "When we arrived, the film ___ already started.",
+     "opts": [
+      "has",
+      "was",
+      "had",
+      "did"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "If I ___ more time, I'd learn Japanese.",
+     "opts": [
+      "have",
+      "will have",
+      "had",
+      "would have"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "That's the man ___ car was stolen.",
+     "opts": [
+      "whose",
+      "which",
+      "who",
+      "that"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "She asked me where I ___.",
+     "opts": [
+      "do live",
+      "live",
+      "am living",
+      "lived"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "You ___ wear a suit. It's a casual party.",
+     "opts": [
+      "don't have to",
+      "mustn't",
+      "can't",
+      "shouldn't to"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "I haven't finished my homework ___.",
+     "opts": [
+      "yet",
+      "just",
+      "still",
+      "already"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "He's been working ___ six hours.",
+     "opts": [
+      "for",
+      "during",
+      "since",
+      "from"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "I'm looking forward ___ you.",
+     "opts": [
+      "see",
+      "seeing",
+      "to seeing",
+      "to see"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "___ it was cold, we went to the beach.",
+     "opts": [
+      "Despite",
+      "So",
+      "Although",
+      "Because"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "Could you tell me what time ___?",
+     "opts": [
+      "leaves the train",
+      "the train does leave",
+      "the train leaves",
+      "does the train leave"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "I'm not used ___ up so early.",
+     "opts": [
+      "to getting",
+      "getting",
+      "to get",
+      "get"
+     ],
+     "a": 0
+    }
+   ]
+  }
+ ],
+ "high": [
+  {
+   "level": "B1",
+   "items": [
+    {
+     "stem": "I ___ to Brazil three times.",
+     "opts": [
+      "was",
+      "went",
+      "have gone",
+      "have been"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "While I ___ dinner, I cut my finger.",
+     "opts": [
+      "was cooking",
+      "cooked",
+      "cook",
+      "have cooked"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "If you heat ice, it ___.",
+     "opts": [
+      "melted",
+      "melts",
+      "would melt",
+      "will melted"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "The car ___ every week.",
+     "opts": [
+      "is washed",
+      "washes",
+      "is washing",
+      "was wash"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "I didn't know ___ to say.",
+     "opts": [
+      "what",
+      "which",
+      "that",
+      "how"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "She's the woman ___ lives next door.",
+     "opts": [
+      "where",
+      "whose",
+      "which",
+      "who"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "He said he ___ Tom the day before.",
+     "opts": [
+      "has seen",
+      "sees",
+      "was see",
+      "had seen"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "I'm thinking ___ changing jobs.",
+     "opts": [
+      "on",
+      "about",
+      "for",
+      "to"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "This is ___ interesting book I've ever read.",
+     "opts": [
+      "most",
+      "the more",
+      "more",
+      "the most"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "We ran out ___ petrol on the motorway.",
+     "opts": [
+      "from",
+      "with",
+      "off",
+      "of"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "I'll call you as soon as I ___ home.",
+     "opts": [
+      "got",
+      "would get",
+      "will get",
+      "get"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "He's ___ tired to drive.",
+     "opts": [
+      "very",
+      "so",
+      "enough",
+      "too"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "She made me ___ the whole thing again.",
+     "opts": [
+      "do",
+      "did",
+      "doing",
+      "to do"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "'I don't like horror films.' '___ do I.'",
+     "opts": [
+      "Neither",
+      "So",
+      "Too",
+      "Either"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "We've known each other ___ we were at school.",
+     "opts": [
+      "for",
+      "from",
+      "since",
+      "during"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  {
+   "level": "B2",
+   "items": [
+    {
+     "stem": "By the time you arrive, we ___ dinner.",
+     "opts": [
+      "will have finished",
+      "have finished",
+      "will finish",
+      "finished"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "I wish I ___ that to her. It was unkind.",
+     "opts": [
+      "wouldn't say",
+      "hadn't said",
+      "didn't say",
+      "haven't said"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "If I had left earlier, I ___ the train.",
+     "opts": [
+      "caught",
+      "had caught",
+      "would have caught",
+      "would catch"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "She ___ have left already. Her coat is still here.",
+     "opts": [
+      "needn't",
+      "can't",
+      "mustn't",
+      "shouldn't"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "I'd rather you ___ smoke in the house.",
+     "opts": [
+      "won't",
+      "don't",
+      "not",
+      "didn't"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "He denied ___ the money.",
+     "opts": [
+      "that take",
+      "taking",
+      "take",
+      "to take"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "I'm having my car ___ tomorrow.",
+     "opts": [
+      "repair",
+      "repaired",
+      "to repair",
+      "repairing"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "___ having little experience, she got the job.",
+     "opts": [
+      "Despite",
+      "Although",
+      "Even",
+      "However"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "The meeting has been called ___ because the manager is ill.",
+     "opts": [
+      "up",
+      "off",
+      "down",
+      "out"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "It's time we ___ home.",
+     "opts": [
+      "go",
+      "went",
+      "going",
+      "will go"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "He is said ___ very rich.",
+     "opts": [
+      "that he is",
+      "be",
+      "to be",
+      "being"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "I ___ for two hours when she finally called.",
+     "opts": [
+      "have been waiting",
+      "wait",
+      "had been waiting",
+      "have waited"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "It was ___ a boring film that we left halfway through.",
+     "opts": [
+      "so",
+      "such",
+      "very",
+      "too"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "Our flight was delayed, so we ended up ___ at the airport for hours.",
+     "opts": [
+      "waited",
+      "wait",
+      "to wait",
+      "waiting"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "The more you practise, ___ you'll become.",
+     "opts": [
+      "most confident",
+      "more confident",
+      "the more confident",
+      "the most confident"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  {
+   "level": "C1",
+   "items": [
+    {
+     "stem": "Hardly ___ the house when it started to rain.",
+     "opts": [
+      "had I left",
+      "I had left",
+      "I left",
+      "did I leave"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "___ the bad weather, the match would have been played.",
+     "opts": [
+      "Unless",
+      "Without that",
+      "But for",
+      "Despite"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "Had I known about the strike, I ___ a different route.",
+     "opts": [
+      "had taken",
+      "would take",
+      "took",
+      "would have taken"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "You ___ have bought me a present! It's lovely, but it really wasn't necessary.",
+     "opts": [
+      "couldn't",
+      "needn't",
+      "wouldn't",
+      "mustn't"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "The proposal was met ___ fierce opposition.",
+     "opts": [
+      "by",
+      "with",
+      "from",
+      "of"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "He was on the ___ of giving up when he finally found a job.",
+     "opts": [
+      "verge",
+      "border",
+      "limit",
+      "margin"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "Should you ___ any problems, please call reception.",
+     "opts": [
+      "had",
+      "to have",
+      "having",
+      "have"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "She really takes ___ her mother: same eyes, same laugh.",
+     "opts": [
+      "over",
+      "after",
+      "up",
+      "on"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "We were made ___ for over an hour.",
+     "opts": [
+      "waiting",
+      "wait",
+      "to wait",
+      "waited"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "His story doesn't ___ up. There are too many contradictions.",
+     "opts": [
+      "sum",
+      "make",
+      "add",
+      "put"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "I object ___ being treated like a child.",
+     "opts": [
+      "at",
+      "to",
+      "against",
+      "for"
+     ],
+     "a": 1
+    },
+    {
+     "stem": "Under no circumstances ___ leave the building.",
+     "opts": [
+      "must not you",
+      "you must",
+      "should you",
+      "you should"
+     ],
+     "a": 2
+    },
+    {
+     "stem": "She ___ have been more helpful. She did everything she could.",
+     "opts": [
+      "shouldn't",
+      "mustn't",
+      "can't",
+      "couldn't"
+     ],
+     "a": 3
+    },
+    {
+     "stem": "The CEO's resignation took everyone ___ surprise.",
+     "opts": [
+      "by",
+      "at",
+      "in",
+      "with"
+     ],
+     "a": 0
+    },
+    {
+     "stem": "___ the company to close, hundreds of jobs would be lost.",
+     "opts": [
+      "If",
+      "Had",
+      "Were",
+      "Should"
+     ],
+     "a": 2
+    }
+   ]
+  }
+ ]
+}

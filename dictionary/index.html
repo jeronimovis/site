@@ -171,6 +171,7 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
 @media(max-width:34rem){.wrap{padding-left:1.1rem;padding-right:1.9rem}.bar{gap:.75rem}ol>li{padding-left:2.1rem}}
 @media print{header,.acts,#tab,footer,.jump,#toast{display:none!important}}
 </style>
+<link rel="stylesheet" href="learn.css">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -178,7 +179,7 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
   <form id="f" role="search"><input id="q" type="search" placeholder="Look up a word" aria-label="Look up a word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="list"><ul id="list" role="listbox" hidden></ul></form>
   <a href="#~highlights">Highlights</a>
   <button id="theme"></button>
-</div><div class="wrap tabs"><button id="m-dict" aria-pressed="true">Dictionary</button><button id="m-syn" aria-pressed="false">Synonyms</button></div></header>
+</div><div class="wrap tabs"><button id="m-dict" aria-pressed="true">Dictionary</button><button id="m-syn" aria-pressed="false">Synonyms</button><button id="m-vocab" aria-pressed="false">Vocabulary</button><button id="m-games" aria-pressed="false">Games</button></div></header>
 <main class="wrap" id="main"><p style="margin-top:3rem"><i>Opening the dictionary…</i></p></main>
 <nav id="az" aria-label="Go to a letter"></nav>
 <div class="wrap"><footer><span>Definitions: WordNet 3.1 © Princeton University. Spanish: Wikcionario and the Multilingual Central Repository. <a href="LICENCES.txt">Licences</a></span><span id="off"></span></footer></div>
@@ -186,6 +187,7 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
 <div id="menu" role="menu" hidden></div>
 <dialog id="ask" aria-labelledby="askh"><h2 id="askh">Add Spanish?</h2><p id="askp"></p><progress id="askbar" max="1" value="0" hidden></progress><div class="acts"><button class="btn" id="askyes">Download</button><button class="btn" id="askno">Not now</button></div></dialog>
 <div id="toast" role="status" hidden></div>
+<script src="learn.js"></script>
 <script>
 'use strict';
 const PER=1000, POS={n:'noun',v:'verb',a:'adjective',r:'adverb'};
@@ -199,7 +201,7 @@ const ICONS={
   light:icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'),
   sepia:icon('<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5v13"/>'),
   dark:icon('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>')};
-let mode='dict'; // 'syn' shows only synonyms; its links start with #syn:
+let mode='dict'; // 'syn' shows only synonyms; its links start with #syn: ; 'vocab' and 'games' are in learn.js
 const link=(w,l,m=mode)=>'#'+(m==='syn'?'syn:':'')+(l==='es'?'es:':'')+encodeURIComponent(w);
 const wordLink=(w,l='en')=>{const i=l==='es'?es.at.get(w.toLowerCase()):at.get(w.toLowerCase());return i===undefined?esc(w):`<a href="${esc(link(w,l))}" data-w="${esc(w)}" data-l="${l}"${l==='es'?' lang="es"':''}>${esc(w)}</a>`};
 const nameOf=k=>k.replace(/^es:/,''),linkOf=(k,m)=>k.startsWith('es:')?link(nameOf(k),'es',m):link(k,'en',m);
@@ -345,19 +347,21 @@ const words_html=(t,r)=>tokens(t).map((x,i)=>`<span data-i="${i}"${marked(r,i)?'
 
 /* ---- pages ---- */
 let cur=null,turn=0;
-function paintMode(){$('m-dict').setAttribute('aria-pressed',String(mode==='dict'));$('m-syn').setAttribute('aria-pressed',String(mode==='syn'));$('q').placeholder=mode==='syn'?'Find synonyms':'Look up a word'}
+function paintMode(){for(const m of ['dict','syn','vocab','games'])$('m-'+m).setAttribute('aria-pressed',String(mode===m));$('q').placeholder=mode==='syn'?'Find synonyms':'Look up a word'}
 function setMode(m){if(m===mode)return;const c=cur;mode=m;paintMode();if(c)location.hash=link(c.w,c.lang);else if(!location.hash.slice(1))home();else location.hash=''}
 $('m-dict').onclick=()=>setMode('dict');$('m-syn').onclick=()=>setMode('syn');
+for(const m of ['vocab','games'])$('m-'+m).onclick=()=>{location.hash='~'+m};
 async function route(){
-  closeMenu();hideList();
+  closeMenu();hideList();learn.leave();
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
   const t=++turn;
   $('tab').hidden=true;cur=null;$('q').value='';
-  if(h)mode=h.startsWith('syn:')?'syn':'dict';
+  if(h)mode=learn.mode(h)||(h.startsWith('syn:')?'syn':'dict');else if(mode!=='syn')mode='dict';
   if(mode==='syn')h=h.replace(/^syn:/,'');
   paintMode();
   if(!h){home();return}
   if(h==='~highlights'){notebook();return}
+  if(learn.mode(h)){await learn.show(h,t);return}
   if(h.startsWith('es:')){
     const w=h.slice(3);
     if(!es.on){main.innerHTML=spread(`<h1>${esc(w)}</h1>`,`<p>This is a page of the Spanish part, which is not on this device yet.</p><div class="acts"><button class="btn" id="addes">Add Spanish</button></div>`);document.title=w+' · aheadword';ask(`“${w}” is in the Spanish part.`,route);return}
@@ -366,7 +370,7 @@ async function route(){
     scrollTo(0,0);return;
   }
   const i=at.has(h.toLowerCase())?at.get(h.toLowerCase()):find(h);
-  if(i<0){missing(h);return}
+  if(i<0){if(mode==='syn'||!await learn.word(h,t))missing(h);return}
   try{const e=await entry(i);if(mode==='syn'&&!nearBy)await script('data/near.js');if(t===turn)mode==='syn'?showSyn(i,e,'en'):show(i,e)}
   catch{if(t===turn)main.innerHTML=spread(`<h1>${esc(words[i])}</h1>`,`<p>This page has not been saved on your device yet. Connect to the internet and try again.</p>`)}
   scrollTo(0,0);
@@ -402,13 +406,13 @@ function show(i,[ipa,senses],lang='en',english){
   const same=E?[]:[...new Set(group.flatMap(g=>g.s.flatMap(x=>x.d[3]||[])))];
   main.innerHTML=headHtml(i,L,lang)+spread(`${titleHtml(i,L,lang)}${ipaHtml(ipa,w)}
 <div class="acts">${senses.length?'<button class="btn" id="pic">Send as picture</button>':''}${E?'':'<button class="btn" id="tr" aria-pressed="false">Translate</button>'}</div>
-<div id="trbox"></div>
+<div id="trbox"></div>${E?'':'<div id="simple"></div>'}
 ${!E&&es.on&&es.at.has(key)?`<p class="jump">also a Spanish word: <a href="${esc(link(es.words[es.at.get(key)],'es'))}">${esc(es.words[es.at.get(key)])}</a></p>`:''}
 ${from.length?`<p class="jump">also a form of ${from.map(b=>`<a href="${esc(link(b))}">${esc(b)}</a>`).join(' ')}</p>`:''}
 ${group.length>1?`<p class="jump">${group.map(g=>`<a href="#" data-jump="${g.p}">${PL[g.p]} ${g.s.length}</a>`).join('')}</p>`:''}
 ${english?`<section class="en"><h2>in English</h2><ol>${english.map(([a,b])=>`<li><span class="big">${a.split(', ').map(x=>wordLink(x)).join(', ')}</span><small>${esc(b)}</small></li>`).join('')}</ol></section>`:''}
 ${same.length?`<section class="d-only"><h2>synonyms</h2><p class="big" style="margin:0">${same.slice(0,10).map(x=>wordLink(x)).join(', ')}</p><p class="jump" style="margin-top:.7rem"><a href="${esc(link(w,lang,'syn'))}">By meaning</a></p></section>`:''}`,`${group.map(g=>`<section id="p-${g.p}"${E?' lang="es"':''}><h2>${PL[g.p]}</h2><ol>${g.s.map(({id,k,d})=>`<li data-id="${id}"><button class="num" aria-label="Meaning ${k}, open menu">${k}</button><div class="txt"><p class="def" data-b="0">${d[7]?`<i>(${esc(d[7])})</i> `:''}${words_html(d[1],m[id+'.0']?.r)}</p>${exHtml({id,d})}</div>${rel('same as',d[3])}${rel('opposite',d[4])}${rel('a kind of',d[5])}${rel('for example',d[6])}</li>`).join('')}</ol></section>`).join('')}`,nearHtml(i,L,lang));
-  settle(i,E);remember(E?key:w);
+  settle(i,E);remember(E?key:w);if(!E)learn.simple(w);
 }
 function ipaList(ipa){return !ipa?[]:typeof ipa==='string'?[['',ipa]]:ipa}
 function ipaHtml(ipa,w){
@@ -557,7 +561,7 @@ $('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button aria-label="
 $('az').onclick=e=>{const b=e.target.closest('button');if(!b)return;const E=cur?.lang==='es',c=b.textContent.toLowerCase(),L=E?es.words:words,i=prefix(c,E?es.keys:keys);b.blur();location.hash=link(L[i],E?'es':'en')};
 function letter(c){for(const b of $('az').children)b.textContent.toLowerCase()===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')}
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('ask').open||!$('menu').hidden||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('ask').open||!$('menu').hidden||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||learn.key(e))return;
   if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&cur&&!e.shiftKey){const L=cur.lang==='es'?es.words:words,w=L[cur.i+(e.key==='ArrowRight'?1:-1)];if(w){e.preventDefault();location.hash=link(w,cur.lang)}return}
   if(/^\p{L}$/u.test(e.key)){$('q').focus();return} // the letter lands in the search box
   const p=main.querySelector('.rp');if(!wide.matches||!p||e.target.closest?.('.rp,.lpc,.near')&&e.target!==p&&e.key===' ')return;
@@ -705,7 +709,7 @@ async function offline(){
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
   try{
     await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-    await moveIn();
+    await moveIn();await learn.keep().catch(()=>{});
     const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js','data/near.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
     const have=new Set((await c.keys()).map(r=>r.url)),todo=all.filter(u=>!have.has(new URL(u,location.href).href)),off=$('off');
     if(es.on){const e=await caches.open(ES_CACHE),k=new Set((await e.keys()).map(r=>r.url));for(const u of ES_FILES())if(!k.has(new URL(u,location.href).href))await e.add(u)} // files added since it was downloaded

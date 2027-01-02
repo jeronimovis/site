@@ -1,7 +1,8 @@
 /* Page files: newest from the network, saved copy when offline. Dictionary data: saved copy first.
+   Word lists, tests and games (vocab/) count as page files.
    If the files in data/ or es/ ever change, raise the number in DATA or ES here and in index.html. */
 const SHELL='headword-shell-1',DATA='headword-data-1',ES='headword-es-1';
-const FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','LICENCES.txt','fonts/oldstandard.woff2','fonts/oldstandard-bold.woff2','fonts/oldstandard-italic.woff2','fonts/garamond.woff2','fonts/garamond-italic.woff2'];
+const FILES=['./','learn.js','learn.css','manifest.webmanifest','icon-192.png','icon-512.png','LICENCES.txt','fonts/oldstandard.woff2','fonts/oldstandard-bold.woff2','fonts/oldstandard-italic.woff2','fonts/garamond.woff2','fonts/garamond-italic.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('headword-')&&n!==SHELL&&n!==DATA&&n!==ES).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

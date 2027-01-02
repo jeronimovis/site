@@ -14,6 +14,9 @@ A free English dictionary that looks like a book: 147,478 words and phrases, wit
 - Has a separate book of synonyms, arranged by meaning
 - Keeps your highlights on your device
 - Sends any entry as a picture
+- Has vocabulary by level, A1 to C1: pick a category, then show easier or harder words
+- Has two optional level tests, for students who don't know their level or want to check it
+- Has seven word games for each level
 - Adds Spanish if you want it (about 7 MB to download)
 - Works offline once it has been saved, and can be installed like an app
 - Has light, sepia and dark themes
@@ -30,10 +33,18 @@ If you publish a copy, delete the `cloud.umami.is` line near the top of `index.h
 |---|---|
 | `index.html` | The whole dictionary page: design and code |
 | `data/` | English entries, a thousand to a file |
+| `learn.js`, `learn.css` | Vocabulary, level tests and games |
+| `vocab/` | Word lists, game clues and test questions, as plain text |
 | `es/` | The optional Spanish part |
 | `fonts/` | Old Standard TT and EB Garamond |
 | `sw.js` | Offline use |
 | `LICENCES.txt` | Licences of the data and fonts |
+
+## Changing the word lists
+
+Edit or replace the `.tsv` files in `vocab/`, then run `python vocab/check.py`, which reports any mistakes. The page reads the files as they are.
+
+At A1 and A2 the games use the vocabulary definitions as clues, because the clues in `games-a1.tsv` and `games-a2.tsv` are harder than the words. When those clues are easy enough, take the level out of `PLAIN_CLUES` near the top of `learn.js`.
 
 ## Licence
 
