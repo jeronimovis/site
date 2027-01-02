@@ -117,7 +117,55 @@ progress::-webkit-progress-bar{background:none}progress::-webkit-progress-value{
 .note{border-top:1px solid var(--hair);padding:1.1rem 0;margin:0}
 .note h3{font:700 1.5rem/1.1 "Old Standard",Georgia,serif;margin:0 0 .3rem}
 footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;font-size:1rem;color:var(--soft);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.near,#az,.d-only{display:none}
 [hidden]{display:none!important}
+/* ---- a wide window opens the book flat: two facing pages, each with its own scroll ---- */
+:root{--desk:#e7e7e5}:root[data-theme=sepia]{--desk:#dfcda6}:root[data-theme=dark]{--desk:#050505}
+@media screen and (min-width:62.5rem) and (min-height:34rem){
+  html,body{height:100%;overflow:clip}
+  body{background:var(--desk);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,86rem) 2.1rem;justify-content:center;padding:0 1.5rem 0 2rem;column-gap:0}
+  body>*{grid-column:1}
+  header{position:relative;background:none;display:flex;align-items:center;gap:2.2rem;padding:.35rem 0}
+  header .wrap{max-width:none;margin:0;padding:0}
+  header .bar{flex:1;order:2}header .tabs{padding:0}
+  #q{background:none}
+  #list{background:var(--paper)}
+  main.wrap{max-width:none;width:100%;margin:0;padding:0;background:var(--paper);border:1.5px solid var(--ink);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);min-height:0;position:relative}
+  main::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:5rem;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,rgb(0 0 0/.09) 49%,rgb(0 0 0/.2) 50%,rgb(0 0 0/.09) 51%,transparent)}
+  :root[data-theme=dark] main::after{background:linear-gradient(90deg,transparent,rgb(0 0 0/.5) 49%,#000 50%,rgb(0 0 0/.5) 51%,transparent)}
+  .head{grid-column:1/3;margin:1.1rem 2.75rem 0;border-top:0;border-bottom:3px double var(--ink);font-size:1.15rem}
+  .head>span:nth-child(2){transform:translateX(calc(-50% - 2.6rem))}
+  .rp:has(>.blank){display:grid;place-items:center}.blank .keys{font-size:1.5rem;line-height:1.5;text-align:center;max-width:24rem;margin:0;text-wrap:balance}
+  .lp,.rp{grid-row:2;min-height:0;min-width:0}
+  .lp{display:flex}
+  .lpc,.rp{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--hair) transparent;scroll-padding:1.2rem}
+  .lpc{flex:1;min-width:0;padding:1.9rem 3rem 2rem 2.75rem;container-type:inline-size}
+  .rp{padding:1.9rem 2.75rem 2.5rem 3rem}
+  .rp:focus-visible{outline-offset:-4px}
+  .rp>:first-child,.rp>section:first-child h2{margin-top:0}
+  .lpc h1{margin-top:0;font-size:clamp(1.7rem,calc(178cqw/var(--n,9)),5.25rem)}
+  .lpc .title h1{font-size:clamp(3rem,20cqw,6.25rem)}
+  .title{min-height:100%;padding:0}
+  .m-only{display:none!important}.d-only{display:block}
+  #az{display:flex;flex-direction:column;grid-column:2;grid-row:2;padding:1rem 0}
+  #az button{flex:1;min-height:0;font:700 .95rem/1 "Old Standard",Georgia,serif;border:1px solid transparent;border-left:0;border-radius:0 .45rem .45rem 0;display:grid;place-items:center}
+  #az button:hover{background:var(--paper);border-color:var(--ink)}
+  #az button[aria-current]{background:var(--ink);color:var(--paper)}
+  #tab{display:none}
+  body>.wrap:has(footer){max-width:none;margin:0;padding:0}
+  footer{border:0;margin:0;padding:.55rem 0;font-size:.95rem;color:var(--ink)}
+  .keys{margin-top:2.6rem;color:var(--soft);font-style:italic}
+  .rp .last{columns:2;column-gap:2rem;margin:0 0 1rem;padding:0;list-style:none}
+  .rp .last li{padding:.2rem 0;margin:0}
+  .lpc .jump{line-height:1.7}
+}
+@media screen and (min-width:78rem) and (min-height:34rem){
+  .near{display:block;flex:none;width:11.5rem;overflow:auto;scrollbar-width:none;padding:1.9rem 1rem 2rem 2.75rem;border-right:1px solid var(--hair);font-size:1.02rem;line-height:1.3;overscroll-behavior:contain}
+  .near a{display:block;text-decoration:none;padding:.28rem 0;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .near a:hover{color:var(--ink);text-decoration:underline}
+  .near a[aria-current]{color:var(--ink);font-weight:700}
+  .lpc{padding-left:2rem}
+}
 @media(max-width:34rem){.wrap{padding-left:1.1rem;padding-right:1.9rem}.bar{gap:.75rem}ol>li{padding-left:2.1rem}}
 @media print{header,.acts,#tab,footer,.jump,#toast{display:none!important}}
 </style>
@@ -130,6 +178,7 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
   <button id="theme"></button>
 </div><div class="wrap tabs"><button id="m-dict" aria-pressed="true">Dictionary</button><button id="m-syn" aria-pressed="false">Synonyms</button></div></header>
 <main class="wrap" id="main"><p style="margin-top:3rem"><i>Opening the dictionary…</i></p></main>
+<nav id="az" aria-label="Go to a letter"></nav>
 <div class="wrap"><footer><span>Definitions: WordNet 3.1 © Princeton University. Spanish: Wikcionario and the Multilingual Central Repository. <a href="LICENCES.txt">Licences</a></span><span id="off"></span></footer></div>
 <div id="tab" aria-hidden="true" hidden></div>
 <div id="menu" role="menu" hidden></div>
@@ -309,19 +358,24 @@ async function route(){
   if(h==='~highlights'){notebook();return}
   if(h.startsWith('es:')){
     const w=h.slice(3);
-    if(!es.on){main.innerHTML=`<h1>${esc(w)}</h1><p>This is a page of the Spanish part, which is not on this device yet.</p><div class="acts"><button class="btn" id="addes">Add Spanish</button></div>`;document.title=w+' · Headword';ask(`“${w}” is in the Spanish part.`,route);return}
+    if(!es.on){main.innerHTML=spread(`<h1>${esc(w)}</h1>`,`<p>This is a page of the Spanish part, which is not on this device yet.</p><div class="acts"><button class="btn" id="addes">Add Spanish</button></div>`);document.title=w+' · Headword';ask(`“${w}” is in the Spanish part.`,route);return}
     try{await spanish();const i=findEs(w);if(t!==turn)return;if(i<0){missing(w);return}const e=await entryEs(i);if(t===turn)mode==='syn'?showSyn(i,[0,e[0]],'es'):show(i,[0,e[0]],'es',e[1])}
-    catch{if(t===turn)main.innerHTML=`<h1>${esc(w)}</h1><p>This page did not open. Connect to the internet and try again.</p>`}
+    catch{if(t===turn)main.innerHTML=spread(`<h1>${esc(w)}</h1>`,`<p>This page did not open. Connect to the internet and try again.</p>`)}
     scrollTo(0,0);return;
   }
   const i=at.has(h.toLowerCase())?at.get(h.toLowerCase()):find(h);
   if(i<0){missing(h);return}
   try{const e=await entry(i);if(mode==='syn'&&!nearBy)await script('data/near.js');if(t===turn)mode==='syn'?showSyn(i,e,'en'):show(i,e)}
-  catch{if(t===turn)main.innerHTML=`<h1>${esc(words[i])}</h1><p>This page has not been saved on your device yet. Connect to the internet and try again.</p>`}
+  catch{if(t===turn)main.innerHTML=spread(`<h1>${esc(words[i])}</h1>`,`<p>This page has not been saved on your device yet. Connect to the internet and try again.</p>`)}
   scrollTo(0,0);
 }
-const headHtml=(i,L,lang)=>`<nav class="head" aria-label="Neighbouring words">${i?`<a href="${esc(link(L[i-1],lang))}" aria-label="Previous word: ${esc(L[i-1])}">${esc(L[i-1])}</a>`:'<span></span>'}<span>${(i+1).toLocaleString('en-GB')}</span>${i<L.length-1?`<a href="${esc(link(L[i+1],lang))}" aria-label="Next word: ${esc(L[i+1])}">${esc(L[i+1])}</a>`:'<span></span>'}</nav>
-<h1${L[i].length>12?' class="long"':''}${lang==='es'?' lang="es"':''}><button class="hw" aria-haspopup="menu">${esc(L[i])}</button></h1>`;
+/* left page, right page; on a phone they simply follow each other */
+const spread=(l,r,side='')=>`<div class="lp">${side}<div class="lpc">${l}</div></div><div class="rp" tabindex="-1">${r}</div>`;
+const longest=w=>Math.max(...w.split(/[ -]/).map(x=>x.length),5);
+const nearHtml=(i,L,lang)=>{let h='';for(let j=Math.max(0,i-24);j<=Math.min(L.length-1,i+24);j++)h+=`<a href="${esc(link(L[j],lang))}"${j===i?' aria-current="page"':''}>${esc(L[j])}</a>`;return `<nav class="near" aria-label="Words nearby">${h}</nav>`};
+function settle(i,E){tabFor(i,E);const n=main.querySelector('.near'),a=n?.querySelector('[aria-current]');if(a)n.scrollTop=a.offsetTop-n.offsetTop-n.clientHeight/2;letter(E?es.keys[i][0]:keys[i][0])}
+const headHtml=(i,L,lang)=>`<nav class="head" aria-label="Neighbouring words">${i?`<a href="${esc(link(L[i-1],lang))}" aria-label="Previous word: ${esc(L[i-1])}">${esc(L[i-1])}</a>`:'<span></span>'}<span>${(i+1).toLocaleString('en-GB')}</span>${i<L.length-1?`<a href="${esc(link(L[i+1],lang))}" aria-label="Next word: ${esc(L[i+1])}">${esc(L[i+1])}</a>`:'<span></span>'}</nav>`;
+const titleHtml=(i,L,lang)=>`<h1 style="--n:${longest(L[i])}"${L[i].length>12?' class="long"':''}${lang==='es'?' lang="es"':''}><button class="hw" aria-haspopup="menu">${esc(L[i])}</button></h1>`;
 const grouped=senses=>{const n={},g=[];senses.forEach((s,j)=>{n[s[0]]=(n[s[0]]||0)+1;let x=g.find(x=>x.p===s[0]);if(!x)g.push(x={p:s[0],s:[]});x.s.push({id:s[0]+n[s[0]],k:n[s[0]],d:s,j})});return g};
 const remember=k=>store.set('recent',[k,...store.get('recent',[]).filter(x=>x!==k)].slice(0,8));
 /* only the synonyms, grouped by meaning with a short hint */
@@ -332,8 +386,8 @@ function showSyn(i,[ipa,senses],lang){
   if(E)for(const [p,a,en] of es.syn?.[i]||[])add(p,{a:a.split('|'),c:[],o:[],h:en});
   else for(const g of cur.group)for(const s of g.s){const a=s.d[3]||[],c=(nearBy?.[i]?.[s.j]||'').split('|').filter(Boolean);if(a.length||c.length)add(g.p,{a,c,o:s.d[4]||[],h:s.d[1],id:s.id})}
   const ps=[...new Set(rows.map(r=>r.p))],li=l=>l.map(x=>wordLink(x,lang)).join(', ');
-  main.innerHTML=headHtml(i,L,lang)+ipaHtml(ipa,w)+(rows.length?ps.map(p=>`<section class="syn" id="p-${p}"><h2${E?' lang="es"':''}>${PL[p]}</h2><ol>${rows.filter(r=>r.p===p).map((r,n)=>`<li${r.id?` data-id="${r.id}"`:''}><span class="num">${n+1}</span>${r.a.length?`<div class="big">${li(r.a)}</div>`:''}<small>${esc(r.h)}</small>${r.c.length?`<p class="rel"><i>close to</i>${li(r.c)}</p>`:''}${r.o.length?`<p class="rel"><i>opposite</i>${li(r.o)}</p>`:''}</li>`).join('')}</ol></section>`).join(''):`<p style="margin-top:1.6rem">There are no synonyms listed for this word. <a href="${esc(link(w,lang,'dict'))}">See its full entry</a></p>`);
-  tabFor(i,E);remember(key.startsWith('es:')?key:w);
+  main.innerHTML=headHtml(i,L,lang)+spread(titleHtml(i,L,lang)+ipaHtml(ipa,w),rows.length?ps.map(p=>`<section class="syn" id="p-${p}"><h2${E?' lang="es"':''}>${PL[p]}</h2><ol>${rows.filter(r=>r.p===p).map((r,n)=>`<li${r.id?` data-id="${r.id}"`:''}><span class="num">${n+1}</span>${r.a.length?`<div class="big">${li(r.a)}</div>`:''}<small>${esc(r.h)}</small>${r.c.length?`<p class="rel"><i>close to</i>${li(r.c)}</p>`:''}${r.o.length?`<p class="rel"><i>opposite</i>${li(r.o)}</p>`:''}</li>`).join('')}</ol></section>`).join(''):`<p style="margin-top:1.6rem">There are no synonyms listed for this word. <a href="${esc(link(w,lang,'dict'))}">See its full entry</a></p>`,nearHtml(i,L,lang));
+  settle(i,E);remember(key.startsWith('es:')?key:w);
 }
 function tabFor(i,E){const c=(E?es.keys:keys)[i][0]||'a',tab=$('tab'),q=/[a-z]/.test(c)?c.charCodeAt(0)-97:0;tab.textContent=c.toUpperCase();tab.style.top=`calc(8.5rem + (100vh - 12.5rem)*${q/25})`;tab.hidden=false}
 function show(i,[ipa,senses],lang='en',english){
@@ -343,15 +397,16 @@ function show(i,[ipa,senses],lang='en',english){
   const m=marks[key]||{},rel=(l,a)=>a?.length?`<p class="rel"><i>${l}</i>${a.map(x=>`<a href="${esc(link(x))}" data-w="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>`:'';
   const from=E?[]:bases(key).filter(b=>irregular.get(key)?.includes(b));
   const exHtml=({id,d})=>{const a=(d[2]||[]).map((x,j)=>({own:E||uses(x,w),h:`<p class="ex" data-b="${j+1}">${words_html(x,m[id+'.'+(j+1)]?.r)}</p>`}));cur.own.set(id,a.map(x=>x.own));const o=a.filter(x=>x.own),s=a.filter(x=>!x.own);return o.map(x=>x.h).join('')+(s.length?'<p class="with">with a synonym</p>'+s.map(x=>x.h).join(''):'')};
-  main.innerHTML=`${headHtml(i,L,lang)}${ipaHtml(ipa,w)}
+  const same=E?[]:[...new Set(group.flatMap(g=>g.s.flatMap(x=>x.d[3]||[])))];
+  main.innerHTML=headHtml(i,L,lang)+spread(`${titleHtml(i,L,lang)}${ipaHtml(ipa,w)}
 <div class="acts">${senses.length?'<button class="btn" id="pic">Send as picture</button>':''}${E?'':'<button class="btn" id="tr" aria-pressed="false">Translate</button>'}</div>
 <div id="trbox"></div>
 ${!E&&es.on&&es.at.has(key)?`<p class="jump">also a Spanish word: <a href="${esc(link(es.words[es.at.get(key)],'es'))}">${esc(es.words[es.at.get(key)])}</a></p>`:''}
 ${from.length?`<p class="jump">also a form of ${from.map(b=>`<a href="${esc(link(b))}">${esc(b)}</a>`).join(' ')}</p>`:''}
 ${group.length>1?`<p class="jump">${group.map(g=>`<a href="#" data-jump="${g.p}">${PL[g.p]} ${g.s.length}</a>`).join('')}</p>`:''}
 ${english?`<section class="en"><h2>in English</h2><ol>${english.map(([a,b])=>`<li><span class="big">${a.split(', ').map(x=>wordLink(x)).join(', ')}</span><small>${esc(b)}</small></li>`).join('')}</ol></section>`:''}
-${group.map(g=>`<section id="p-${g.p}"${E?' lang="es"':''}><h2>${PL[g.p]}</h2><ol>${g.s.map(({id,k,d})=>`<li data-id="${id}"><button class="num" aria-label="Meaning ${k}, open menu">${k}</button><div class="txt"><p class="def" data-b="0">${d[7]?`<i>(${esc(d[7])})</i> `:''}${words_html(d[1],m[id+'.0']?.r)}</p>${exHtml({id,d})}</div>${rel('same as',d[3])}${rel('opposite',d[4])}${rel('a kind of',d[5])}${rel('for example',d[6])}</li>`).join('')}</ol></section>`).join('')}`;
-  tabFor(i,E);remember(E?key:w);
+${same.length?`<section class="d-only"><h2>synonyms</h2><p class="big" style="margin:0">${same.slice(0,10).map(x=>wordLink(x)).join(', ')}</p><p class="jump" style="margin-top:.7rem"><a href="${esc(link(w,lang,'syn'))}">By meaning</a></p></section>`:''}`,`${group.map(g=>`<section id="p-${g.p}"${E?' lang="es"':''}><h2>${PL[g.p]}</h2><ol>${g.s.map(({id,k,d})=>`<li data-id="${id}"><button class="num" aria-label="Meaning ${k}, open menu">${k}</button><div class="txt"><p class="def" data-b="0">${d[7]?`<i>(${esc(d[7])})</i> `:''}${words_html(d[1],m[id+'.0']?.r)}</p>${exHtml({id,d})}</div>${rel('same as',d[3])}${rel('opposite',d[4])}${rel('a kind of',d[5])}${rel('for example',d[6])}</li>`).join('')}</ol></section>`).join('')}`,nearHtml(i,L,lang));
+  settle(i,E);remember(E?key:w);
 }
 function ipaList(ipa){return !ipa?[]:typeof ipa==='string'?[['',ipa]]:ipa}
 function ipaHtml(ipa,w){
@@ -359,15 +414,16 @@ function ipaHtml(ipa,w){
 function home(){
   document.title='Headword, a dictionary of English';
   const r=store.get('recent',[]);
-  main.innerHTML=`<div class="title"><h1>Headword</h1><p class="sub">${mode==='syn'?'a book of synonyms':'a dictionary of English'}</p><div class="rule"></div><p>${words.length.toLocaleString('en-GB')} words and phrases</p><div class="acts mid"><button class="btn" id="open">Open at any page</button>${installer?'<button class="btn" id="install">Install on this device</button>':''}</div>${r.length?`<p class="recent" style="margin-top:2rem"><i>Last looked up</i><br>${r.map(w=>`<a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a>`).join(' ')}</p>`:''}<p style="margin-top:1.4rem">${es.on?'Spanish is on this device. <button class="txtbtn" id="rmes">Remove it</button>':`<button class="txtbtn" id="addes">Add Spanish</button> (${ES_SIZE})`}</p></div>`;
+  const hl=Object.entries(marks).reverse().slice(0,4);
+  main.innerHTML=spread(`<div class="title"><h1>Headword</h1><p class="sub">${mode==='syn'?'a book of synonyms':'a dictionary of English'}</p><div class="rule"></div><p>${words.length.toLocaleString('en-GB')} words and phrases</p><div class="acts mid"><button class="btn" id="open">Open at any page</button>${installer?'<button class="btn" id="install">Install on this device</button>':''}</div>${r.length?`<p class="recent m-only" style="margin-top:2rem"><i>Last looked up</i><br>${r.map(w=>`<a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a>`).join(' ')}</p>`:''}<p style="margin-top:1.4rem">${es.on?'Spanish is on this device. <button class="txtbtn" id="rmes">Remove it</button>':`<button class="txtbtn" id="addes">Add Spanish</button> (${ES_SIZE})`}</p></div>`,`<div class="d-only${r.length||hl.length?'':' blank'}">${r.length?`<h2>last looked up</h2><ul class="last">${r.map(w=>`<li class="big"><a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a></li>`).join('')}</ul>`:''}${hl.length?`<h2>highlights</h2>${hl.map(([w,b])=>{const x=Object.values(b).at(-1);return `<div class="note"><h3><a href="${esc(linkOf(w,'dict'))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3><p class="def">${words_html(x.t,x.r)}</p></div>`}).join('')}`:''}<p class="keys">Start typing to look up a word. The left and right arrow keys turn to the word before or after. Right-click a word, or hold it, for its menu.</p></div>`);letter('');
 }
 function missing(h){
   document.title='Not found · Headword';const s=suggest(h);
-  main.innerHTML=`<h1 class="long">${esc(h)}</h1><p>${/^(the|an?|and|or|but|if|of|to|with|for|from|into|onto|upon|at|by|than|that|this|these|those|which|who|whom|whose|what|you|he|she|it|we|they|me|him|her|us|them|my|your|his|its|our|their|because|although|unless|since|until|during|without|against|among|between|toward|towards|should|would|could|shall|must|might|cannot)$/i.test(h)?'This dictionary covers nouns, verbs, adjectives and adverbs. It leaves out grammar words like this one.':'That word is not in this dictionary.'}</p>${s.length?`<p>Did you mean ${s.map(i=>`<a href="${esc(link(words[i]))}">${esc(words[i])}</a>`).join(', ')}?</p>`:''}${es.on?'':'<p>Is it a Spanish word? <button class="txtbtn" id="addes">Add Spanish</button></p>'}`;
+  letter('');main.innerHTML=spread(`<h1 class="long" style="--n:${longest(h)}">${esc(h)}</h1>`,`<p>${/^(the|an?|and|or|but|if|of|to|with|for|from|into|onto|upon|at|by|than|that|this|these|those|which|who|whom|whose|what|you|he|she|it|we|they|me|him|her|us|them|my|your|his|its|our|their|because|although|unless|since|until|during|without|against|among|between|toward|towards|should|would|could|shall|must|might|cannot)$/i.test(h)?'This dictionary covers nouns, verbs, adjectives and adverbs. It leaves out grammar words like this one.':'That word is not in this dictionary.'}</p>${s.length?`<p>Did you mean ${s.map(i=>`<a href="${esc(link(words[i]))}">${esc(words[i])}</a>`).join(', ')}?</p>`:''}${es.on?'':'<p>Is it a Spanish word? <button class="txtbtn" id="addes">Add Spanish</button></p>'}`);
 }
 function notebook(){
   document.title='Highlights · Headword';const l=Object.entries(marks).reverse();
-  main.innerHTML=`<h1>Highlights</h1>${l.length?`<div class="acts" style="margin-bottom:1.6rem"><button class="btn" id="copyall">Copy all</button></div>${l.map(([w,b])=>`<div class="note"><h3><a href="${esc(linkOf(w,'dict'))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3>${Object.values(b).map(x=>`<p class="def">${words_html(x.t,x.r)}</p>`).join('')}</div>`).join('')}`:'<p>Nothing here yet. In any entry, hold a word, slide to take in more, and choose Highlight.</p>'}`;
+  letter('');main.innerHTML=spread(`<h1 style="--n:10">Highlights</h1>${l.length?'<div class="acts" style="margin-bottom:1.6rem"><button class="btn" id="copyall">Copy all</button></div>':''}`,`${l.length?`${l.map(([w,b])=>`<div class="note"><h3><a href="${esc(linkOf(w,'dict'))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3>${Object.values(b).map(x=>`<p class="def">${words_html(x.t,x.r)}</p>`).join('')}</div>`).join('')}`:'<p>Nothing here yet. In any entry, hold a word, slide to take in more, and choose Highlight.</p>'}`);
   scrollTo(0,0);
 }
 
@@ -489,6 +545,21 @@ function place(r){
 function closeMenu(){$('menu').hidden=true;main.querySelector('.hw.on')?.classList.remove('on');if(sel){sel=null;paint()}}
 addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))closeMenu()},true);
 $('menu').addEventListener('keydown',e=>{const b=[...$('menu').children],i=b.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}});
+
+/* ---- thumb index, and the keyboard ---- */
+const wide=matchMedia('(min-width:62.5rem) and (min-height:34rem)');
+$('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button aria-label="Letter ${c}">${c}</button>`).join('');
+$('az').onclick=e=>{const b=e.target.closest('button');if(!b)return;const E=cur?.lang==='es',c=b.textContent.toLowerCase(),L=E?es.words:words,i=prefix(c,E?es.keys:keys);b.blur();location.hash=link(L[i],E?'es':'en')};
+function letter(c){for(const b of $('az').children)b.textContent.toLowerCase()===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')}
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('ask').open||!$('menu').hidden||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&cur&&!e.shiftKey){const L=cur.lang==='es'?es.words:words,w=L[cur.i+(e.key==='ArrowRight'?1:-1)];if(w){e.preventDefault();location.hash=link(w,cur.lang)}return}
+  if(/^\p{L}$/u.test(e.key)){$('q').focus();return} // the letter lands in the search box
+  const p=main.querySelector('.rp');if(!wide.matches||!p||e.target.closest?.('.rp,.lpc,.near')&&e.target!==p&&e.key===' ')return;
+  const d={ArrowDown:60,ArrowUp:-60,PageDown:p.clientHeight*.9,PageUp:-p.clientHeight*.9,' ':p.clientHeight*(e.shiftKey?-.9:.9),Home:-1e6,End:1e6}[e.key];
+  if(d&&!(e.key===' '&&e.target.tagName==='BUTTON')){e.preventDefault();p.scrollBy(0,d)}
+});
+main.addEventListener('scroll',()=>{if(wide.matches&&!$('menu').hidden)closeMenu()},true);
 
 /* ---- clicks ---- */
 main.addEventListener('click',e=>{
