@@ -1,0 +1,51 @@
+# aheadword
+
+*one word ahead*
+
+A free English dictionary that looks like a book: 147,478 words and phrases, with no account and no adverts.
+
+**Open it: [jeronimov.org/dictionary](https://jeronimov.org/dictionary/)**
+
+## What it does
+
+- Turns from word to word like a printed dictionary, two pages at a time on a computer and one on a phone
+- Shows meanings with examples, synonyms and opposites
+- Gives British pronunciation, and reads words aloud with your browser's own voice
+- Has a separate book of synonyms, arranged by meaning
+- Keeps your highlights on your device
+- Sends any entry as a picture
+- Adds Spanish if you want it (about 7 MB to download)
+- Works offline once it has been saved, and can be installed like an app
+- Has light, sepia and dark themes
+
+## Run your own copy
+
+There is nothing to build. Put the whole folder on any web host that serves plain files and open `index.html`. Offline use needs an `https` address.
+
+If you publish a copy, delete the `cloud.umami.is` line near the top of `index.html`. It counts visits for jeronimov.org.
+
+## What is in the folder
+
+| File or folder | Contents |
+|---|---|
+| `index.html` | The whole dictionary page: design and code |
+| `data/` | English entries, a thousand to a file |
+| `es/` | The optional Spanish part |
+| `fonts/` | Old Standard TT and EB Garamond |
+| `sw.js` | Offline use |
+| `LICENCES.txt` | Licences of the data and fonts |
+
+## Licence
+
+The code is released under the [MIT licence](LICENSE). The dictionary data and fonts keep their own licences: see [LICENCES.txt](LICENCES.txt).
+
+The aheadword name and logo are not covered by the MIT licence.
+
+## Credits
+
+- Definitions: WordNet 3.1 © Princeton University
+- Pronunciations: ipa-dict, by dohliam
+- Spanish: Wikcionario and the Multilingual Central Repository
+- Order of Spanish words: FrequencyWords, by Hermit Dave
+
+Made by [Jerónimo Visñovezky](https://jeronimov.org), English teacher.
