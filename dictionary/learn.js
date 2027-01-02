@@ -3,7 +3,7 @@
 'use strict';
 const learn=(()=>{
 const LV=['a1','a2','b1','b2','c1'];
-const NAMES={a1:'Beginner',a2:'Elementary',b1:'Intermediate',b2:'Upper intermediate',c1:'Advanced'};
+const NAMES={a1:'Elementary',a2:'Pre-intermediate',b1:'Intermediate',b2:'Upper intermediate',c1:'Advanced'};
 /* At these levels the games show the definition from the vocabulary file, because the clues in games-a1.tsv and
    games-a2.tsv are harder than the words. Once those clues are easy enough, take the level out of this list. */
 const PLAIN_CLUES=['a1','a2'];
@@ -108,7 +108,7 @@ async function word(w,t,all){
 }
 
 /* ---- level tests: optional, same questions and marking as jeronimov.org/qr/placement ---- */
-const KIND={low:['Foundation Test','A1 to B1','Beginner to intermediate'],high:['Advanced Test','B1 to C1','Intermediate to advanced']},PARTS=['Part one','Part two','Part three'];
+const KIND={low:['Foundation Test','A1 to B1','Elementary to intermediate'],high:['Advanced Test','B1 to C1','Intermediate to advanced']},PARTS=['Part one','Part two','Part three'];
 let T=null;
 function testHome(key){
   const card=(k,l)=>`<section class="card"><h2>${KIND[k][0]}</h2><p class="big">${KIND[k][1]}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><a class="btn" href="#~test/${k}">${store.get('test',null)?.kind===k?'Carry on with':'Begin'} ${KIND[k][0]}</a></div></section>`;
