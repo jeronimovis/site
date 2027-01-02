@@ -612,11 +612,24 @@ $('theme').onclick=()=>{const t=nextTheme(document.documentElement.dataset.theme
 let installer=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;if(!location.hash&&words.length)home()});
 
+/* the dictionary used to live in another folder: bring its saved files over, so nothing downloads twice */
+async function moveIn(){
+  const old='/qr/writing/cuentos/dictionary/',here=new URL('./',location.href).pathname;if(here===old)return;
+  for(const r of await navigator.serviceWorker.getRegistrations())if(new URL(r.scope).pathname===old)await r.unregister();
+  for(const n of ['headword-data-1',ES_CACHE,'headword-shell-1']){
+    if(!await caches.has(n))continue;const c=await caches.open(n);
+    for(const k of await c.keys()){const u=new URL(k.url);if(!u.pathname.startsWith(old))continue;
+      if(n!=='headword-shell-1'){const to=u.origin+here+u.pathname.slice(old.length);if(!await c.match(to))await c.put(to,await c.match(k))}
+      await c.delete(k)}
+  }
+}
+
 /* ---- offline: once the page is open, save the whole dictionary on the device ---- */
 async function offline(){
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
   try{
     await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    await moveIn();
     const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js','data/near.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
     const have=new Set((await c.keys()).map(r=>r.url)),todo=all.filter(u=>!have.has(new URL(u,location.href).href)),off=$('off');
     if(es.on){const e=await caches.open(ES_CACHE),k=new Set((await e.keys()).map(r=>r.url));for(const u of ES_FILES())if(!k.has(new URL(u,location.href).href))await e.add(u)} // files added since it was downloaded
