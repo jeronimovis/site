@@ -73,6 +73,10 @@ button.num:hover{text-decoration:underline}
 .rel i{color:var(--soft);margin-right:.35em}
 .rel a{text-decoration-thickness:1px;text-decoration-color:var(--hair);text-underline-offset:.2em;-webkit-touch-callout:none}
 .rel a:hover{text-decoration-color:var(--ink)}
+.slip s{color:var(--soft);text-decoration-thickness:1px}
+.slip span{display:block}
+.slip b{font-weight:400;font-style:normal;color:var(--ink)}
+.slip small{display:block;font-size:1.05rem;line-height:1.3;color:var(--soft);font-style:italic}
 .hl{background:var(--mark);color:var(--markink)}
 .sel{background:var(--ink);color:var(--paper)}
 .with{margin:.45rem 0 -.1rem;font-size:1.05rem;color:var(--soft)}
@@ -194,7 +198,7 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
 </div><div class="wrap tabs"><button id="m-dict" aria-pressed="true" aria-label="Dictionary"><span class="long">Dictionary</span><span class="short">Dict</span></button><button id="m-syn" aria-pressed="false" aria-label="Synonyms"><span class="long">Synonyms</span><span class="short">Syn</span></button><button id="m-rhyme" aria-pressed="false">Rhymes</button><button id="m-vocab" aria-pressed="false" aria-label="Vocabulary"><span class="long">Vocabulary</span><span class="short">Vocab</span></button><button id="m-games" aria-pressed="false">Games</button></div></header>
 <main class="wrap" id="main"><p style="margin-top:3rem"><i>Opening the dictionary…</i></p></main>
 <nav id="az" aria-label="Go to a letter"></nav>
-<div class="wrap"><footer><span>Definitions: WordNet 3.1 © Princeton University. Spanish: Wikcionario and the Multilingual Central Repository. <a href="LICENCES.txt">Licences</a></span><span id="off"></span></footer></div>
+<div class="wrap"><footer><span>Definitions: WordNet 3.1 © Princeton University. Grammar words: aheadword. Spanish: Wikcionario and the Multilingual Central Repository. <a href="LICENCES.txt">Licences</a></span><span id="off"></span></footer></div>
 <div id="tab" aria-hidden="true" hidden></div>
 <div id="menu" role="menu" hidden></div>
 <dialog id="ask" aria-labelledby="askh"><h2 id="askh">Add Spanish?</h2><p id="askp"></p><progress id="askbar" max="1" value="0" hidden></progress><div class="acts"><button class="btn" id="askyes">Download</button><button class="btn" id="askno">Not now</button></div></dialog>
@@ -202,7 +206,9 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
 <script src="learn.js"></script>
 <script>
 'use strict';
-const PER=1000, POS={n:'noun',v:'verb',a:'adjective',r:'adverb'};
+const PER=1000, POS={n:'noun',v:'verb',a:'adjective',r:'adverb',
+  /* the kinds of word in vocab/grammar.tsv */
+  t:'article',d:'determiner',o:'pronoun',e:'preposition',c:'conjunction',m:'modal verb',u:'auxiliary verb',f:'verb form',q:'question word',x:'contraction',i:'exclamation',l:'phrase',k:'particle',w:'adverb'};
 const $=id=>document.getElementById(id), main=$('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -222,16 +228,49 @@ const POSES={n:'sustantivo',v:'verbo',a:'adjetivo',r:'adverbio',p:'nombre propio
 /* ---- data: data/index.js lists every headword, data/N.js holds the entries a thousand at a time ---- */
 let words=[],keys=[],freq=[],at=new Map,irregular=new Map;
 const parts={},waiting={};
+/* raw[i] is the number a word has in the files of data/ and es/, or -1 if only the grammar list has it; spot[] goes the other way */
+let raw=[],spot=[];
 function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no(new Error(src))};document.head.append(s)})}
 function INDEX(list,irr){
   list.split('\n').forEach((l,i)=>{const [w,n]=l.split('\t');words[i]=w;freq[i]=+n||0;keys[i]=norm(w);at.set(w.toLowerCase(),i)});
   for(const l of irr.split('\n')){const [a,b]=l.split('=');irregular.set(a,b.split(','))}
+  raw=words.map((_,i)=>i);spot=raw;
 }
 function PART(n,a){parts[n]=a}
 async function entry(i){
-  const n=Math.floor(i/PER);
-  if(!parts[n])await (waiting[n]??=script(`data/${n}.js`).finally(()=>delete waiting[n]));
-  return parts[n][i%PER];
+  const r=raw[i],n=Math.floor(r/PER),g=grammar.get(words[i].toLowerCase());
+  if(r>=0&&!parts[n])await (waiting[n]??=script(`data/${n}.js`).finally(()=>delete waiting[n]));
+  const e=r<0?[0,[]]:parts[n][r%PER];if(!g)return e;
+  return [g.ipa||e[0],[...g.s,...e[1].map(s=>g.was?Object.assign([...s],{7:g.was}):s)]];
+}
+/* ---- grammar words (the, because, would): vocab/grammar.tsv. Their meanings go before the ones in data/ ---- */
+const grammar=new Map,LEVEL_FREQ={a1:5000,a2:2000,b1:800,b2:200,c1:50}; // easier words come first when you search
+/* words that sound the same, for the rhymes */
+const ALIKE="to too two|for four fore|their there they're|your you're yore|its it's|our hour|we'll wheel|I'll aisle isle|he'll heal heel|which witch|whether weather|whose who's|you ewe yew|been bean|we wee|where wear ware|would wood|aren't aunt|we've weave|we'd weed|he'd heed|theirs there's".split('|').map(l=>l.toLowerCase().split(' '));
+const ownOf=i=>grammar.get(words[i].toLowerCase())?.s.length||0; // how many meanings come before the ones in data/
+const spanishOf=(i,j)=>es.tr?.[raw[i]]?.[j-ownOf(i)];
+function GRAMMAR(text){
+  const code={};for(const k in POS)if(!'nvar'.includes(k))code[POS[k]]=k;
+  const val=x=>!x||x==='-'?'':x.trim();
+  for(const l of text.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1)){
+    const [w,pos,lv,ipa,def,ex,slip]=l.split('\t'),p=code[pos];if(!w||!p||!val(def))continue;
+    const k=w.toLowerCase();let g=grammar.get(k);if(!g)grammar.set(k,g={w,f:0,ipa:0,s:[]});
+    g.f=Math.max(g.f,(LEVEL_FREQ[lv]||1)/(/[ ']/.test(w)?10:1));
+    if(val(ipa)&&!g.ipa)g.ipa=ipa.split(', ').map(x=>{const c=x.lastIndexOf(' ');return /^(strong|weak|before vowels) /.test(x)?[x.slice(0,c),x.slice(c+1)]:['',x]});
+    const [,kind='',text]=def.match(/^(?:\((.+?)\) )?(.+)$/); // (possibility) used to say...
+    g.s.push([p,text,val(ex).split(' | ').filter(Boolean),[],[],[],[],kind,true,val(slip)]);
+  }
+  const add=[];
+  for(const [k,g] of grammar){const i=at.get(k);if(i===undefined){add.push({w:g.w,k:norm(g.w),f:g.f});continue}
+    if(words[i]!==k)g.was=words[i]; // IT, US, WHO: say which spelling the old meanings belong to
+    words[i]=g.w;freq[i]=Math.max(freq[i],g.f)}
+  if(!add.length)return;
+  add.sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+  const W=[],K=[],F=[],R=[];spot=[];let n=0;
+  const put=a=>{W.push(a.w);K.push(a.k);F.push(a.f);R.push(-1)};
+  for(let i=0;i<words.length;i++){while(n<add.length&&add[n].k<keys[i])put(add[n++]);spot[i]=W.length;W.push(words[i]);K.push(keys[i]);F.push(freq[i]);R.push(i)}
+  while(n<add.length)put(add[n++]);
+  words=W;keys=K;freq=F;raw=R;at.clear();words.forEach((w,i)=>at.set(w.toLowerCase(),i));
 }
 /* base forms: children > child, running > run */
 const RULES=[['ies','y'],['ves','f'],['ves','fe'],['es','e'],['es',''],['s',''],['ied','y'],['ed','e'],['ed',''],['ing','e'],['ing',''],['ier','y'],['iest','y'],['er','e'],['er',''],['est','e'],['est',''],["'s",''],["s'",'s']];
@@ -403,7 +442,7 @@ function showSyn(i,[ipa,senses],lang){
   cur={i,w,key,group:grouped(senses),ipa,lang,total:senses.length,shown:new Map,own:new Map};document.title=w+' · Synonyms · aheadword';
   const add=(p,x)=>{const o=rows.find(r=>r.p===p&&r.a.join()===x.a.join()&&!x.c.length&&!x.o.length&&!r.c.length);if(!o)rows.push({p,...x})};
   if(E)for(const [p,a,en] of es.syn?.[i]||[])add(p,{a:a.split('|'),c:[],o:[],h:en});
-  else for(const g of cur.group)for(const s of g.s){const a=s.d[3]||[],c=(nearBy?.[i]?.[s.j]||'').split('|').filter(Boolean);if(a.length||c.length)add(g.p,{a,c,o:s.d[4]||[],h:s.d[1],id:s.id})}
+  else for(const g of cur.group)for(const s of g.s){const a=s.d[3]||[],c=(nearBy?.[raw[i]]?.[s.j-ownOf(i)]||'').split('|').filter(Boolean);if(a.length||c.length)add(g.p,{a,c,o:s.d[4]||[],h:s.d[1],id:s.id})}
   const ps=[...new Set(rows.map(r=>r.p))],li=l=>l.map(x=>wordLink(x,lang)).join(', ');
   main.innerHTML=headHtml(i,L,lang)+spread(titleHtml(i,L,lang)+ipaHtml(ipa,w),rows.length?ps.map(p=>`<section class="syn" id="p-${p}"><h2${E?' lang="es"':''}>${PL[p]}</h2><ol>${rows.filter(r=>r.p===p).map((r,n)=>`<li${r.id?` data-id="${r.id}"`:''}><span class="num">${n+1}</span>${r.a.length?`<div class="big">${li(r.a)}</div>`:''}<small>${esc(r.h)}</small>${r.c.length?`<p class="rel"><i>close to</i>${li(r.c)}</p>`:''}${r.o.length?`<p class="rel"><i>opposite</i>${li(r.o)}</p>`:''}</li>`).join('')}</ol></section>`).join(''):`<p style="margin-top:1.6rem">There are no synonyms listed for this word. <a href="${esc(link(w,lang,'dict'))}">See its full entry</a></p>`,nearHtml(i,L,lang));
   settle(i,E);remember(key.startsWith('es:')?key:w);
@@ -417,10 +456,18 @@ const loose=k=>k.replace(/tʃ|dʒ/g,'J').replace(/[fvθðszʃʒ]/g,'F').replace(
 const voiceless=k=>{const a='vðzʒbdɡ',b='fθsʃptk';return k.replace(/[vðzʒbdɡ]/g,c=>b[a.indexOf(c)])};
 function RHYMES(list,same){
   rhyme.by=new Map;const n36=x=>parseInt(x,36);
-  for(const l of list.split('\n')){const [k,g]=l.split('\t'),o=[];for(const s of g.split(';')){const c=s.indexOf(':');let i=0;for(const x of s.slice(c+1).split(' ')){const a=x[0]==='~';i+=n36(a?x.slice(1):x);o.push({i,n:+s.slice(0,c),a})}}
+  for(const l of list.split('\n')){const [k,g]=l.split('\t'),o=[];for(const s of g.split(';')){const c=s.indexOf(':');let i=0;for(const x of s.slice(c+1).split(' ')){const a=x[0]==='~';i+=n36(a?x.slice(1):x);o.push({i:spot[i],n:+s.slice(0,c),a})}}
     rhyme.by.set(k,o);const q=loose(k);(rhyme.near.get(q)||rhyme.near.set(q,[]).get(q)).push(k)}
-  for(const l of same.split('\n')){const s=l.split(' ').map(n36);for(const i of s)rhyme.same.set(i,[...(rhyme.same.get(i)||[]),...s.filter(x=>x!==i)])}
+  for(const l of same.split('\n')){sounds(l.split(' ').map(x=>spot[n36(x)]))}
+  for(const l of ALIKE)sounds(l.map(w=>at.get(w)).filter(i=>i!==undefined));
+  const has=new Set([...rhyme.by.values()].flatMap(o=>o.map(x=>x.i)));
+  for(const g of grammar.values()){const i=at.get(g.w.toLowerCase());if(!g.ipa||has.has(i)||g.w.includes(' '))continue;
+    for(const [a,p] of g.ipa){const k=rhymeKey(p);if(unstressed(a)||!k)continue;
+      if(!rhyme.by.has(k)){rhyme.by.set(k,[]);const q=loose(k);(rhyme.near.get(q)||rhyme.near.set(q,[]).get(q)).push(k)}
+      rhyme.by.get(k).push({i,n:p.match(/[iuɑɔɜ]ː|[eaɔ]ɪ|[aə]ʊ|[ɪeʊ]ə|[iuɪʊeæʌɒə]/g)?.length||1})}}
 }
+const sounds=s=>{for(const i of s)rhyme.same.set(i,[...new Set([...(rhyme.same.get(i)||[]),...s.filter(x=>x!==i)])])};
+const unstressed=a=>/^(weak|before)/.test(a); // a weak form is not the one to rhyme with
 const common=(a,b)=>freq[b.i]-freq[a.i]||words[a.i].length-words[b.i].length||a.i-b.i;
 let rhymeRest=[];
 function rhymeList(l,cut){ // the common words, and a button for the rest
@@ -430,7 +477,7 @@ function rhymeList(l,cut){ // the common words, and a button for the rest
 }
 function showRhymes(i,[ipa,senses]){
   const w=words[i];cur={i,w,key:w.toLowerCase(),group:grouped(senses),ipa,lang:'en',total:senses.length,shown:new Map,own:new Map};document.title=w+' · Rhymes · aheadword';rhymeRest=[];
-  const same=new Set(rhyme.same.get(i)||[]),K=new Map;for(const [a,p] of ipaList(ipa)){const k=rhymeKey(p);if(k)K.set(k,[...(K.get(k)||[]),a].filter(Boolean))}
+  const same=new Set(rhyme.same.get(i)||[]),K=new Map;for(const [a,p] of ipaList(ipa)){const k=!unstressed(a)&&rhymeKey(p);if(k)K.set(k,[...(K.get(k)||[]),a].filter(Boolean))}
   const body=[...K].map(([k,as])=>{
     const P=(rhyme.by.get(k)||[]).filter(x=>x.i!==i&&!same.has(x.i)).sort(common),seen=new Set([i,...same,...P.map(x=>x.i)]),v=voiceless(k);
     const N=(rhyme.near.get(loose(k))||[]).filter(x=>x!==k).flatMap(x=>{const c=voiceless(x)===v?0:1;return rhyme.by.get(x).map(y=>({...y,c}))}).filter(x=>!seen.has(x.i)).sort((a,b)=>(freq[b.i]>0)-(freq[a.i]>0)||a.c-b.c||common(a,b));
@@ -446,8 +493,8 @@ function show(i,[ipa,senses],lang='en',english){
   cur={i,w,key,group,ipa,lang,total:senses.length,shown:new Map,own:new Map};
   document.title=w+' · aheadword';
   const m=marks[key]||{},rel=(l,a)=>a?.length?`<p class="rel"><i>${l}</i>${a.map(x=>`<a href="${esc(link(x))}" data-w="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>`:'';
-  const from=E?[]:bases(key).filter(b=>irregular.get(key)?.includes(b));
-  const exHtml=({id,d})=>{const a=(d[2]||[]).map((x,j)=>({own:E||uses(x,w),h:`<p class="ex" data-b="${j+1}">${words_html(x,m[id+'.'+(j+1)]?.r)}</p>`}));cur.own.set(id,a.map(x=>x.own));const o=a.filter(x=>x.own),s=a.filter(x=>!x.own);return o.map(x=>x.h).join('')+(s.length?'<p class="with">with a synonym</p>'+s.map(x=>x.h).join(''):'')};
+  const from=E?[]:bases(key).filter(b=>irregular.get(key)?.includes(b)||raw[i]<0&&/(ed|ing)$/.test(key));
+  const exHtml=({id,d})=>{const a=(d[2]||[]).map((x,j)=>({own:E||d[8]||uses(x,w),h:`<p class="ex" data-b="${j+1}">${words_html(x,m[id+'.'+(j+1)]?.r)}</p>`}));cur.own.set(id,a.map(x=>x.own));const o=a.filter(x=>x.own),s=a.filter(x=>!x.own);return o.map(x=>x.h).join('')+(s.length?'<p class="with">with a synonym</p>'+s.map(x=>x.h).join(''):'')};
   const same=E?[]:[...new Set(group.flatMap(g=>g.s.flatMap(x=>x.d[3]||[])))];
   main.innerHTML=headHtml(i,L,lang)+spread(`${titleHtml(i,L,lang)}${ipaHtml(ipa,w)}
 <div class="acts">${senses.length?'<button class="btn" id="pic">Send as picture</button>':''}${E?'':'<button class="btn" id="tr" aria-pressed="false">Translate</button>'}</div>
@@ -456,9 +503,11 @@ ${!E&&es.on&&es.at.has(key)?`<p class="jump">also a Spanish word: <a href="${esc
 ${from.length?`<p class="jump">also a form of ${from.map(b=>`<a href="${esc(link(b))}">${esc(b)}</a>`).join(' ')}</p>`:''}
 ${group.length>1?`<p class="jump">${group.map(g=>`<a href="#" data-jump="${g.p}">${PL[g.p]} ${g.s.length}</a>`).join('')}</p>`:''}
 ${english?`<section class="en"><h2>in English</h2><ol>${english.map(([a,b])=>`<li><span class="big">${a.split(', ').map(x=>wordLink(x)).join(', ')}</span><small>${esc(b)}</small></li>`).join('')}</ol></section>`:''}
-${same.length?`<section class="d-only"><h2>synonyms</h2><p class="big" style="margin:0">${same.slice(0,10).map(x=>wordLink(x)).join(', ')}</p><p class="jump" style="margin-top:.7rem"><a href="${esc(link(w,lang,'syn'))}">By meaning</a></p></section>`:''}`,`${group.map(g=>`<section id="p-${g.p}"${E?' lang="es"':''}><h2>${PL[g.p]}</h2><ol>${g.s.map(({id,k,d})=>`<li data-id="${id}"><button class="num" aria-label="Meaning ${k}, open menu">${k}</button><div class="txt"><p class="def" data-b="0">${d[7]?`<i>(${esc(d[7])})</i> `:''}${words_html(d[1],m[id+'.0']?.r)}</p>${exHtml({id,d})}</div>${rel('same as',d[3])}${rel('opposite',d[4])}${rel('a kind of',d[5])}${rel('for example',d[6])}</li>`).join('')}</ol></section>`).join('')}`,nearHtml(i,L,lang));
+${same.length?`<section class="d-only"><h2>synonyms</h2><p class="big" style="margin:0">${same.slice(0,10).map(x=>wordLink(x)).join(', ')}</p><p class="jump" style="margin-top:.7rem"><a href="${esc(link(w,lang,'syn'))}">By meaning</a></p></section>`:''}`,`${group.map(g=>`<section id="p-${g.p}"${E?' lang="es"':''}><h2>${PL[g.p]}</h2><ol>${g.s.map(({id,k,d})=>`<li data-id="${id}"><button class="num" aria-label="Meaning ${k}, open menu">${k}</button><div class="txt"><p class="def" data-b="0">${d[7]?`<i>(${esc(d[7])})</i> `:''}${words_html(d[1],m[id+'.0']?.r)}</p>${exHtml({id,d})}</div>${d[9]?slip(d[9]):''}${rel('same as',d[3])}${rel('opposite',d[4])}${rel('a kind of',d[5])}${rel('for example',d[6])}</li>`).join('')}</ol></section>`).join('')}`,nearHtml(i,L,lang));
   settle(i,E);remember(E?key:w);if(!E)learn.simple(w);
 }
+/* right > wrong > why; in the why, *stars* go round a word you are talking about */
+function slip(t){const [ok,no,why]=t.split(' > ');return `<p class="rel slip"><i>common mistake</i> ${esc(ok)} <span><i>not</i> <s>${esc(no)}</s></span>${why?` <small>${esc(why).replace(/\*(.+?)\*/g,'<b>$1</b>')}</small>`:''}</p>`}
 function ipaList(ipa){return !ipa?[]:typeof ipa==='string'?[['',ipa]]:ipa}
 function ipaHtml(ipa,w){
   return `<p class="ipa"><button class="spk" id="say" aria-label="Listen to ${esc(w)}" title="Listen">${ICONS.speaker}</button>${ipaList(ipa).map(([a,b])=>`<span>${a?`<i>${esc(a)}</i> `:''}/${esc(b.replace('~',''))}/${b[0]==='~'?' <small>approximate</small>':''}</span>`).join('')}</p>`}
@@ -477,7 +526,7 @@ function home(){
 }
 function missing(h){
   document.title='Not found · aheadword';const s=suggest(h);
-  letter('');main.innerHTML=spread(`<h1 class="long" style="--n:${longest(h)}">${esc(h)}</h1>`,`<p>${/^(the|an?|and|or|but|if|of|to|with|for|from|into|onto|upon|at|by|than|that|this|these|those|which|who|whom|whose|what|you|he|she|it|we|they|me|him|her|us|them|my|your|his|its|our|their|because|although|unless|since|until|during|without|against|among|between|toward|towards|should|would|could|shall|must|might|cannot)$/i.test(h)?'This dictionary covers nouns, verbs, adjectives and adverbs. It leaves out grammar words like this one.':'That word is not in this dictionary.'}</p>${s.length?`<p>Did you mean ${s.map(i=>`<a href="${esc(link(words[i]))}">${esc(words[i])}</a>`).join(', ')}?</p>`:''}${es.on?'':'<p>Is it a Spanish word? <button class="txtbtn" id="addes">Add Spanish</button></p>'}`);
+  letter('');main.innerHTML=spread(`<h1 class="long" style="--n:${longest(h)}">${esc(h)}</h1>`,`<p>That word is not in this dictionary.</p>${s.length?`<p>Did you mean ${s.map(i=>`<a href="${esc(link(words[i]))}">${esc(words[i])}</a>`).join(', ')}?</p>`:''}${es.on?'':'<p>Is it a Spanish word? <button class="txtbtn" id="addes">Add Spanish</button></p>'}`);
 }
 function notebook(){
   document.title='Highlights · aheadword';const l=Object.entries(marks).reverse();
@@ -547,7 +596,7 @@ function repaint(li,b,r){li.querySelectorAll(`[data-b="${b}"] [data-i]`).forEach
 const spLinks=x=>x.split('|').map(w=>wordLink(w,'es')).join(', ');
 function showTranslation(all){
   const c=cur,rows=[];
-  for(const g of c.group)for(const s of g.s){const x=es.tr?.[c.i]?.[s.j];if(!x)continue;c.shown.set(s.id,x.split('|').join(', '));const o=rows.find(r=>r.x===x&&r.p===g.p);if(!o)rows.push({x,p:g.p,h:s.d[1]})}
+  for(const g of c.group)for(const s of g.s){const x=spanishOf(c.i,s.j);if(!x)continue;c.shown.set(s.id,x.split('|').join(', '));const o=rows.find(r=>r.x===x&&r.p===g.p);if(!o)rows.push({x,p:g.p,h:s.d[1]})}
   if(!rows.length){toast('There is no Spanish listed for this word.');return}
   const many=c.group.length>1,cutAt=all||rows.length<7?rows.length:5;
   $('trbox').innerHTML=`<section class="en"><h2 lang="es">en español</h2><ol>${rows.slice(0,cutAt).map(r=>`<li><span class="big">${spLinks(r.x)}</span><small>${many?POS[r.p]+': ':''}${esc(r.h)}</small></li>`).join('')}</ol>${cutAt<rows.length?`<button class="txtbtn" id="trall">Show ${rows.length-cutAt} more</button>`:''}</section>`;
@@ -577,7 +626,7 @@ function translate(i,lang,rect){
     let rows=[],more=0;
     try{
       if(lang==='es'){const e=(await entryEs(i))[1]||[];rows=e.slice(0,4).map(([a,b])=>[a.split(', ').map(x=>wordLink(x)).join(', '),b]);more=e.length-rows.length}
-      else{const t=es.tr[i]||[],e=(await entry(i))[1],l=t.map((x,j)=>[x,e[j]?.[1]]).filter(x=>x[0]);rows=l.slice(0,4).map(([x,d])=>[spLinks(x),d]);more=l.length-rows.length}
+      else{const e=(await entry(i))[1],l=e.map((s,j)=>[spanishOf(i,j),s[1]]).filter(x=>x[0]);rows=l.slice(0,4).map(([x,d])=>[spLinks(x),d]);more=l.length-rows.length}
     }catch{toast('That did not open. Check your connection.');return}
     const w=(lang==='es'?es.words:words)[i];
     if(!rows.length){toast(`There is no translation listed for “${w}”.`);return}
@@ -589,7 +638,7 @@ function refMenu(a){
   if(i!==undefined)openMenu(wordItems(i,l,box,{copy:s&&(()=>copyDef(s))}),box);
 }
 function oneMeaning(s,box){ // from a meaning's number
-  const x=es.tr?.[cur.i]?.[s.j];if(!x){toast('There is no Spanish word listed for this meaning.');return}
+  const x=spanishOf(cur.i,s.j);if(!x){toast('There is no Spanish word listed for this meaning.');return}
   $('menu').innerHTML=`<div class="pan"><p class="big" style="margin:0">${spLinks(x)}</p></div>`;place(box);
 }
 function openMenu(items,r){
@@ -763,7 +812,7 @@ async function offline(){
   try{
     await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
     await moveIn();await learn.keep().catch(()=>{});
-    const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js','data/near.js','data/rhymes.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
+    const c=await caches.open('headword-data-1'),n=Math.ceil(raw.reduce((a,x)=>a+(x>=0),0)/PER),all=['data/index.js','data/es-hint.js','data/near.js','data/rhymes.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
     const have=new Set((await c.keys()).map(r=>r.url)),todo=all.filter(u=>!have.has(new URL(u,location.href).href)),off=$('off');
     if(es.on){const e=await caches.open(ES_CACHE),k=new Set((await e.keys()).map(r=>r.url));for(const u of ES_FILES())if(!k.has(new URL(u,location.href).href))await e.add(u)} // files added since it was downloaded
     if(!todo.length){off.textContent='Saved for offline use';return}
@@ -773,7 +822,7 @@ async function offline(){
     await Promise.all([work(),work(),work(),work()]);off.textContent='Saved for offline use';
   }catch{$('off').textContent='Not fully saved for offline use yet'}
 }
-script('data/index.js').then(()=>{route();if(es.on)spanish().then(()=>{if(cur?.lang==='en'&&!scrollY&&es.at.has(cur.key)&&!main.querySelector('#trbox section')&&$('menu').hidden)route()},()=>{});setTimeout(offline,1500)},()=>{main.innerHTML='<h1 class="long">The dictionary did not load</h1><p>Check your connection and reload the page.</p>'});
+Promise.all([script('data/index.js'),fetch('vocab/grammar.tsv').then(r=>r.ok?r.text():'').catch(()=>'')]).then(([,t])=>{GRAMMAR(t);route();if(es.on)spanish().then(()=>{if(cur?.lang==='en'&&!scrollY&&es.at.has(cur.key)&&!main.querySelector('#trbox section')&&$('menu').hidden)route()},()=>{});setTimeout(offline,1500)},()=>{main.innerHTML='<h1 class="long">The dictionary did not load</h1><p>Check your connection and reload the page.</p>'});
 </script>
 </body>
 </html>

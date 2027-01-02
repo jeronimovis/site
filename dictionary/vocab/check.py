@@ -54,5 +54,32 @@ for lv in levels:
     if len(games) > 365: problems.append(f"games-{lv}.tsv has more than 365 rows")
     print(f"{lv}: {sum(map(len, vocab.values()))} words, {len(games)} games")
 
+kinds = ("article", "determiner", "pronoun", "preposition", "conjunction", "modal verb", "auxiliary verb",
+         "verb form", "question word", "contraction", "exclamation", "phrase", "particle", "adverb")
+forms = {"be": "am|is|are|was|were|been|being|'s|'re|'m", "have": "has|had|'ve", "used to": "use to", "have to": "has to",
+         "have got": "'ve got|have you got", "have got to": "'ve got to", "have something done": "having|had", "had better": "'d better",
+         "would like": "'d like", "would rather": "'d rather|would you rather", "will": "'ll|won't", "would": "'d", "so as to": "so as not to"}
+known, meanings = {}, set()
+for where, (word, pos, level, sound, text, examples, slip) in read("grammar.tsv", ["word", "pos", "level", "pronunciation", "definition", "examples", "mistake"]):
+    w = word.lower()
+    if pos not in kinds: problems.append(f"{where}: pos {pos}")
+    if level not in levels: problems.append(f"{where}: level {level}")
+    if (w, text.lower()) in meanings: problems.append(f"{where}: {word} has this definition twice")
+    meanings.add((w, text.lower()))
+    if sound != "-":
+        if w in known and known[w]: problems.append(f"{where}: give the pronunciation of {word} only once")
+        if not all(re.fullmatch(r"((strong|weak|before vowels) )?[a-zæðŋɑɒɔəɜɡɪʃʊʌʒθː\u02c8\u02cc ]+", x) for x in sound.split(", ")): problems.append(f"{where}: pronunciation {sound}")
+    known[w] = known.get(w) or sound != "-"
+    text = re.sub(r"^\(.+?\) ", "", text)  # the kind of meaning, as in (possibility)
+    if len(text) > 90: problems.append(f"{where}: definition has {len(text)} characters")
+    if text.endswith("."): problems.append(f"{where}: remove the full stop")
+    if pos != "contraction" and len(word) > 3 and re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", text.lower()): problems.append(f"{where}: {word} is in its own definition")
+    options = [re.sub(r"^be ", "", w)] + [o for o in forms.get(w, "").split("|") if o]
+    for x in examples.split(" | "):
+        if not any(re.search(r"(?<![a-z])" + re.escape(o) + r"(n't)?(?![a-z])" if o[0] != "'" else re.escape(o), x.lower()) for o in options): problems.append(f"{where}: {word} is not in the example: {x}")
+        if not re.search(r"[.?!]$", x): problems.append(f"{where}: no full stop: {x}")
+    if slip != "-" and not 2 <= len(slip.split(" > ")) <= 3: problems.append(f"{where}: write the mistake as right > wrong, or right > wrong > why")
+print(f"grammar: {len(known)} words, {len(meanings)} meanings")
+
 print("\n".join(problems) if problems else "No problems found.")
 print(len(problems), "problems")
