@@ -20,7 +20,7 @@
 :root[data-theme=dark]{color-scheme:dark;--paper:#111;--ink:#ececec;--soft:#a6a6a6;--hair:#444;--mark:#e9cb3f;--markink:#000}
 :root[data-theme=sepia]{color-scheme:light;--paper:#f5ead3;--ink:#3a2513;--soft:#735b40;--hair:#d0bb94;--mark:#f7cd46;--markink:#2c1a0b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:5.5rem}
+html{scroll-padding-top:8rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.25rem/1.45 Garamond,Georgia,serif;font-variant-numeric:oldstyle-nums;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
@@ -58,8 +58,9 @@ h2{font:italic 400 1.5rem/1 "Old Standard",Georgia,serif;margin:2.3rem 0 .9rem;d
 h2::after{content:"";flex:1;border-top:1px solid var(--ink)}
 ol{list-style:none;margin:0;padding:0}
 ol>li{position:relative;padding-left:2.5rem;margin:0 0 1.35rem}
+
 .num{position:absolute;left:-.4rem;top:-.45rem;width:2.5rem;min-height:44px;padding-left:.4rem;text-align:left;font:700 1.15rem/1 "Old Standard",Georgia,serif}
-.num:hover{text-decoration:underline}
+button.num:hover{text-decoration:underline}
 .txt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:text}
 .def{margin:0;text-wrap:pretty}
 .ex{margin:.25rem 0 0;font-style:italic;color:var(--soft)}
@@ -85,6 +86,21 @@ progress{width:100%;height:.6rem;appearance:none;border:1.5px solid var(--ink);b
 progress::-webkit-progress-bar{background:none}progress::-webkit-progress-value{background:var(--ink)}progress::-moz-progress-bar{background:var(--ink)}
 .txtbtn{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;min-height:44px}
 #list li{display:flex;justify-content:space-between;gap:1rem}
+.ic{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ipa{display:flex;flex-wrap:wrap;align-items:center}
+.spk{width:44px;height:44px;display:grid;place-items:center;margin-left:-.55rem;margin-right:.15rem}
+.spk:hover,#theme:hover{background:var(--ink);color:var(--paper)}
+#theme{width:44px;justify-content:center;margin-right:-.6rem}
+.hw{font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-wrap:anywhere}
+.hw.on{background:var(--ink);color:var(--paper)}
+.tabs{display:flex;gap:1.5rem;padding-bottom:.1rem}
+.tabs button{min-height:44px;font:italic 400 1.2rem/1 "Old Standard",Georgia,serif;color:var(--soft);border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+.big{font-size:1.5rem;line-height:1.3}
+.syn li{margin-bottom:1.15rem}
+.syn .num{top:.45rem;min-height:0}
+.syn small{font-size:1.05rem;line-height:1.3;color:var(--soft);font-style:italic;display:block}
 #menu{position:absolute;z-index:9;background:var(--paper);border:1.5px solid var(--ink);min-width:13rem;max-width:calc(100vw - 2rem);padding:.25rem 0}
 #menu button{display:block;width:100%;text-align:left;padding:.45rem 1.1rem;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #menu button:hover,#menu button:focus-visible{background:var(--ink);color:var(--paper);outline:0}
@@ -111,8 +127,8 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
   <button id="back" aria-label="Back to the last word">Back</button>
   <form id="f" role="search"><input id="q" type="search" placeholder="Look up a word" aria-label="Look up a word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="list"><ul id="list" role="listbox" hidden></ul></form>
   <a href="#~highlights">Highlights</a>
-  <button id="theme">Sepia</button>
-</div></header>
+  <button id="theme"></button>
+</div><div class="wrap tabs"><button id="m-dict" aria-pressed="true">Dictionary</button><button id="m-syn" aria-pressed="false">Synonyms</button></div></header>
 <main class="wrap" id="main"><p style="margin-top:3rem"><i>Opening the dictionary…</i></p></main>
 <div class="wrap"><footer><span>Definitions: WordNet 3.1 © Princeton University. Spanish: Wikcionario and the Multilingual Central Repository. <a href="LICENCES.txt">Licences</a></span><span id="off"></span></footer></div>
 <div id="tab" aria-hidden="true" hidden></div>
@@ -126,8 +142,16 @@ const $=id=>document.getElementById(id), main=$('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('headword.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('headword.'+k,JSON.stringify(v));return true}catch{return false}}};
-const link=(w,l)=>'#'+(l==='es'?'es:':'')+encodeURIComponent(w);
-const nameOf=k=>k.replace(/^es:/,''),linkOf=k=>k.startsWith('es:')?link(nameOf(k),'es'):link(k);
+const icon=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICONS={
+  speaker:icon('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/>'),
+  light:icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'),
+  sepia:icon('<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5v13"/>'),
+  dark:icon('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>')};
+let mode='dict'; // 'syn' shows only synonyms; its links start with #syn:
+const link=(w,l,m=mode)=>'#'+(m==='syn'?'syn:':'')+(l==='es'?'es:':'')+encodeURIComponent(w);
+const wordLink=(w,l='en')=>{const i=l==='es'?es.at.get(w.toLowerCase()):at.get(w.toLowerCase());return i===undefined?esc(w):`<a href="${esc(link(w,l))}" data-w="${esc(w)}" data-l="${l}"${l==='es'?' lang="es"':''}>${esc(w)}</a>`};
+const nameOf=k=>k.replace(/^es:/,''),linkOf=(k,m)=>k.startsWith('es:')?link(nameOf(k),'es',m):link(k,'en',m);
 const POSES={n:'sustantivo',v:'verbo',a:'adjetivo',r:'adverbio',p:'nombre propio',l:'locución',i:'interjección',o:'pronombre',u:'numeral',c:'conjunción',e:'preposición',t:'artículo',x:'contracción',b:'abreviatura',s:'refrán',f:'afijo'};
 
 /* ---- data: data/index.js lists every headword, data/N.js holds the entries a thousand at a time ---- */
@@ -195,8 +219,12 @@ function ESINDEX(list,rules,irr){
 }
 function ESPART(n,a){es.parts[n]=a}
 function TRANSLATE(o){es.tr=o}
+function ESSYN(o){es.syn=o}
+let nearBy=null;
+function NEAR(o){nearBy=o}
 function HINT(t){es.hint=new Set(t.split(' '))}
-const spanish=()=>es.ready??=Promise.all([script('es/index.js'),script('es/translate.js')]).catch(e=>{es.ready=null;throw e});
+const spanish=()=>es.ready??=Promise.all([script('es/index.js'),script('es/translate.js'),script('es/synonyms.js')]).catch(e=>{es.ready=null;throw e});
+const ES_FILES=()=>['es/index.js','es/translate.js','es/synonyms.js',...Array.from({length:ES_PARTS},(_,i)=>`es/${i}.js`)];
 async function entryEs(i){const n=Math.floor(i/PER);if(!es.parts[n])await(waiting['es'+n]??=script(`es/${n}.js`).finally(()=>delete waiting['es'+n]));return es.parts[n][i%PER]}
 function formsEs(w,has,rank){ // perros > perro, comió > comer, dámelo > dar
   const o=[];
@@ -237,7 +265,7 @@ $('askyes').onclick=async()=>{
   const me=++job,bar=$('askbar');$('askyes').hidden=true;$('askno').textContent='Cancel';bar.hidden=false;bar.value=0;$('askh').textContent='Downloading Spanish';
   try{
     if(window.caches&&/^https?:$/.test(location.protocol)){
-      const c=await caches.open(ES_CACHE),all=['es/index.js','es/translate.js',...Array.from({length:ES_PARTS},(_,i)=>`es/${i}.js`)];
+      const c=await caches.open(ES_CACHE),all=ES_FILES();
       const have=new Set((await c.keys()).map(r=>r.url)),todo=all.filter(u=>!have.has(new URL(u,location.href).href));let n=all.length-todo.length;
       const work=async()=>{while(todo.length&&me===job){await c.add(todo.shift());bar.value=++n/all.length}};
       await Promise.all([work(),work(),work(),work()]);
@@ -266,53 +294,72 @@ const words_html=(t,r)=>tokens(t).map((x,i)=>`<span data-i="${i}"${marked(r,i)?'
 
 /* ---- pages ---- */
 let cur=null,turn=0;
+function paintMode(){$('m-dict').setAttribute('aria-pressed',String(mode==='dict'));$('m-syn').setAttribute('aria-pressed',String(mode==='syn'));$('q').placeholder=mode==='syn'?'Find synonyms':'Look up a word'}
+function setMode(m){if(m===mode)return;const c=cur;mode=m;paintMode();if(c)location.hash=link(c.w,c.lang);else if(!location.hash.slice(1))home();else location.hash=''}
+$('m-dict').onclick=()=>setMode('dict');$('m-syn').onclick=()=>setMode('syn');
 async function route(){
   closeMenu();hideList();
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
   const t=++turn;
   $('tab').hidden=true;cur=null;$('q').value='';
+  if(h)mode=h.startsWith('syn:')?'syn':'dict';
+  if(mode==='syn')h=h.replace(/^syn:/,'');
+  paintMode();
   if(!h){home();return}
   if(h==='~highlights'){notebook();return}
   if(h.startsWith('es:')){
     const w=h.slice(3);
     if(!es.on){main.innerHTML=`<h1>${esc(w)}</h1><p>This is a page of the Spanish part, which is not on this device yet.</p><div class="acts"><button class="btn" id="addes">Add Spanish</button></div>`;document.title=w+' · Headword';ask(`“${w}” is in the Spanish part.`,route);return}
-    try{await spanish();const i=findEs(w);if(t!==turn)return;if(i<0){missing(w);return}const e=await entryEs(i);if(t===turn)show(i,[0,e[0]],'es',e[1])}
+    try{await spanish();const i=findEs(w);if(t!==turn)return;if(i<0){missing(w);return}const e=await entryEs(i);if(t===turn)mode==='syn'?showSyn(i,[0,e[0]],'es'):show(i,[0,e[0]],'es',e[1])}
     catch{if(t===turn)main.innerHTML=`<h1>${esc(w)}</h1><p>This page did not open. Connect to the internet and try again.</p>`}
     scrollTo(0,0);return;
   }
   const i=at.has(h.toLowerCase())?at.get(h.toLowerCase()):find(h);
   if(i<0){missing(h);return}
-  try{const e=await entry(i);if(t===turn)show(i,e)}
+  try{const e=await entry(i);if(mode==='syn'&&!nearBy)await script('data/near.js');if(t===turn)mode==='syn'?showSyn(i,e,'en'):show(i,e)}
   catch{if(t===turn)main.innerHTML=`<h1>${esc(words[i])}</h1><p>This page has not been saved on your device yet. Connect to the internet and try again.</p>`}
   scrollTo(0,0);
 }
+const headHtml=(i,L,lang)=>`<nav class="head" aria-label="Neighbouring words">${i?`<a href="${esc(link(L[i-1],lang))}" aria-label="Previous word: ${esc(L[i-1])}">${esc(L[i-1])}</a>`:'<span></span>'}<span>${(i+1).toLocaleString('en-GB')}</span>${i<L.length-1?`<a href="${esc(link(L[i+1],lang))}" aria-label="Next word: ${esc(L[i+1])}">${esc(L[i+1])}</a>`:'<span></span>'}</nav>
+<h1${L[i].length>12?' class="long"':''}${lang==='es'?' lang="es"':''}><button class="hw" aria-haspopup="menu">${esc(L[i])}</button></h1>`;
+const grouped=senses=>{const n={},g=[];senses.forEach((s,j)=>{n[s[0]]=(n[s[0]]||0)+1;let x=g.find(x=>x.p===s[0]);if(!x)g.push(x={p:s[0],s:[]});x.s.push({id:s[0]+n[s[0]],k:n[s[0]],d:s,j})});return g};
+const remember=k=>store.set('recent',[k,...store.get('recent',[]).filter(x=>x!==k)].slice(0,8));
+/* only the synonyms, grouped by meaning with a short hint */
+function showSyn(i,[ipa,senses],lang){
+  const E=lang==='es',L=E?es.words:words,PL=E?POSES:POS,w=L[i],key=E?'es:'+w:w.toLowerCase(),rows=[];
+  cur={i,w,key,group:grouped(senses),ipa,lang,total:senses.length,shown:new Map,own:new Map};document.title=w+' · Synonyms · Headword';
+  const add=(p,x)=>{const o=rows.find(r=>r.p===p&&r.a.join()===x.a.join()&&!x.c.length&&!x.o.length&&!r.c.length);if(!o)rows.push({p,...x})};
+  if(E)for(const [p,a,en] of es.syn?.[i]||[])add(p,{a:a.split('|'),c:[],o:[],h:en});
+  else for(const g of cur.group)for(const s of g.s){const a=s.d[3]||[],c=(nearBy?.[i]?.[s.j]||'').split('|').filter(Boolean);if(a.length||c.length)add(g.p,{a,c,o:s.d[4]||[],h:s.d[1],id:s.id})}
+  const ps=[...new Set(rows.map(r=>r.p))],li=l=>l.map(x=>wordLink(x,lang)).join(', ');
+  main.innerHTML=headHtml(i,L,lang)+ipaHtml(ipa,w)+(rows.length?ps.map(p=>`<section class="syn" id="p-${p}"><h2${E?' lang="es"':''}>${PL[p]}</h2><ol>${rows.filter(r=>r.p===p).map((r,n)=>`<li${r.id?` data-id="${r.id}"`:''}><span class="num">${n+1}</span>${r.a.length?`<div class="big">${li(r.a)}</div>`:''}<small>${esc(r.h)}</small>${r.c.length?`<p class="rel"><i>close to</i>${li(r.c)}</p>`:''}${r.o.length?`<p class="rel"><i>opposite</i>${li(r.o)}</p>`:''}</li>`).join('')}</ol></section>`).join(''):`<p style="margin-top:1.6rem">There are no synonyms listed for this word. <a href="${esc(link(w,lang,'dict'))}">See its full entry</a></p>`);
+  tabFor(i,E);remember(key.startsWith('es:')?key:w);
+}
+function tabFor(i,E){const c=(E?es.keys:keys)[i][0]||'a',tab=$('tab'),q=/[a-z]/.test(c)?c.charCodeAt(0)-97:0;tab.textContent=c.toUpperCase();tab.style.top=`calc(8.5rem + (100vh - 12.5rem)*${q/25})`;tab.hidden=false}
 function show(i,[ipa,senses],lang='en',english){
-  const E=lang==='es',L=E?es.words:words,PL=E?POSES:POS,w=L[i],key=(E?'es:'+w:w.toLowerCase()),n={},group=[];
-  senses.forEach((s,j)=>{n[s[0]]=(n[s[0]]||0)+1;let g=group.find(g=>g.p===s[0]);if(!g)group.push(g={p:s[0],s:[]});g.s.push({id:s[0]+n[s[0]],k:n[s[0]],d:s,j})});
+  const E=lang==='es',L=E?es.words:words,PL=E?POSES:POS,w=L[i],key=(E?'es:'+w:w.toLowerCase()),group=grouped(senses);
   cur={i,w,key,group,ipa,lang,total:senses.length,shown:new Map,own:new Map};
   document.title=w+' · Headword';
   const m=marks[key]||{},rel=(l,a)=>a?.length?`<p class="rel"><i>${l}</i>${a.map(x=>`<a href="${esc(link(x))}" data-w="${esc(x)}">${esc(x)}</a>`).join(', ')}</p>`:'';
   const from=E?[]:bases(key).filter(b=>irregular.get(key)?.includes(b));
   const exHtml=({id,d})=>{const a=(d[2]||[]).map((x,j)=>({own:E||uses(x,w),h:`<p class="ex" data-b="${j+1}">${words_html(x,m[id+'.'+(j+1)]?.r)}</p>`}));cur.own.set(id,a.map(x=>x.own));const o=a.filter(x=>x.own),s=a.filter(x=>!x.own);return o.map(x=>x.h).join('')+(s.length?'<p class="with">with a synonym</p>'+s.map(x=>x.h).join(''):'')};
-  main.innerHTML=`<nav class="head" aria-label="Neighbouring words">${i?`<a href="${esc(link(L[i-1],lang))}" aria-label="Previous word: ${esc(L[i-1])}">${esc(L[i-1])}</a>`:'<span></span>'}<span>${(i+1).toLocaleString('en-GB')}</span>${i<L.length-1?`<a href="${esc(link(L[i+1],lang))}" aria-label="Next word: ${esc(L[i+1])}">${esc(L[i+1])}</a>`:'<span></span>'}</nav>
-<h1${w.length>12?' class="long"':''}${E?' lang="es"':''}>${esc(w)}</h1>${ipaHtml(ipa)}
-<div class="acts"><button class="btn" id="say">Listen</button>${senses.length?'<button class="btn" id="pic">Send as picture</button>':''}${E?'':'<button class="btn" id="tr" aria-pressed="false">Translate</button>'}</div>
+  main.innerHTML=`${headHtml(i,L,lang)}${ipaHtml(ipa,w)}
+<div class="acts">${senses.length?'<button class="btn" id="pic">Send as picture</button>':''}${E?'':'<button class="btn" id="tr" aria-pressed="false">Translate</button>'}</div>
+<div id="trbox"></div>
 ${!E&&es.on&&es.at.has(key)?`<p class="jump">also a Spanish word: <a href="${esc(link(es.words[es.at.get(key)],'es'))}">${esc(es.words[es.at.get(key)])}</a></p>`:''}
 ${from.length?`<p class="jump">also a form of ${from.map(b=>`<a href="${esc(link(b))}">${esc(b)}</a>`).join(' ')}</p>`:''}
 ${group.length>1?`<p class="jump">${group.map(g=>`<a href="#" data-jump="${g.p}">${PL[g.p]} ${g.s.length}</a>`).join('')}</p>`:''}
-${english?`<section class="en"><h2>in English</h2><ol>${english.map(([a,b])=>`<li>${a.split(', ').map(x=>at.has(x.toLowerCase())?`<a href="${esc(link(x))}">${esc(x)}</a>`:esc(x)).join(', ')}<small>${esc(b)}</small></li>`).join('')}</ol></section>`:''}
+${english?`<section class="en"><h2>in English</h2><ol>${english.map(([a,b])=>`<li><span class="big">${a.split(', ').map(x=>wordLink(x)).join(', ')}</span><small>${esc(b)}</small></li>`).join('')}</ol></section>`:''}
 ${group.map(g=>`<section id="p-${g.p}"${E?' lang="es"':''}><h2>${PL[g.p]}</h2><ol>${g.s.map(({id,k,d})=>`<li data-id="${id}"><button class="num" aria-label="Meaning ${k}, open menu">${k}</button><div class="txt"><p class="def" data-b="0">${d[7]?`<i>(${esc(d[7])})</i> `:''}${words_html(d[1],m[id+'.0']?.r)}</p>${exHtml({id,d})}</div>${rel('same as',d[3])}${rel('opposite',d[4])}${rel('a kind of',d[5])}${rel('for example',d[6])}</li>`).join('')}</ol></section>`).join('')}`;
-  const c=(E?es.keys:keys)[i][0]||'a',tab=$('tab'),q=/[a-z]/.test(c)?c.charCodeAt(0)-97:0;
-  tab.textContent=c.toUpperCase();tab.style.top=`calc(6rem + (100vh - 10rem)*${q/25})`;tab.hidden=false;
-  const rk=E?key:w;store.set('recent',[rk,...store.get('recent',[]).filter(x=>x!==rk)].slice(0,8));
+  tabFor(i,E);remember(E?key:w);
 }
 function ipaList(ipa){return !ipa?[]:typeof ipa==='string'?[['',ipa]]:ipa}
-function ipaHtml(ipa){const l=ipaList(ipa);if(!l.length)return'';
-  return `<p class="ipa">${l.map(([a,b])=>`<span>${a?`<i>${esc(a)}</i> `:''}/${esc(b.replace('~',''))}/${b[0]==='~'?' <small>approximate</small>':''}</span>`).join('')}</p>`}
+function ipaHtml(ipa,w){
+  return `<p class="ipa"><button class="spk" id="say" aria-label="Listen to ${esc(w)}" title="Listen">${ICONS.speaker}</button>${ipaList(ipa).map(([a,b])=>`<span>${a?`<i>${esc(a)}</i> `:''}/${esc(b.replace('~',''))}/${b[0]==='~'?' <small>approximate</small>':''}</span>`).join('')}</p>`}
 function home(){
   document.title='Headword, a dictionary of English';
   const r=store.get('recent',[]);
-  main.innerHTML=`<div class="title"><h1>Headword</h1><p class="sub">a dictionary of English</p><div class="rule"></div><p>${words.length.toLocaleString('en-GB')} words and phrases</p><div class="acts mid"><button class="btn" id="open">Open at any page</button>${installer?'<button class="btn" id="install">Install on this device</button>':''}</div>${r.length?`<p class="recent" style="margin-top:2rem"><i>Last looked up</i><br>${r.map(w=>`<a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a>`).join(' ')}</p>`:''}<p style="margin-top:1.4rem">${es.on?'Spanish is on this device. <button class="txtbtn" id="rmes">Remove it</button>':`<button class="txtbtn" id="addes">Add Spanish</button> (${ES_SIZE})`}</p></div>`;
+  main.innerHTML=`<div class="title"><h1>Headword</h1><p class="sub">${mode==='syn'?'a book of synonyms':'a dictionary of English'}</p><div class="rule"></div><p>${words.length.toLocaleString('en-GB')} words and phrases</p><div class="acts mid"><button class="btn" id="open">Open at any page</button>${installer?'<button class="btn" id="install">Install on this device</button>':''}</div>${r.length?`<p class="recent" style="margin-top:2rem"><i>Last looked up</i><br>${r.map(w=>`<a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a>`).join(' ')}</p>`:''}<p style="margin-top:1.4rem">${es.on?'Spanish is on this device. <button class="txtbtn" id="rmes">Remove it</button>':`<button class="txtbtn" id="addes">Add Spanish</button> (${ES_SIZE})`}</p></div>`;
 }
 function missing(h){
   document.title='Not found · Headword';const s=suggest(h);
@@ -320,7 +367,7 @@ function missing(h){
 }
 function notebook(){
   document.title='Highlights · Headword';const l=Object.entries(marks).reverse();
-  main.innerHTML=`<h1>Highlights</h1>${l.length?`<div class="acts" style="margin-bottom:1.6rem"><button class="btn" id="copyall">Copy all</button></div>${l.map(([w,b])=>`<div class="note"><h3><a href="${esc(linkOf(w))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3>${Object.values(b).map(x=>`<p class="def">${words_html(x.t,x.r)}</p>`).join('')}</div>`).join('')}`:'<p>Nothing here yet. In any entry, hold a word, slide to take in more, and choose Highlight.</p>'}`;
+  main.innerHTML=`<h1>Highlights</h1>${l.length?`<div class="acts" style="margin-bottom:1.6rem"><button class="btn" id="copyall">Copy all</button></div>${l.map(([w,b])=>`<div class="note"><h3><a href="${esc(linkOf(w,'dict'))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3>${Object.values(b).map(x=>`<p class="def">${words_html(x.t,x.r)}</p>`).join('')}</div>`).join('')}`:'<p>Nothing here yet. In any entry, hold a word, slide to take in more, and choose Highlight.</p>'}`;
   scrollTo(0,0);
 }
 
@@ -329,6 +376,7 @@ let sel=null,press=null;
 const tok=e=>e?.closest?.('#main li .txt span[data-i]');
 const isWord=s=>/[\p{L}\p{N}]/u.test(s.textContent);
 function paint(){main.querySelectorAll('.sel').forEach(s=>s.classList.remove('sel'));if(!sel)return;const [a,b]=range();for(const s of sel.p.querySelectorAll('[data-i]'))if(+s.dataset.i>=a&&+s.dataset.i<=b)s.classList.add('sel')}
+const held=a=>a.classList.contains('hw')?headMenu(a):refMenu(a);
 const range=()=>[Math.min(sel.a,sel.b),Math.max(sel.a,sel.b)];
 function start(s){sel={p:s.parentNode,a:+s.dataset.i,b:+s.dataset.i,ref:null};paint()}
 function extend(x,y){
@@ -339,10 +387,10 @@ function extend(x,y){
   if(s&&isWord(s)&&+s.dataset.i!==sel.b){sel.b=+s.dataset.i;paint()}
 }
 main.addEventListener('pointerdown',e=>{
-  if(e.button||!e.isPrimary)return;const s=tok(e.target),ref=e.target.closest('.rel a[data-w]');
+  if(e.button||!e.isPrimary)return;const s=tok(e.target),ref=e.target.closest('a[data-w],.hw');
   if(!(s&&isWord(s))&&!ref)return;
   closeMenu();press={s,ref,x:e.clientX,y:e.clientY,on:false,mouse:e.pointerType==='mouse'};
-  const p=press;p.t=setTimeout(()=>{if(press===p){p.on=true;if(ref){p.used=true;refMenu(ref)}else start(s);navigator.vibrate?.(12)}},380);
+  const p=press;p.t=setTimeout(()=>{if(press===p){p.on=true;if(ref)held(ref);else start(s);navigator.vibrate?.(12)}},380);
 });
 addEventListener('pointermove',e=>{
   if(!press)return;const far=Math.hypot(e.clientX-press.x,e.clientY-press.y)>9;
@@ -359,8 +407,8 @@ addEventListener('pointerup',e=>{
 addEventListener('pointercancel',()=>{if(press){clearTimeout(press.t);press=null;if($('menu').hidden){sel=null;paint()}}});
 function swallow(){const f=e=>{e.preventDefault();e.stopPropagation()};addEventListener('click',f,{capture:true,once:true});setTimeout(()=>removeEventListener('click',f,true),60)}
 main.addEventListener('contextmenu',e=>{
-  const s=tok(e.target),ref=e.target.closest('.rel a[data-w]');if(!s&&!ref)return;e.preventDefault();
-  if(e.button===2&&!press){if(ref)refMenu(ref);else if(isWord(s)){start(s);selMenu()}}
+  const s=tok(e.target),ref=e.target.closest('a[data-w],.hw');if(!s&&!ref)return;e.preventDefault();
+  if(e.button===2&&!press){if(ref)held(ref);else if(isWord(s)){start(s);selMenu()}}
 });
 function sense(li){for(const g of cur.group)for(const s of g.s)if(s.id===li.dataset.id)return{...s,p:g.p}}
 function copyDef(s){copy(`${cur.w} (${(cur.lang==='es'?POSES:POS)[s.p]}): ${s.d[1]}`,'Definition copied.')}
@@ -370,37 +418,65 @@ function selMenu(){
   const box=marks[cur.key]?.[id],hit=box?.r.filter(([a,c])=>a<=y&&c>=x)||[],items=[];
   const E=cur.lang==='es',f=E?findEs(text):find(text),W=E?es.words:words;
   const box2=(sel.all?li.querySelector('.num'):[...sel.p.querySelectorAll('.sel')].at(-1)).getBoundingClientRect();
-  if(f>=0&&!sel.all){items.push([`Open “${W[f]}”`,()=>{location.hash=link(W[f],cur.lang)}]);items.push(['Translate',()=>translate(f,cur.lang,box2)])}
-  if(sel.all&&!E)items.push(['Translate this meaning',()=>ask('Translations are in the Spanish part.',()=>{if(!inSpanish(s))toast('There is no Spanish word listed for this meaning.')})]);
+  if(sel.all&&!E)items.push(['Translate this meaning',()=>ask('Translations are in the Spanish part.',()=>oneMeaning(s,box2))]);
   const inside=hit.some(([a,c])=>a<=x&&c>=y);
   if(!inside)items.push(['Highlight',()=>{const r=[...(box?.r||[]).filter(q=>!hit.includes(q)),[Math.min(x,...hit.map(q=>q[0])),Math.max(y,...hit.map(q=>q[1]))]].sort((a,c)=>a[0]-c[0]);
     const m=marks[cur.key]||{};delete marks[cur.key];m[id]={r,t};marks[cur.key]=m;saveMarks();repaint(li,b,r)}]);
   if(hit.length)items.push(['Remove highlight',()=>{const r=box.r.filter(q=>!hit.includes(q)),m=marks[cur.key];if(r.length)box.r=r;else delete m[id];if(!Object.keys(m).length)delete marks[cur.key];saveMarks();repaint(li,b,r)}]);
-  items.push(['Copy definition',()=>copyDef(s)]);
-  if(!sel.all)items.push(['Listen',()=>say(text,cur.lang)]);
+  const copyIt=()=>copyDef(s);
+  if(f>=0&&!sel.all){openMenu(wordItems(f,cur.lang,box2,{extra:items,copy:copyIt,text}),box2);return}
+  items.push(['Copy definition',copyIt]);if(!sel.all)items.push(['Listen',()=>say(text,cur.lang)]);
   openMenu(items,box2);
 }
 function repaint(li,b,r){li.querySelectorAll(`[data-b="${b}"] [data-i]`).forEach(s=>s.classList.toggle('hl',!!marked(r,+s.dataset.i)))}
-/* Spanish under one meaning of the open entry */
-function inSpanish(s){
-  const x=es.tr?.[cur.i]?.[s.j];if(!x)return false;if(cur.shown.has(s.id))return true;cur.shown.set(s.id,x.split('|').join(', '));
-  main.querySelector(`li[data-id="${s.id}"] .txt`).insertAdjacentHTML('afterend',`<p class="rel sp"><i>en español</i><span lang="es">${spLinks(x)}</span></p>`);return true;
+/* the whole word in Spanish, above the definitions */
+const spLinks=x=>x.split('|').map(w=>wordLink(w,'es')).join(', ');
+function showTranslation(all){
+  const c=cur,rows=[];
+  for(const g of c.group)for(const s of g.s){const x=es.tr?.[c.i]?.[s.j];if(!x)continue;c.shown.set(s.id,x.split('|').join(', '));const o=rows.find(r=>r.x===x&&r.p===g.p);if(!o)rows.push({x,p:g.p,h:s.d[1]})}
+  if(!rows.length){toast('There is no Spanish listed for this word.');return}
+  const many=c.group.length>1,cutAt=all||rows.length<7?rows.length:5;
+  $('trbox').innerHTML=`<section class="en"><h2 lang="es">en español</h2><ol>${rows.slice(0,cutAt).map(r=>`<li><span class="big">${spLinks(r.x)}</span><small>${many?POS[r.p]+': ':''}${esc(r.h)}</small></li>`).join('')}</ol>${cutAt<rows.length?`<button class="txtbtn" id="trall">Show ${rows.length-cutAt} more</button>`:''}</section>`;
+  const t=$('tr');t.setAttribute('aria-pressed','true');t.textContent='Hide translation';
+  if($('trbox').getBoundingClientRect().top>innerHeight*.6||$('trbox').getBoundingClientRect().top<100)$('trbox').scrollIntoView();
 }
-const spLinks=x=>x.split('|').map(w=>es.at.has(w.toLowerCase())?`<a href="${esc(link(w,'es'))}">${esc(w)}</a>`:esc(w)).join(', ');
+function hideTranslation(){$('trbox').innerHTML='';cur.shown.clear();const t=$('tr');t.setAttribute('aria-pressed','false');t.textContent='Translate'}
+function translateEntry(){const c=cur;ask('Translations are in the Spanish part.',()=>{if(cur===c&&$('trbox'))showTranslation()})}
+/* the menu every word gets: held words, links and the headword. Add new actions here */
+function wordItems(i,lang,box,o={}){
+  const w=(lang==='es'?es.words:words)[i],l=[];
+  if(!o.self)l.push([`Open “${w}”`,()=>{location.hash=link(w,lang)}]);
+  l.push(['Translate',o.translate||(()=>translate(i,lang,box))]);
+  l.push(mode==='syn'&&o.self?['Full entry',()=>setMode('dict')]:['Synonyms',()=>{const h=link(w,lang,'syn');if(location.hash!==h)location.hash=h}]);
+  if(o.extra)l.push(...o.extra);
+  if(o.copy)l.push(['Copy definition',o.copy]);
+  l.push(['Listen',()=>say(o.text||w,lang)]);return l;
+}
+function headMenu(b){
+  const s=cur.group[0]&&{...cur.group[0].s[0],p:cur.group[0].p},box=b.getBoundingClientRect();
+  openMenu(wordItems(cur.i,cur.lang,box,{self:true,copy:s&&(()=>copyDef(s)),translate:cur.lang==='en'&&$('tr')?translateEntry:undefined}),box);b.classList.add('on');
+}
 /* a held word, translated meaning by meaning */
 function translate(i,lang,rect){
   ask('Translations are in the Spanish part.',async()=>{
     let rows=[],more=0;
     try{
-      if(lang==='es'){const e=(await entryEs(i))[1]||[];rows=e.slice(0,4).map(([a,b])=>[a.split(', ').map(x=>at.has(x.toLowerCase())?`<a href="${esc(link(x))}">${esc(x)}</a>`:esc(x)).join(', '),b]);more=e.length-rows.length}
+      if(lang==='es'){const e=(await entryEs(i))[1]||[];rows=e.slice(0,4).map(([a,b])=>[a.split(', ').map(x=>wordLink(x)).join(', '),b]);more=e.length-rows.length}
       else{const t=es.tr[i]||[],e=(await entry(i))[1],l=t.map((x,j)=>[x,e[j]?.[1]]).filter(x=>x[0]);rows=l.slice(0,4).map(([x,d])=>[spLinks(x),d]);more=l.length-rows.length}
     }catch{toast('That did not open. Check your connection.');return}
     const w=(lang==='es'?es.words:words)[i];
     if(!rows.length){toast(`There is no translation listed for “${w}”.`);return}
-    const m=$('menu');m.innerHTML=`<div class="pan"><p><b>${esc(w)}</b></p>${rows.map(([a,b])=>`<p>${a}<small>${esc(b)}</small></p>`).join('')}${more>0?`<p><a href="${esc(link(w,lang))}">${more} more in the full entry</a></p>`:''}</div>`;place(rect);
+    const m=$('menu');m.innerHTML=`<div class="pan"><p><b>${esc(w)}</b></p>${rows.map(([a,b])=>`<p>${a}<small>${esc(b)}</small></p>`).join('')}${more>0?`<p><a href="${esc(link(w,lang,'dict'))}">${more} more in the full entry</a></p>`:''}</div>`;place(rect);
   });
 }
-function refMenu(a){const w=a.dataset.w,s=sense(a.closest('li')),box=a.getBoundingClientRect();if(!w)return;openMenu([[`Open “${w}”`,()=>{location.hash=link(w)}],['Translate',()=>translate(find(w),'en',box)],['Copy definition',()=>copyDef(s)],['Listen',()=>say(w)]],a.getBoundingClientRect())}
+function refMenu(a){
+  const w=a.dataset.w,l=a.dataset.l||'en',i=(l==='es'?es.at:at).get(w.toLowerCase()),li=a.closest('li[data-id]'),s=li&&sense(li),box=a.getBoundingClientRect();
+  if(i!==undefined)openMenu(wordItems(i,l,box,{copy:s&&(()=>copyDef(s))}),box);
+}
+function oneMeaning(s,box){ // from a meaning's number
+  const x=es.tr?.[cur.i]?.[s.j];if(!x){toast('There is no Spanish word listed for this meaning.');return}
+  $('menu').innerHTML=`<div class="pan"><p class="big" style="margin:0">${spLinks(x)}</p></div>`;place(box);
+}
 function openMenu(items,r){
   const m=$('menu');m.innerHTML='';for(const [l,f] of items){const b=document.createElement('button');b.setAttribute('role','menuitem');b.textContent=l;b.onclick=()=>{closeMenu();f()};m.append(b)}
   place(r);m.firstChild.focus({preventScroll:true,focusVisible:false});
@@ -410,22 +486,21 @@ function place(r){
   m.style.left=Math.max(16,Math.min(r.left,W-m.offsetWidth-16))+'px';
   const below=r.bottom+10+m.offsetHeight<innerHeight;m.style.top=scrollY+(below?r.bottom+10:Math.max(8,r.top-m.offsetHeight-10))+'px';
 }
-function closeMenu(){$('menu').hidden=true;if(sel){sel=null;paint()}}
+function closeMenu(){$('menu').hidden=true;main.querySelector('.hw.on')?.classList.remove('on');if(sel){sel=null;paint()}}
 addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))closeMenu()},true);
 $('menu').addEventListener('keydown',e=>{const b=[...$('menu').children],i=b.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}});
 
 /* ---- clicks ---- */
 main.addEventListener('click',e=>{
-  const t=e.target,j=t.closest('[data-jump]'),n=t.closest('.num');
+  const t=e.target,j=t.closest('[data-jump]'),n=t.closest('button.num');
   if(j){e.preventDefault();$('p-'+j.dataset.jump).scrollIntoView();return}
   if(n){closeMenu();const p=n.parentNode.querySelector('.def'),l=p.querySelectorAll('[data-i]');sel={p,a:0,b:l.length-1,all:true};paint();selMenu();return}
-  if(t.id==='say')say(cur.w,cur.lang);
+  if(t.closest('#say'))say(cur.w,cur.lang);
+  if(t.closest('.hw')){headMenu(t.closest('.hw'));return}
+  if(t.id==='trall')showTranslation(true);
   if(t.id==='addes')ask('The Spanish part is not on this device yet.',route);
   if(t.id==='rmes')removeSpanish();
-  if(t.id==='tr'){
-    if(t.getAttribute('aria-pressed')==='true'){main.querySelectorAll('.sp').forEach(x=>x.remove());cur.shown.clear();t.setAttribute('aria-pressed','false');t.textContent='Translate';return}
-    const c=cur;ask('Translations are in the Spanish part.',()=>{if(cur!==c)return;let n=0;for(const g of c.group)for(const s of g.s)n+=inSpanish(s);if(n){t.setAttribute('aria-pressed','true');t.textContent='Hide Spanish'}else toast('There is no Spanish listed for this word.')});
-  }
+  if(t.id==='tr'){if(t.getAttribute('aria-pressed')==='true')hideTranslation();else translateEntry()}
   if(t.id==='pic')picture(t);
   if(t.id==='open'){let i;do i=Math.floor(Math.random()*words.length);while(!freq[i]);location.hash=link(words[i])}
   if(t.id==='install'&&installer){installer.prompt();installer=null;t.remove()}
@@ -531,7 +606,7 @@ function toast(t,act){const e=$('toast');e.textContent='';const s=document.creat
 function copy(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok),()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const k=document.execCommand('copy');a.remove();toast(k?ok:'This browser did not allow copying.')})}
 const THEMES={light:['Light','#ffffff'],sepia:['Sepia','#f5ead3'],dark:['Dark','#111111']};
 const nextTheme=t=>({light:'sepia',sepia:'dark',dark:'light'})[t];
-function theme(t){if(!THEMES[t])t='light';document.documentElement.dataset.theme=t;const n=THEMES[nextTheme(t)][0];$('theme').textContent=n;$('theme').setAttribute('aria-label',`Switch to the ${n.toLowerCase()} theme`);document.querySelector('meta[name=theme-color]').content=THEMES[t][1]}
+function theme(t){if(!THEMES[t])t='light';document.documentElement.dataset.theme=t;const n=THEMES[nextTheme(t)][0].toLowerCase(),b=$('theme');b.innerHTML=ICONS[t];b.title=`Theme: ${t}`;b.setAttribute('aria-label',`Theme: ${t}. Switch to ${n}`);document.querySelector('meta[name=theme-color]').content=THEMES[t][1]}
 theme(store.get('theme','light'));
 $('theme').onclick=()=>{const t=nextTheme(document.documentElement.dataset.theme);theme(t);store.set('theme',t)};
 let installer=null;
@@ -542,8 +617,9 @@ async function offline(){
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
   try{
     await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-    const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
+    const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js','data/near.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
     const have=new Set((await c.keys()).map(r=>r.url)),todo=all.filter(u=>!have.has(new URL(u,location.href).href)),off=$('off');
+    if(es.on){const e=await caches.open(ES_CACHE),k=new Set((await e.keys()).map(r=>r.url));for(const u of ES_FILES())if(!k.has(new URL(u,location.href).href))await e.add(u)} // files added since it was downloaded
     if(!todo.length){off.textContent='Saved for offline use';return}
     if(navigator.connection?.saveData){off.textContent='Data saver is on, so pages are saved as you read';return}
     navigator.storage?.persist?.();let done=all.length-todo.length;
@@ -551,7 +627,7 @@ async function offline(){
     await Promise.all([work(),work(),work(),work()]);off.textContent='Saved for offline use';
   }catch{$('off').textContent='Not fully saved for offline use yet'}
 }
-script('data/index.js').then(()=>{route();if(es.on)spanish().then(()=>{if(cur?.lang==='en'&&!scrollY&&es.at.has(cur.key)&&!main.querySelector('.sp')&&$('menu').hidden)route()},()=>{});setTimeout(offline,1500)},()=>{main.innerHTML='<h1 class="long">The dictionary did not load</h1><p>Check your connection and reload the page.</p>'});
+script('data/index.js').then(()=>{route();if(es.on)spanish().then(()=>{if(cur?.lang==='en'&&!scrollY&&es.at.has(cur.key)&&!main.querySelector('#trbox section')&&$('menu').hidden)route()},()=>{});setTimeout(offline,1500)},()=>{main.innerHTML='<h1 class="long">The dictionary did not load</h1><p>Check your connection and reload the page.</p>'});
 </script>
 </body>
 </html>
