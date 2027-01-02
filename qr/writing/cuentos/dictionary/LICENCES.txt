@@ -58,3 +58,15 @@ SOFTWARE.
 FONTS
 
 Old Standard TT and EB Garamond, SIL Open Font License 1.1, https://openfontlicense.org
+
+SPANISH
+
+Spanish definitions: Wikcionario (https://es.wiktionary.org), by its contributors, CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Taken from the April 2025 extraction by kaikki.org and
+wiktionary-to-yomitan; shortened and rearranged for this dictionary. The files in es/ that hold these
+definitions are shared under the same licence.
+
+Translations: Multilingual Central Repository 3.0 (http://adimen.si.ehu.es/web/MCR/), CC BY 3.0, through the
+Open Multilingual Wordnet; matched to WordNet 3.1.
+
+Order of Spanish words: FrequencyWords by Hermit Dave, from OpenSubtitles 2018, CC BY-SA 4.0.
