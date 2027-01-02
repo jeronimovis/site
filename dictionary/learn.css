@@ -86,8 +86,9 @@ h1.sec small{font-size:.55em;color:var(--soft)}
   .slots>*{font-size:1.9rem}
 }
 @media(max-width:34rem){
-  .tabs{gap:.5rem;justify-content:space-between}.tabs button{font-size:1.06rem}
+  .tabs{gap:.5rem;justify-content:space-between}.tabs button{font-size:1.15rem}
+  .long{display:none}.short{display:inline}
   .vl a{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:.7rem}
   .match{gap:.4rem}.match button{font-size:1.1rem;padding:.4rem .55rem}
 }
-@media(max-width:22rem){.tabs button{font-size:.95rem}}
+@media(max-width:22rem){.tabs button{font-size:1.05rem}}

@@ -165,7 +165,8 @@ const GAMES={
   spell:['Listen and spell','Hear a word and write it',spell],
   match:['Match','Join five words to their meanings',match],
   choose:['Choose the word','One meaning, four words',s=>quiz(s,pickWord)],
-  phrase:['Complete the phrase','Find the missing word',s=>quiz(s,pickPhrase)]
+  phrase:['Complete the phrase','Find the missing word',s=>quiz(s,pickPhrase)],
+  rhyme:['Which doesn’t rhyme?','Three words rhyme and one only looks as if it does',async s=>{await rhymes();return quiz(s,pickRhyme)}]
 };
 async function games(p,t,key){
   const lv=LV.includes(p[1])?p[1]:level();if(!lv){chooseLevel('Games',key);return}
@@ -260,11 +261,11 @@ async function match(s){
 /* ten questions with four answers each */
 async function quiz(s,make){
   const V=await vocabOf(s.lv);let Q,i,ok,miss,got;
-  const start=async()=>{Q=await make(V);i=ok=0;miss=[];got=-1};await start();
+  const start=async()=>{Q=await make(V,s.lv);i=ok=0;miss=[];got=-1};await start();
   const draw=()=>{const q=Q[i];if(!q){const M=miss;paintGame(`<p class="score">${ok} of ${Q.length}</p>${M.length?`<h2>look at these again</h2><ul class="vl">${M.map(x=>`<li><a href="${esc(href(x.w))}"><b>${esc(x.w)}</b><span>${esc(x.def)}</span></a></li>`).join('')}</ul>`:'<p>You got them all.</p>'}<div class="acts"><button class="btn" data-next>Ten more</button></div>`);msg('');end();return}
-    paintGame(`<p class="no">${i+1} of ${Q.length}</p>${q.top?`<p class="ask">${q.top}</p>`:''}<p class="clue">${esc(q.row.def)}</p><div class="opts">${q.opts.map((o,k)=>`<button data-o="${k}" class="${got<0?'':o===q.a?'right':k===got?'wrong':''}"${got<0?'':' disabled'}><i>${k+1}</i>${esc(o)}</button>`).join('')}</div>`)};
-  const pick=k=>{const q=Q[i];if(!q||got>=0||!q.opts[k])return;got=k;draw();if(q.opts[k]===q.a){ok++;msg('That’s right.')}else{miss.push(q.row);msg(`It is “${q.a}”.`)}
-    $('gend').innerHTML=`<div class="acts"><button class="btn" data-next>${i<Q.length-1?'Next':'See the score'}</button></div>`;const b=$('gend').querySelector('button');b.focus({preventScroll:true,focusVisible:false});if(b.getBoundingClientRect().bottom>innerHeight)b.scrollIntoView({block:'nearest'})};
+    paintGame(`<p class="no">${i+1} of ${Q.length}</p>${q.top?`<p class="ask">${q.top}</p>`:''}${q.say?'':`<p class="clue">${esc(q.row.def)}</p>`}<div class="opts">${q.opts.map((o,k)=>`<button data-o="${k}" class="${got<0?'':o===q.a?'right':k===got?'wrong':''}"${got<0?'':' disabled'}><i>${k+1}</i>${esc(o)}</button>`).join('')}</div>`)};
+  const pick=k=>{const q=Q[i];if(!q||got>=0||!q.opts[k])return;got=k;draw();if(q.opts[k]===q.a){ok++;msg('That’s right.')}else{miss.push(q.row);msg(`It is “${q.a}”.`)}if(q.say)msg(`“${q.a}” doesn’t rhyme with ${q.say}.`);
+    $('gend').innerHTML=`<div class="acts"><button class="btn" data-next>${i<Q.length-1?'Next':'See the score'}</button>${q.say?`<button class="btn" data-say="${esc(q.opts.join(', '))}">Listen to all four</button>`:''}</div>`;const b=$('gend').querySelector('button');b.focus({preventScroll:true,focusVisible:false});if(b.getBoundingClientRect().bottom>innerHeight)b.scrollIntoView({block:'nearest'})};
   return{draw,click(b){if(b.dataset.o)pick(+b.dataset.o)},key(k){if(/^[1-4]$/.test(k)){pick(+k-1);return true}},
     async next(){if(Q[i]){i++;got=-1}else{const g=G;await start();if(G!==g)return}msg('');end();draw()}};
 }
@@ -287,6 +288,25 @@ function pickPhrase(V){
     const o=shuffle(from.filter(fits)).slice(0,3);
     return{row:q.x,a:q.a,opts:shuffle([q.a,...o]),top:q.p.map((w,j)=>j===q.i?'<span class="gap"></span>':esc(w)).join(' ')};
   });
+}
+
+/* three words that rhyme and one that doesn't. The lower levels join in, as there are few short words in one level alone */
+const TWO=/^(read|lead|live|wind|tear|bow|row|close|use|minute|wound|sow|content|object|present|house|excuse|record|bass|dove|desert|abuse|refuse|import|export|progress|project|been|says|either|neither|bath|path)$/;
+async function pickRhyme(V,lv){
+  const P=[...V];for(const l of LV.slice(0,LV.indexOf(lv)).reverse())try{P.push(...await vocabOf(l))}catch{}
+  const S=new Map,at3=new Map;for(const [k,l] of rhyme.by)for(const x of l){const y=S.get(x.i);if(y)y.two=true;else S.set(x.i,{k,n:x.n,a:x.a})}
+  const W=[],had=new Set;for(const row of P){const w=row.w;if(had.has(w)||!/^[a-z]{2,8}$/.test(w)||TWO.test(w))continue;const i=at.get(w),s=i!==undefined&&S.get(i);if(!s||s.two||s.a||s.n>2)continue;had.add(w);W.push({...s,i,w,row})}
+  for(const x of W){const g=at3.get(x.k)||at3.set(x.k,[]).get(x.k);if(!g.some(y=>rhyme.same.get(x.i)?.includes(y.i)))g.push(x)}
+  const tail=(a,b)=>{let n=0;while(n<4&&a.at(-1-n)&&a.at(-1-n)===b.at(-1-n))n++;return n},out=[],used=new Set;
+  const sets=shuffle([...at3.values()].filter(g=>g.length>2)).map(g=>{
+    const odd=shuffle(W).filter(x=>!x.k.endsWith(g[0].k)&&!g[0].k.endsWith(x.k)&&loose(x.k)!==loose(g[0].k)).map(x=>({x,t:Math.max(...g.map(y=>y.w===x.w?0:tail(x.w,y.w)))})).sort((a,b)=>b.t-a.t);
+    return{g,odd:odd.filter(o=>o.t>=Math.min(3,odd[0].t))}}).sort((a,b)=>Math.min(3,b.odd[0].t)-Math.min(3,a.odd[0].t));
+  for(const {g,odd} of shuffle(sets.slice(0,24))){
+    const o=shuffle(odd).find(o=>!used.has(o.x.w))?.x;if(!o)continue;
+    const like=[...shuffle(g)].sort((a,b)=>tail(b.w,o.w)-tail(a.w,o.w)),three=[like[0],...shuffle(like.slice(1)).slice(0,2)];
+    used.add(o.w);out.push({row:o.row,a:o.w,say:three.map(x=>x.w).join(', ').replace(/, ([^,]*)$/,' and $1'),opts:shuffle([o,...three].map(x=>x.w))});if(out.length>9)break;
+  }
+  return out;
 }
 
 /* ---- clicks, keys and the way in from index.html ---- */
@@ -312,7 +332,7 @@ async function show(h,t){
     else if(p[0]==='~word'&&!await word(h.slice(6),t,true))missing(h.slice(6));
   }catch(e){console.error(e);if(t===turn)failed()}
 }
-/* keep the chosen level for offline use */
-async function keep(){const l=level(),c=await caches.open('headword-shell-1');for(const f of ['categories.tsv','tests.json',...(l?[`vocab-${l}.tsv`,`games-${l}.tsv`]:[])])if(!await c.match('vocab/'+f))await c.add('vocab/'+f)}
+/* keep the chosen level for offline use, with the word lists of the easier ones */
+async function keep(){const l=level(),c=await caches.open('headword-shell-1');for(const f of ['categories.tsv','tests.json',...(l?[`games-${l}.tsv`,...LV.slice(0,LV.indexOf(l)+1).map(x=>`vocab-${x}.tsv`)]:[])])if(!await c.match('vocab/'+f))await c.add('vocab/'+f)}
 return{show,leave,simple,word,key,keep,mode:h=>h.startsWith('~games')?'games':/^~(vocab|test|word)/.test(h)?'vocab':''};
 })();

@@ -102,8 +102,10 @@ progress::-webkit-progress-bar{background:none}progress::-webkit-progress-value{
 .tabs button{min-height:44px;font:italic 400 1.2rem/1 "Old Standard",Georgia,serif;color:var(--soft);border-bottom:2px solid transparent}
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .tabs button:hover{color:var(--ink)}
+.short{display:none}
 .big{font-size:1.5rem;line-height:1.3}
 .syn li{margin-bottom:1.15rem}
+.rhymes{margin:0;line-height:1.55;text-wrap:pretty}
 .syn .num{top:.45rem;min-height:0}
 .syn small{font-size:1.05rem;line-height:1.3;color:var(--soft);font-style:italic;display:block}
 #menu{position:absolute;z-index:9;background:var(--paper);border:1.5px solid var(--ink);min-width:13rem;max-width:calc(100vw - 2rem);padding:.25rem 0}
@@ -189,7 +191,7 @@ footer{border-top:1px solid var(--ink);margin-top:3rem;padding:.9rem 0 4.5rem;fo
   <form id="f" role="search"><label for="q"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></label><input id="q" type="search" placeholder="Look up a word" aria-label="Look up a word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="list"><ul id="list" role="listbox" hidden></ul></form>
   <a href="#~highlights">Highlights</a>
   <button id="theme"></button>
-</div><div class="wrap tabs"><button id="m-dict" aria-pressed="true">Dictionary</button><button id="m-syn" aria-pressed="false">Synonyms</button><button id="m-vocab" aria-pressed="false">Vocabulary</button><button id="m-games" aria-pressed="false">Games</button></div></header>
+</div><div class="wrap tabs"><button id="m-dict" aria-pressed="true" aria-label="Dictionary"><span class="long">Dictionary</span><span class="short">Dict</span></button><button id="m-syn" aria-pressed="false" aria-label="Synonyms"><span class="long">Synonyms</span><span class="short">Syn</span></button><button id="m-rhyme" aria-pressed="false">Rhymes</button><button id="m-vocab" aria-pressed="false" aria-label="Vocabulary"><span class="long">Vocabulary</span><span class="short">Vocab</span></button><button id="m-games" aria-pressed="false">Games</button></div></header>
 <main class="wrap" id="main"><p style="margin-top:3rem"><i>Opening the dictionary…</i></p></main>
 <nav id="az" aria-label="Go to a letter"></nav>
 <div class="wrap"><footer><span>Definitions: WordNet 3.1 © Princeton University. Spanish: Wikcionario and the Multilingual Central Repository. <a href="LICENCES.txt">Licences</a></span><span id="off"></span></footer></div>
@@ -211,8 +213,8 @@ const ICONS={
   light:icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/>'),
   sepia:icon('<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5v13"/>'),
   dark:icon('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>')};
-let mode='dict'; // 'syn' shows only synonyms; its links start with #syn: ; 'vocab' and 'games' are in learn.js
-const link=(w,l,m=mode)=>'#'+(m==='syn'?'syn:':'')+(l==='es'?'es:':'')+encodeURIComponent(w);
+let mode='dict'; // 'syn' shows only synonyms; its links start with #syn: ; 'rhyme' shows only rhymes, with #rhyme: ; 'vocab' and 'games' are in learn.js
+const link=(w,l,m=mode)=>'#'+(m==='syn'||m==='rhyme'?m+':':'')+(l==='es'?'es:':'')+encodeURIComponent(w);
 const wordLink=(w,l='en')=>{const i=l==='es'?es.at.get(w.toLowerCase()):at.get(w.toLowerCase());return i===undefined?esc(w):`<a href="${esc(link(w,l))}" data-w="${esc(w)}" data-l="${l}"${l==='es'?' lang="es"':''}>${esc(w)}</a>`};
 const nameOf=k=>k.replace(/^es:/,''),linkOf=(k,m)=>k.startsWith('es:')?link(nameOf(k),'es',m):link(k,'en',m);
 const POSES={n:'sustantivo',v:'verbo',a:'adjetivo',r:'adverbio',p:'nombre propio',l:'locución',i:'interjección',o:'pronombre',u:'numeral',c:'conjunción',e:'preposición',t:'artículo',x:'contracción',b:'abreviatura',s:'refrán',f:'afijo'};
@@ -357,31 +359,32 @@ const words_html=(t,r)=>tokens(t).map((x,i)=>`<span data-i="${i}"${marked(r,i)?'
 
 /* ---- pages ---- */
 let cur=null,turn=0;
-function paintMode(){for(const m of ['dict','syn','vocab','games'])$('m-'+m).setAttribute('aria-pressed',String(mode===m));$('q').placeholder=mode==='syn'?'Find synonyms':'Look up a word'}
-function setMode(m){if(m===mode)return;const c=cur;mode=m;paintMode();if(c)location.hash=link(c.w,c.lang);else if(!location.hash.slice(1))home();else location.hash=''}
-$('m-dict').onclick=()=>setMode('dict');$('m-syn').onclick=()=>setMode('syn');
+function paintMode(){for(const m of ['dict','syn','rhyme','vocab','games'])$('m-'+m).setAttribute('aria-pressed',String(mode===m));$('q').placeholder=mode==='syn'?'Find synonyms':mode==='rhyme'?'Find rhymes':'Look up a word'}
+function setMode(m){if(m===mode)return;const c=cur;mode=m;paintMode();if(c&&!(m==='rhyme'&&c.lang==='es'))location.hash=link(c.w,c.lang);else if(!location.hash.slice(1))home();else location.hash=''}
+$('m-dict').onclick=()=>setMode('dict');$('m-syn').onclick=()=>setMode('syn');$('m-rhyme').onclick=()=>setMode('rhyme');
 for(const m of ['vocab','games'])$('m-'+m).onclick=()=>{location.hash='~'+m};
 async function route(){
   closeMenu();hideList();dock();learn.leave();
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
   const t=++turn;
   $('tab').hidden=true;cur=null;$('q').value='';
-  if(h)mode=learn.mode(h)||(h.startsWith('syn:')?'syn':'dict');else if(mode!=='syn')mode='dict';
-  if(mode==='syn')h=h.replace(/^syn:/,'');
+  if(h)mode=learn.mode(h)||(h.match(/^(syn|rhyme):/)?.[1]||'dict');else if(mode!=='syn'&&mode!=='rhyme')mode='dict';
+  h=h.replace(/^(syn|rhyme):/,'');
   paintMode();
   if(!h){home();return}
   if(h==='~highlights'){notebook();return}
   if(learn.mode(h)){await learn.show(h,t);return}
   if(h.startsWith('es:')){
     const w=h.slice(3);
+    if(mode==='rhyme'){main.innerHTML=spread(`<h1 style="--n:${longest(w)}" lang="es">${esc(w)}</h1>`,`<p>The rhymes are only for English words. <a href="${esc(link(w,'es','dict'))}">See the Spanish entry</a></p>`);letter('');document.title=w+' · aheadword';return}
     if(!es.on){main.innerHTML=spread(`<h1>${esc(w)}</h1>`,`<p>This is a page of the Spanish part, which is not on this device yet.</p><div class="acts"><button class="btn" id="addes">Add Spanish</button></div>`);document.title=w+' · aheadword';ask(`“${w}” is in the Spanish part.`,route);return}
     try{await spanish();const i=findEs(w);if(t!==turn)return;if(i<0){missing(w);return}const e=await entryEs(i);if(t===turn)mode==='syn'?showSyn(i,[0,e[0]],'es'):show(i,[0,e[0]],'es',e[1])}
     catch{if(t===turn)main.innerHTML=spread(`<h1>${esc(w)}</h1>`,`<p>This page did not open. Connect to the internet and try again.</p>`)}
     scrollTo(0,0);return;
   }
   const i=at.has(h.toLowerCase())?at.get(h.toLowerCase()):find(h);
-  if(i<0){if(mode==='syn'||!await learn.word(h,t))missing(h);return}
-  try{const e=await entry(i);if(mode==='syn'&&!nearBy)await script('data/near.js');if(t===turn)mode==='syn'?showSyn(i,e,'en'):show(i,e)}
+  if(i<0){if(mode!=='dict'||!await learn.word(h,t))missing(h);return}
+  try{const e=await entry(i);if(mode==='syn'&&!nearBy)await script('data/near.js');if(mode==='rhyme')await rhymes();if(t===turn)mode==='syn'?showSyn(i,e,'en'):mode==='rhyme'?showRhymes(i,e):show(i,e)}
   catch{if(t===turn)main.innerHTML=spread(`<h1>${esc(words[i])}</h1>`,`<p>This page has not been saved on your device yet. Connect to the internet and try again.</p>`)}
   scrollTo(0,0);
 }
@@ -404,6 +407,38 @@ function showSyn(i,[ipa,senses],lang){
   const ps=[...new Set(rows.map(r=>r.p))],li=l=>l.map(x=>wordLink(x,lang)).join(', ');
   main.innerHTML=headHtml(i,L,lang)+spread(titleHtml(i,L,lang)+ipaHtml(ipa,w),rows.length?ps.map(p=>`<section class="syn" id="p-${p}"><h2${E?' lang="es"':''}>${PL[p]}</h2><ol>${rows.filter(r=>r.p===p).map((r,n)=>`<li${r.id?` data-id="${r.id}"`:''}><span class="num">${n+1}</span>${r.a.length?`<div class="big">${li(r.a)}</div>`:''}<small>${esc(r.h)}</small>${r.c.length?`<p class="rel"><i>close to</i>${li(r.c)}</p>`:''}${r.o.length?`<p class="rel"><i>opposite</i>${li(r.o)}</p>`:''}</li>`).join('')}</ol></section>`).join(''):`<p style="margin-top:1.6rem">There are no synonyms listed for this word. <a href="${esc(link(w,lang,'dict'))}">See its full entry</a></p>`,nearHtml(i,L,lang));
   settle(i,E);remember(key.startsWith('es:')?key:w);
+}
+/* ---- rhymes: data/rhymes.js groups the words by how they sound from the last stressed vowel on ---- */
+const rhyme={by:null,same:new Map,near:new Map};let rhymeJob=null;
+const rhymes=()=>rhymeJob??=script('data/rhymes.js').catch(e=>{rhymeJob=null;throw e});
+const rhymeKey=p=>{p=p.replace(/[~ˌ. ]/g,'');return p.slice(p.lastIndexOf('ˈ')+1).replace(/^[^aeiouæɑɒɔəɛɜɪʊʌɐ]+/,'')};
+/* near rhymes have the same vowels, and consonants of the same kind: love, enough */
+const loose=k=>k.replace(/tʃ|dʒ/g,'J').replace(/[fvθðszʃʒ]/g,'F').replace(/[pbtdkɡ]/g,'P').replace(/[mnŋ]/g,'N');
+const voiceless=k=>{const a='vðzʒbdɡ',b='fθsʃptk';return k.replace(/[vðzʒbdɡ]/g,c=>b[a.indexOf(c)])};
+function RHYMES(list,same){
+  rhyme.by=new Map;const n36=x=>parseInt(x,36);
+  for(const l of list.split('\n')){const [k,g]=l.split('\t'),o=[];for(const s of g.split(';')){const c=s.indexOf(':');let i=0;for(const x of s.slice(c+1).split(' ')){const a=x[0]==='~';i+=n36(a?x.slice(1):x);o.push({i,n:+s.slice(0,c),a})}}
+    rhyme.by.set(k,o);const q=loose(k);(rhyme.near.get(q)||rhyme.near.set(q,[]).get(q)).push(k)}
+  for(const l of same.split('\n')){const s=l.split(' ').map(n36);for(const i of s)rhyme.same.set(i,[...(rhyme.same.get(i)||[]),...s.filter(x=>x!==i)])}
+}
+const common=(a,b)=>freq[b.i]-freq[a.i]||words[a.i].length-words[b.i].length||a.i-b.i;
+let rhymeRest=[];
+function rhymeList(l,cut){ // the common words, and a button for the rest
+  const u=new Set,a=l.filter(x=>!u.has(x.i)&&u.add(x.i)),n=a.length<=cut+6?a.length:Math.min(cut,Math.max(12,a.filter(x=>freq[x.i]).length)),li=b=>b.map(x=>wordLink(words[x.i])).join(', ');
+  const id=rhymeRest.push(li(a.slice(n)))-1;
+  return `<p class="big rhymes">${li(a.slice(0,n))}</p>${n<a.length?`<button class="txtbtn" data-rest="${id}">Show ${(a.length-n).toLocaleString('en-GB')} more</button>`:''}`;
+}
+function showRhymes(i,[ipa,senses]){
+  const w=words[i];cur={i,w,key:w.toLowerCase(),group:grouped(senses),ipa,lang:'en',total:senses.length,shown:new Map,own:new Map};document.title=w+' · Rhymes · aheadword';rhymeRest=[];
+  const same=new Set(rhyme.same.get(i)||[]),K=new Map;for(const [a,p] of ipaList(ipa)){const k=rhymeKey(p);if(k)K.set(k,[...(K.get(k)||[]),a].filter(Boolean))}
+  const body=[...K].map(([k,as])=>{
+    const P=(rhyme.by.get(k)||[]).filter(x=>x.i!==i&&!same.has(x.i)).sort(common),seen=new Set([i,...same,...P.map(x=>x.i)]),v=voiceless(k);
+    const N=(rhyme.near.get(loose(k))||[]).filter(x=>x!==k).flatMap(x=>{const c=voiceless(x)===v?0:1;return rhyme.by.get(x).map(y=>({...y,c}))}).filter(x=>!seen.has(x.i)).sort((a,b)=>(freq[b.i]>0)-(freq[a.i]>0)||a.c-b.c||common(a,b));
+    const top=K.size>1&&as.length?`<p class="jump">as ${esc([...new Set(as)].join(', '))}</p>`:'';
+    return top+([...new Set(P.map(x=>x.n))].sort((a,b)=>a-b).map(n=>`<section><h2>${n} ${n===1?'syllable':'syllables'}</h2>${rhymeList(P.filter(x=>x.n===n),30)}</section>`).join('')||'<p>No word in this dictionary rhymes with it exactly.</p>')+(N.length?`<section><h2>near rhymes</h2>${rhymeList(N,24)}</section>`:'');
+  }).join('');
+  main.innerHTML=headHtml(i,words,'en')+spread(titleHtml(i,words,'en')+ipaHtml(ipa,w)+(same.size?`<p class="jump">sounds the same: ${[...same].map(x=>wordLink(words[x])).join(' ')}</p>`:'')+`<p class="jump"><a href="${esc(link(w,'en','dict'))}">See its full entry</a></p>`,body||'<p>This dictionary has no pronunciation for this word, so it can’t find its rhymes.</p>',nearHtml(i,words,'en'));
+  settle(i,false);remember(w);
 }
 function tabFor(i,E){const c=(E?es.keys:keys)[i][0]||'a',tab=$('tab'),q=/[a-z]/.test(c)?c.charCodeAt(0)-97:0;tab.textContent=c.toUpperCase();tab.style.top=`calc(var(--top,8.5rem) + (100vh - 4rem - var(--top,8.5rem))*${q/25})`;tab.hidden=false}
 function show(i,[ipa,senses],lang='en',english){
@@ -437,7 +472,7 @@ function home(){
   document.title='aheadword, a dictionary of English';
   const r=store.get('recent',[]);
   const hl=Object.entries(marks).reverse().slice(0,4);
-  main.innerHTML=spread(`<div class="title"><h1 class="logo">${LOGO}</h1><p class="sub">one word ahead</p><p>${mode==='syn'?'a book of synonyms':'a dictionary of English'}</p><p>${words.length.toLocaleString('en-GB')} words and phrases</p><div class="acts mid"><button class="btn" id="open">Open at any page</button>${installer?'<button class="btn" id="install">Install on this device</button>':''}</div>${r.length?`<p class="recent m-only" style="margin-top:2rem"><i>Last looked up</i><br>${r.map(w=>`<a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a>`).join(' ')}</p>`:''}<p style="margin-top:1.4rem">${es.on?'Spanish is on this device. <button class="txtbtn" id="rmes">Remove it</button>':`<button class="txtbtn" id="addes">Add Spanish</button> (${ES_SIZE})`}</p></div>`,`<div class="d-only${r.length||hl.length?'':' blank'}">${r.length?`<h2>last looked up</h2><ul class="last">${r.map(w=>`<li class="big"><a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a></li>`).join('')}</ul>`:''}${hl.length?`<h2>highlights</h2>${hl.map(([w,b])=>{const x=Object.values(b).at(-1);return `<div class="note"><h3><a href="${esc(linkOf(w,'dict'))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3><p class="def">${words_html(x.t,x.r)}</p></div>`}).join('')}`:''}<p class="keys">Start typing to look up a word. The left and right arrow keys turn to the word before or after. Right-click a word, or hold it, for its menu.</p></div>`);letter('');
+  main.innerHTML=spread(`<div class="title"><h1 class="logo">${LOGO}</h1><p class="sub">one word ahead</p><p>${mode==='syn'?'a book of synonyms':mode==='rhyme'?'a book of rhymes':'a dictionary of English'}</p><p>${words.length.toLocaleString('en-GB')} words and phrases</p><div class="acts mid"><button class="btn" id="open">Open at any page</button>${installer?'<button class="btn" id="install">Install on this device</button>':''}</div>${r.length?`<p class="recent m-only" style="margin-top:2rem"><i>Last looked up</i><br>${r.map(w=>`<a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a>`).join(' ')}</p>`:''}<p style="margin-top:1.4rem">${es.on?'Spanish is on this device. <button class="txtbtn" id="rmes">Remove it</button>':`<button class="txtbtn" id="addes">Add Spanish</button> (${ES_SIZE})`}</p></div>`,`<div class="d-only${r.length||hl.length?'':' blank'}">${r.length?`<h2>last looked up</h2><ul class="last">${r.map(w=>`<li class="big"><a href="${esc(linkOf(w))}">${esc(nameOf(w))}</a></li>`).join('')}</ul>`:''}${hl.length?`<h2>highlights</h2>${hl.map(([w,b])=>{const x=Object.values(b).at(-1);return `<div class="note"><h3><a href="${esc(linkOf(w,'dict'))}">${esc(at.has(w)?words[at.get(w)]:nameOf(w))}</a></h3><p class="def">${words_html(x.t,x.r)}</p></div>`}).join('')}`:''}<p class="keys">Start typing to look up a word. The left and right arrow keys turn to the word before or after. Right-click a word, or hold it, for its menu.</p></div>`);letter('');
   main.querySelector('.sub').after($('f'));if(typing)$('q').focus({preventScroll:true});
 }
 function missing(h){
@@ -526,7 +561,8 @@ function wordItems(i,lang,box,o={}){
   const w=(lang==='es'?es.words:words)[i],l=[];
   if(!o.self)l.push([`Open “${w}”`,()=>{location.hash=link(w,lang)}]);
   l.push(['Translate',o.translate||(()=>translate(i,lang,box))]);
-  l.push(mode==='syn'&&o.self?['Full entry',()=>setMode('dict')]:['Synonyms',()=>{const h=link(w,lang,'syn');if(location.hash!==h)location.hash=h}]);
+  if(o.self&&mode!=='dict')l.push(['Full entry',()=>setMode('dict')]);
+  for(const [m,n] of [['syn','Synonyms'],['rhyme','Rhymes']])if(!(o.self&&mode===m)&&!(m==='rhyme'&&lang==='es'))l.push([n,()=>{const h=link(w,lang,m);if(location.hash!==h)location.hash=h}]);
   if(o.extra)l.push(...o.extra);
   if(o.copy)l.push(['Copy definition',o.copy]);
   l.push(['Listen',()=>say(o.text||w,lang)]);return l;
@@ -592,6 +628,7 @@ main.addEventListener('click',e=>{
   if(t.closest('#say'))say(cur.w,cur.lang);
   if(t.closest('.hw')){headMenu(t.closest('.hw'));return}
   if(t.id==='trall')showTranslation(true);
+  if(t.dataset.rest){const p=t.previousElementSibling;p.insertAdjacentHTML('beforeend',', '+rhymeRest[t.dataset.rest]);t.remove()}
   if(t.id==='addes')ask('The Spanish part is not on this device yet.',route);
   if(t.id==='rmes')removeSpanish();
   if(t.id==='tr'){if(t.getAttribute('aria-pressed')==='true')hideTranslation();else translateEntry()}
@@ -726,7 +763,7 @@ async function offline(){
   try{
     await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
     await moveIn();await learn.keep().catch(()=>{});
-    const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js','data/near.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
+    const c=await caches.open('headword-data-1'),n=Math.ceil(words.length/PER),all=['data/index.js','data/es-hint.js','data/near.js','data/rhymes.js',...Array.from({length:n},(_,i)=>`data/${i}.js`)];
     const have=new Set((await c.keys()).map(r=>r.url)),todo=all.filter(u=>!have.has(new URL(u,location.href).href)),off=$('off');
     if(es.on){const e=await caches.open(ES_CACHE),k=new Set((await e.keys()).map(r=>r.url));for(const u of ES_FILES())if(!k.has(new URL(u,location.href).href))await e.add(u)} // files added since it was downloaded
     if(!todo.length){off.textContent='Saved for offline use';return}

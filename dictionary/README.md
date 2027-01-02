@@ -14,9 +14,10 @@ A free English dictionary that looks like a book: 147,478 words and phrases, wit
 - Has a separate book of synonyms, arranged by meaning
 - Keeps your highlights on your device
 - Sends any entry as a picture
+- Finds rhymes, by number of syllables, and near rhymes
 - Has vocabulary by level, A1 to C1: pick a category, then show easier or harder words
 - Has two optional level tests, for students who don't know their level or want to check it
-- Has seven word games for each level
+- Has eight word games for each level
 - Adds Spanish if you want it (about 7 MB to download)
 - Works offline once it has been saved, and can be installed like an app
 - Has light, sepia and dark themes
