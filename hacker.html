@@ -206,37 +206,9 @@ button{font:inherit;color:inherit}
 .cmd u,label u,.prompt-prefix u{text-decoration:none;color:var(--path)}
 .cmd-meta{font-size:12.5px;color:var(--dim)}
 
-/* ---------- whois hero + clickable ASCII portrait ---------- */
-.who{display:flex;flex-wrap:wrap;gap:28px 52px;align-items:center}
-.portrait-link{
-  flex:none;
-  display:block;
-  text-decoration:none;
-  color:inherit;
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:8px 14px 10px;
-  cursor:pointer;
-  transition:border-color .18s,box-shadow .18s,transform .18s;
-}
-.portrait-link:hover,.portrait-link:focus-visible{
-  border-color:var(--key);
-  box-shadow:0 0 22px var(--glow);
-  outline:0;
-}
-.portrait-bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  font-size:11px;
-  color:var(--dim);
-  padding-bottom:6px;
-  margin-bottom:4px;
-  border-bottom:1px solid var(--line);
-}
-.portrait-go{color:var(--dim);transition:color .15s}
-.portrait-link:hover .portrait-go,.portrait-link:focus-visible .portrait-go{color:var(--key)}
+/* ---------- whois hero ---------- */
+.who{display:flex;flex-wrap:wrap;gap:32px 60px;align-items:center}
+#portrait{flex:none;max-width:100%}
 .who pre{
   flex:none;
   font:400 10.5px/11.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -244,11 +216,9 @@ button{font:inherit;color:inherit}
   color:var(--key);
   user-select:none;
   -webkit-user-select:none;
-  cursor:pointer;
+  cursor:default;
   animation:draw 1.3s steps(43) backwards;
-  transition:filter .18s;
 }
-.portrait-link:hover pre,.portrait-link:focus-visible pre{filter:brightness(1.16)}
 @keyframes draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .who .l{display:none}
 :root[data-theme="light"] .who .l{display:block}
@@ -936,9 +906,8 @@ h1{
   .term-head-r span{display:none}
 }
 @media (max-width:520px){
-  .portrait-link{max-width:100%;padding:6px 8px 8px}
-  .who pre{font-size:min(10.5px,1.98vw);line-height:1.095}
-  .who{gap:22px}
+  .who pre{font-size:min(10.5px,2.08vw);line-height:1.095}
+  .who{gap:24px}
   .kpi-grid{grid-template-columns:1fr}
   .kpi{border-right:0}
   .kpi:nth-last-child(2){border-bottom:1px solid var(--line)}
@@ -977,7 +946,7 @@ h1{
     <!-- ==================== WHOIS ==================== -->
     <p class="cmd first"><span class="cmd-line"><i>visitor@jeronimov.org</i>:<u>~</u>$ whois jeronimo</span></p>
     <section class="who">
-      <a id="portrait" class="portrait-link" href="artist.html" title="Click to enter artist mode" aria-label="Portrait of Jerónimo made of keyboard characters — click to visit artist mode" data-umami-event="mode_artist"><div class="portrait-bar" aria-hidden="true"><span>portrait.asc</span><span class="portrait-go">./artist.html ↗</span></div><pre class="d" aria-hidden="true">
+      <div id="portrait" role="img" aria-label="Portrait of Jerónimo made of keyboard characters, based on his own self-portrait"><pre class="d" aria-hidden="true">
 
                             .....:::::::::::.
                        ..::::::::::::::::::::-.
@@ -1063,7 +1032,7 @@ h1{
 ####%%%%%%%%%%%%%%%%##@%#%%%%%%%#####%%%%%%%%%%@@%%@%@@%%###%%%%%%
 ##%%%%%%%%%%%%%%%%%%%*##=--==+##%%%%%%%%%%@@@%%%%%@@@@%%%%%%%##%%%
 %%%%%%##%%#%%%%%%%%%%%*##*-    .:--+++*##@@@%%%%%@%%@%%%%%%%%%%%%%
-%%#%####%%%%#%%%%%%%%%%###%*++=+++*###%%%%%%%%%%@%%%@%%%%%%#%%%%%%</pre></a>
+%%#%####%%%%#%%%%%%%%%%###%*++=+++*###%%%%%%%%%%@%%%@%%%%%%#%%%%%%</pre></div>
       <div class="bio">
         <h1>I couldn’t code if my life depended on it.</h1>
         <p>So I vibe code instead. Making free tools for teachers and writers is one of my favorite rabbit holes. The other one: <em>feeding hundreds of great short stories to AI</em>, staring at all the data without understanding half of it, and watching my own writing still suck.</p>
@@ -1074,7 +1043,7 @@ h1{
           <dt>Shell</dt><dd>Draftshell</dd>
           <dt>Tools</dt><dd>No, thank you.</dd>
           <dt>Side quest</dt><dd>Dissecting masterpieces into charts I can’t apply</dd>
-          <dt>Writing</dt><dd>Still sucks <span>(despite 3,202 scored scenes)</span></dd>
+          <dt>Writing</dt><dd>Still sucks</dd>
           <dt>Bugs</dt><dd>Features</dd>
         </dl>
       </div>
@@ -1342,13 +1311,13 @@ Type <code>help</code> to list commands — or click any chip below.</div></div>
 
   <footer class="foot">
     <span>I made this website myself. Kinda. Claude and Gemini took the stories apart; I just stare at the charts and keep writing bad drafts.</span>
-    <span><a href="resources.html">full catalog (normal mode)</a> · <a href="artist.html">artist mode</a></span>
+    <span><a href="resources.html">full catalog (normal mode)</a></span>
   </footer>
   </div><!-- /.win-body -->
 
   <div class="win-status" aria-hidden="true">
     <span><b class="status-badge">TTY2</b>visitor@jeronimov.org:~ · 0% coding skill · 100% vibes</span>
-    <span>press <kbd>/</kbd> for terminal · click portrait for artist mode · UTF-8</span>
+    <span>press <kbd>/</kbd> for terminal · UTF-8</span>
   </div>
 </div><!-- /.term-window -->
 </div>
@@ -2145,7 +2114,7 @@ Type <code>help</code> to list commands — or click any chip below.</div></div>
           +'whois                who made this\n'
           +'code                 watch me write code\n'
           +'theme                toggle phosphor dark / paper light\n'
-          +'art                  artist mode (or just click my ASCII face)\n'
+          +'art                  something completely different\n'
           +'clear                a clean slate\n'
           +'exit                 back to the respectable website';
       case 'ls':
@@ -2211,7 +2180,7 @@ Type <code>help</code> to list commands — or click any chip below.</div></div>
       case 'code':return 'jeronimo: command not found';
       case 'pwd':return '/home/jeronimo/still-cant-code';
       case 'theme':flip();return 'Done. I think.';
-      case 'art':if(window.askMode)window.askMode();return 'Psst — you can also just click my ASCII face above.';
+      case 'art':if(window.askMode)window.askMode();return '';
       case 'sudo':return 'Nice try. I don’t know what that does either.';
       case 'rm':return 'Whoa there. I definitely don’t know how to undo that.';
       case 'python':case 'node':case 'git':case 'vim':return 'I’ve heard of it.';
@@ -2286,6 +2255,6 @@ Type <code>help</code> to list commands — or click any chip below.</div></div>
   });
 })();
 </script>
-<script defer src="modes.js" data-ask="Do you want to activate artist mode?" data-yes="artist.html" data-event="mode_artist"></script>
+<script defer src="modes.js" data-ask="Do you want to activate artist mode?" data-yes="artist.html" data-tap="#portrait" data-event="mode_artist"></script>
 </body>
 </html>
